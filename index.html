@@ -3,178 +3,603 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SRO.rs — Již brzy</title>
+  <title>RS s.r.o. — Digitalizace & Vývoj aplikací</title>
+  <meta name="description" content="RS s.r.o. — Digitalizace firem, vývoj aplikací na míru, veřejné zakázky. Praha.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
-      --bg: #0a0a0f;
-      --fg: #e8e6e1;
-      --accent: #c9a84c;
-      --accent-dim: #a07e2e;
-      --muted: #5a5852;
-      --surface: rgba(255,255,255,0.04);
+      --bg: #0b0f1a;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2236;
+      --text: #e8eaf0;
+      --text-muted: #8b92a8;
+      --accent: #4f8cff;
+      --accent-dim: #2d5fba;
+      --accent-glow: rgba(79,140,255,0.15);
+      --border: #1e2640;
+      --white: #ffffff;
+      --radius: 12px;
     }
-
-    html { font-size: 16px; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
       background: var(--bg);
-      color: var(--fg);
-      font-family: 'Instrument Sans', sans-serif;
-      overflow: hidden;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Instrument Serif', serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(11,15,26,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; transition: color 0.2s; letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .lang-toggle {
+      background: var(--border); color: var(--text-muted); border: none;
+      padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem;
+      cursor: pointer; font-weight: 600; letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+    .lang-toggle:hover { background: var(--accent-dim); color: var(--white); }
+
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--text);
+      margin: 5px 0; transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 4rem;
       position: relative;
     }
-
-    /* ambient glow */
-    body::before {
-      content: '';
-      position: fixed;
-      top: -40%;
-      left: -20%;
-      width: 80vw;
-      height: 80vw;
-      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79,140,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(79,140,255,0.05) 0%, transparent 60%);
       pointer-events: none;
-      animation: drift 20s ease-in-out infinite alternate;
     }
-    body::after {
-      content: '';
-      position: fixed;
-      bottom: -30%;
-      right: -20%;
-      width: 60vw;
-      height: 60vw;
-      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
-      pointer-events: none;
-      animation: drift 25s ease-in-out infinite alternate-reverse;
+    .hero-content { max-width: 800px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 50px;
+      background: var(--accent-glow); border: 1px solid rgba(79,140,255,0.2);
+      color: var(--accent); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2rem;
     }
-
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(40px, -30px) scale(1.1); }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 300;
+      line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: -0.03em;
     }
-
-    /* grain overlay */
-    .grain {
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 100;
+    .hero h1 em {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      color: var(--accent); font-weight: 400;
     }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 2rem;
-      animation: fadeUp 1.2s ease-out both;
+    .hero p {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 560px;
+      margin: 0 auto 2.5rem; line-height: 1.7;
     }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem; border-radius: 8px; font-size: 0.95rem;
+      font-weight: 600; text-decoration: none; transition: all 0.25s;
+      border: none; cursor: pointer; letter-spacing: 0.01em;
     }
-
-    .logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 8vw, 6rem);
-      letter-spacing: -0.02em;
-      color: var(--fg);
-      margin-bottom: 0.2em;
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      box-shadow: 0 0 24px rgba(79,140,255,0.25);
+    }
+    .btn-primary:hover {
+      background: #6aa0ff; box-shadow: 0 0 40px rgba(79,140,255,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-dim); color: var(--white);
+      background: rgba(79,140,255,0.05);
     }
 
-    .logo span {
-      color: var(--accent);
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300;
+      line-height: 1.2; margin-bottom: 1rem; letter-spacing: -0.02em;
+    }
+    .section-title em {
+      font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+    }
+    .section-desc {
+      color: var(--text-muted); font-size: 1.05rem; max-width: 600px;
+      margin-bottom: 3rem; line-height: 1.7;
     }
 
-    .divider {
-      width: 60px;
-      height: 1px;
-      background: var(--accent-dim);
-      margin: 1.5rem auto;
-      animation: expandLine 1.6s ease-out 0.4s both;
+    /* ── SERVICES ── */
+    #services { border-top: 1px solid var(--border); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .service-card:hover {
+      border-color: var(--accent-dim); background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent-glow); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 1.25rem; font-size: 1.3rem;
+    }
+    .service-card h3 {
+      font-size: 1.15rem; font-weight: 600; margin-bottom: 0.65rem;
+      letter-spacing: -0.01em;
+    }
+    .service-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
+
+    /* ── PROCESS ── */
+    #process { border-top: 1px solid var(--border); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; counter-reset: step;
+    }
+    .process-step { counter-increment: step; }
+    .process-step::before {
+      content: counter(step, decimal-leading-zero);
+      font-size: 3rem; font-weight: 200; color: var(--accent-dim);
+      display: block; margin-bottom: 0.75rem; letter-spacing: -0.02em;
+      font-family: 'Instrument Serif', serif;
+    }
+    .process-step h3 {
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem;
+    }
+    .process-step p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--border); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .stat {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .stat-number {
+      font-size: 2rem; font-weight: 200; color: var(--accent);
+      font-family: 'Instrument Serif', serif; margin-bottom: 0.25rem;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
+    .about-text p {
+      color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;
+      margin-bottom: 1rem;
     }
 
-    @keyframes expandLine {
-      from { width: 0; opacity: 0; }
-      to { width: 60px; opacity: 1; }
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--border); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
     }
-
-    .tagline {
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      animation: fadeUp 1.2s ease-out 0.3s both;
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 0.4rem;
+      letter-spacing: 0.03em; text-transform: uppercase;
     }
-
-    .subtitle {
-      margin-top: 2.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-      animation: fadeUp 1.2s ease-out 0.6s both;
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: inherit; font-size: 0.95rem;
+      transition: border-color 0.2s; outline: none;
     }
-
-    .contact {
-      margin-top: 3rem;
-      animation: fadeUp 1.2s ease-out 0.9s both;
-    }
-
-    .contact a {
-      display: inline-block;
-      padding: 0.75rem 2.2rem;
-      border: 1px solid var(--accent-dim);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
-    }
-
-    .contact a:hover {
-      background: var(--accent);
-      color: var(--bg);
+    .form-group input:focus, .form-group textarea:focus {
       border-color: var(--accent);
     }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .contact-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .contact-line {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.92rem;
+    }
+    .contact-line .icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: var(--accent-glow); display: flex; align-items: center;
+      justify-content: center; font-size: 0.9rem;
+    }
 
+    /* ── FOOTER ── */
     footer {
-      position: fixed;
-      bottom: 2rem;
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      z-index: 1;
-      animation: fadeUp 1.2s ease-out 1.2s both;
+      border-top: 1px solid var(--border); padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-legal {
+      max-width: 700px; margin: 0 auto;
+      color: var(--text-muted); font-size: 0.78rem; line-height: 1.7;
+    }
+    .footer-legal p { margin-bottom: 0.5rem; }
+    .footer-legal .company-name { font-weight: 600; color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0; background: rgba(11,15,26,0.97);
+        backdrop-filter: blur(16px); padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border); gap: 1.25rem;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero h1 { font-size: 2.2rem; }
+      section { padding: 4rem 1.25rem; }
     }
   </style>
 </head>
 <body>
-  <div class="grain"></div>
-  <div class="container">
-    <h1 class="logo">SRO<span>.rs</span></h1>
-    <div class="divider"></div>
-    <p class="tagline">Již brzy</p>
-    <p class="subtitle">Pracujeme na něčem novém.<br>Brzy se tu uvidíme.</p>
-    <div class="contact">
-      <a href="mailto:info@sro.rs">Kontaktujte nás</a>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav>
+    <a href="#" class="nav-logo">RS<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-cs="Služby" data-en="Services">Služby</a></li>
+      <li><a href="#process" data-cs="Proces" data-en="Process">Proces</a></li>
+      <li><a href="#about" data-cs="O nás" data-en="About">O nás</a></li>
+      <li><a href="#contact" data-cs="Kontakt" data-en="Contact">Kontakt</a></li>
+      <li><button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge" data-cs="Digitální řešení" data-en="Digital Solutions">Digitální řešení</div>
+      <h1>
+        <span data-cs="Posouváme firmy do" data-en="We move businesses into the">Posouváme firmy do</span>
+        <em data-cs=" digitální éry" data-en=" digital era"> digitální éry</em>
+      </h1>
+      <p data-cs="Vyvíjíme aplikace na míru, digitalizujeme procesy a pomáháme firmám uspět ve veřejných zakázkách. Od analýzy po nasazení — vše pod jednou střechou." data-en="We build custom applications, digitalize processes and help businesses succeed in public procurement. From analysis to deployment — all under one roof.">
+        Vyvíjíme aplikace na míru, digitalizujeme procesy a pomáháme firmám uspět ve veřejných zakázkách. Od analýzy po nasazení — vše pod jednou střechou.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-cs="Nezávazná konzultace" data-en="Free Consultation">Nezávazná konzultace</a>
+        <a href="#services" class="btn btn-outline" data-cs="Naše služby →" data-en="Our Services →">Naše služby →</a>
+      </div>
     </div>
-  </div>
-  <footer>&copy; 2026 SRO.rs</footer>
+  </section>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-label" data-cs="Co děláme" data-en="What We Do">Co děláme</div>
+      <h2 class="section-title">
+        <span data-cs="Řešení, která" data-en="Solutions that">Řešení, která</span>
+        <em data-cs=" fungují" data-en=" work"> fungují</em>
+      </h2>
+      <p class="section-desc" data-cs="Kombinujeme technické znalosti s porozuměním vašemu podnikání. Každý projekt je unikátní — a tak k němu přistupujeme." data-en="We combine technical expertise with understanding of your business. Every project is unique — and that's how we approach it.">
+        Kombinujeme technické znalosti s porozuměním vašemu podnikání. Každý projekt je unikátní — a tak k němu přistupujeme.
+      </p>
+      <div class="services-grid">
+
+        <div class="service-card fade-in">
+          <div class="service-icon">⚡</div>
+          <h3 data-cs="Digitalizace procesů" data-en="Process Digitalization">Digitalizace procesů</h3>
+          <p data-cs="Převedeme vaše papírové a manuální procesy do efektivních digitálních systémů. Šetříme čas, snižujeme chybovost a zvyšujeme přehlednost." data-en="We transform your paper-based and manual processes into efficient digital systems. Saving time, reducing errors, and increasing transparency.">
+            Převedeme vaše papírové a manuální procesy do efektivních digitálních systémů. Šetříme čas, snižujeme chybovost a zvyšujeme přehlednost.
+          </p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">📱</div>
+          <h3 data-cs="Vývoj aplikací na míru" data-en="Custom App Development">Vývoj aplikací na míru</h3>
+          <p data-cs="Webové i mobilní aplikace přesně podle vašich potřeb. Moderní technologie, čistý kód, spolehlivý provoz. Od prototypu po produkci." data-en="Web and mobile applications tailored to your exact needs. Modern tech stack, clean code, reliable operation. From prototype to production.">
+            Webové i mobilní aplikace přesně podle vašich potřeb. Moderní technologie, čistý kód, spolehlivý provoz. Od prototypu po produkci.
+          </p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">📋</div>
+          <h3 data-cs="Veřejné zakázky" data-en="Public Procurement">Veřejné zakázky</h3>
+          <p data-cs="Dodáváme IT řešení pro veřejný sektor. Máme zkušenosti s přípravou nabídek, technickou dokumentací i realizací projektů pro státní správu." data-en="We deliver IT solutions for the public sector. Experienced in bid preparation, technical documentation, and project delivery for government institutions.">
+            Dodáváme IT řešení pro veřejný sektor. Máme zkušenosti s přípravou nabídek, technickou dokumentací i realizací projektů pro státní správu.
+          </p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🔧</div>
+          <h3 data-cs="Poradenství & konzultace" data-en="Consulting & Advisory">Poradenství & konzultace</h3>
+          <p data-cs="Pomůžeme vám s technologickou strategií, výběrem vhodných nástrojů a plánováním digitální transformace vaší firmy." data-en="We help you with technology strategy, tool selection, and planning the digital transformation of your company.">
+            Pomůžeme vám s technologickou strategií, výběrem vhodných nástrojů a plánováním digitální transformace vaší firmy.
+          </p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🔗</div>
+          <h3 data-cs="Integrace systémů" data-en="System Integration">Integrace systémů</h3>
+          <p data-cs="Propojíme vaše stávající systémy, automatizujeme tok dat a odstraníme manuální předávání informací mezi odděleními." data-en="We connect your existing systems, automate data flows, and eliminate manual information handoffs between departments.">
+            Propojíme vaše stávající systémy, automatizujeme tok dat a odstraníme manuální předávání informací mezi odděleními.
+          </p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🛡️</div>
+          <h3 data-cs="Správa & podpora" data-en="Maintenance & Support">Správa & podpora</h3>
+          <p data-cs="Staráme se o vaše aplikace i po nasazení. Monitoring, aktualizace, rychlá reakce na incidenty — abyste se mohli soustředit na svůj byznys." data-en="We take care of your applications after deployment. Monitoring, updates, rapid incident response — so you can focus on your business.">
+            Staráme se o vaše aplikace i po nasazení. Monitoring, aktualizace, rychlá reakce na incidenty — abyste se mohli soustředit na svůj byznys.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROCESS ═══ -->
+  <section id="process">
+    <div class="container">
+      <div class="section-label" data-cs="Jak pracujeme" data-en="How We Work">Jak pracujeme</div>
+      <h2 class="section-title">
+        <span data-cs="Od nápadu k" data-en="From idea to">Od nápadu k</span>
+        <em data-cs=" řešení" data-en=" solution"> řešení</em>
+      </h2>
+      <p class="section-desc" data-cs="Transparentní proces, jasné milníky. V každé fázi víte, na čem jsme." data-en="Transparent process, clear milestones. You always know where we stand.">
+        Transparentní proces, jasné milníky. V každé fázi víte, na čem jsme.
+      </p>
+      <div class="process-steps">
+        <div class="process-step fade-in">
+          <h3 data-cs="Analýza" data-en="Analysis">Analýza</h3>
+          <p data-cs="Porozumíme vašim potřebám, zmapujeme procesy a definujeme rozsah projektu." data-en="We understand your needs, map out processes, and define the project scope.">
+            Porozumíme vašim potřebám, zmapujeme procesy a definujeme rozsah projektu.
+          </p>
+        </div>
+        <div class="process-step fade-in">
+          <h3 data-cs="Návrh" data-en="Design">Návrh</h3>
+          <p data-cs="Připravíme technický návrh, prototypy a specifikaci. Vše konzultujeme s vámi." data-en="We prepare the technical design, prototypes, and specification. Everything is consulted with you.">
+            Připravíme technický návrh, prototypy a specifikaci. Vše konzultujeme s vámi.
+          </p>
+        </div>
+        <div class="process-step fade-in">
+          <h3 data-cs="Realizace" data-en="Development">Realizace</h3>
+          <p data-cs="Agilní vývoj s pravidelnými ukázkami pokroku. Průběžné testování a zpětná vazba." data-en="Agile development with regular progress demos. Continuous testing and feedback loops.">
+            Agilní vývoj s pravidelnými ukázkami pokroku. Průběžné testování a zpětná vazba.
+          </p>
+        </div>
+        <div class="process-step fade-in">
+          <h3 data-cs="Nasazení & podpora" data-en="Deployment & Support">Nasazení & podpora</h3>
+          <p data-cs="Plynulé nasazení do provozu, zaškolení týmu a dlouhodobá podpora." data-en="Smooth deployment to production, team training, and long-term support.">
+            Plynulé nasazení do provozu, zaškolení týmu a dlouhodobá podpora.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label" data-cs="O nás" data-en="About Us">O nás</div>
+      <h2 class="section-title">
+        <span data-cs="Technologie s" data-en="Technology with a">Technologie s</span>
+        <em data-cs=" lidským přístupem" data-en=" human touch"> lidským přístupem</em>
+      </h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-cs="RS s.r.o. je technologická firma se sídlem v Praze. Zaměřujeme se na digitalizaci firemních procesů, vývoj aplikací na míru a IT řešení pro veřejný i soukromý sektor." data-en="RS s.r.o. is a technology company based in Prague. We focus on business process digitalization, custom application development, and IT solutions for both public and private sectors.">
+            RS s.r.o. je technologická firma se sídlem v Praze. Zaměřujeme se na digitalizaci firemních procesů, vývoj aplikací na míru a IT řešení pro veřejný i soukromý sektor.
+          </p>
+          <p data-cs="Věříme, že technologie mají sloužit lidem — ne naopak. Proto klademe důraz na jednoduchost, spolehlivost a reálný přínos pro vaše podnikání." data-en="We believe technology should serve people — not the other way around. That's why we emphasize simplicity, reliability, and real value for your business.">
+            Věříme, že technologie mají sloužit lidem — ne naopak. Proto klademe důraz na jednoduchost, spolehlivost a reálný přínos pro vaše podnikání.
+          </p>
+          <p data-cs="Spolupracujeme s klienty napříč odvětvími — od malých firem po organizace veřejného sektoru. Každý projekt bereme osobně." data-en="We work with clients across industries — from small businesses to public sector organizations. We take every project personally.">
+            Spolupracujeme s klienty napříč odvětvími — od malých firem po organizace veřejného sektoru. Každý projekt bereme osobně.
+          </p>
+        </div>
+        <div>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-number">2020</div>
+              <div class="stat-label" data-cs="Založení firmy" data-en="Company Founded">Založení firmy</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">Praha</div>
+              <div class="stat-label" data-cs="Sídlo společnosti" data-en="Headquarters">Sídlo společnosti</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">100%</div>
+              <div class="stat-label" data-cs="Česká firma" data-en="Czech-owned">Česká firma</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">B2B</div>
+              <div class="stat-label" data-cs="Zaměření" data-en="Focus">Zaměření</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label" data-cs="Kontakt" data-en="Contact">Kontakt</div>
+      <h2 class="section-title">
+        <span data-cs="Ozvěte se" data-en="Get in">Ozvěte se</span>
+        <em data-cs=" nám" data-en=" touch"> nám</em>
+      </h2>
+      <p class="section-desc" data-cs="Máte projekt na mysli? Rádi si o něm popovídáme. Konzultace je nezávazná a zdarma." data-en="Have a project in mind? We'd love to discuss it. The consultation is free and non-binding.">
+        Máte projekt na mysli? Rádi si o něm popovídáme. Konzultace je nezávazná a zdarma.
+      </p>
+      <div class="contact-grid">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label data-cs="Jméno" data-en="Name">Jméno</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="form-group">
+            <label data-cs="E-mail" data-en="Email">E-mail</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label data-cs="Zpráva" data-en="Message">Zpráva</label>
+            <textarea name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-cs="Odeslat zprávu" data-en="Send Message">Odeslat zprávu</button>
+        </form>
+        <div class="contact-info">
+          <h3 data-cs="Kontaktní údaje" data-en="Contact Details">Kontaktní údaje</h3>
+          <div class="contact-line">
+            <div class="icon">📍</div>
+            <div>
+              <strong>RS s.r.o.</strong><br>
+              Korunní 1208/74<br>
+              101 00 Praha — Vinohrady
+            </div>
+          </div>
+          <div class="contact-line">
+            <div class="icon">🏢</div>
+            <div>
+              <span data-cs="IČO" data-en="Company ID">IČO</span>: 08873585<br>
+              <span data-cs="Spisová značka" data-en="File ref.">Spisová značka</span>: C 326800/MSPH
+            </div>
+          </div>
+          <div class="contact-line">
+            <div class="icon">📧</div>
+            <div>
+              info@rs-sro.cz
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-legal">
+      <p><span class="company-name">RS s.r.o.</span></p>
+      <p data-cs="Sídlo: Korunní 1208/74, 101 00 Praha — Vinohrady | IČO: 08873585" data-en="Registered office: Korunní 1208/74, 101 00 Praha — Vinohrady | Company ID: 08873585">
+        Sídlo: Korunní 1208/74, 101 00 Praha — Vinohrady | IČO: 08873585
+      </p>
+      <p data-cs="Zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 326800." data-en="Registered in the Commercial Register maintained by the Municipal Court in Prague, Section C, Insert 326800.">
+        Zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 326800.
+      </p>
+      <p style="margin-top: 1rem;">© <script>document.write(new Date().getFullYear())</script> RS s.r.o. <span data-cs="Všechna práva vyhrazena." data-en="All rights reserved.">Všechna práva vyhrazena.</span></p>
+    </div>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══ -->
+  <script>
+    // ── Language system ──
+    let currentLang = 'cs';
+
+    function detectLang() {
+      const browserLang = navigator.language || navigator.userLanguage || '';
+      // Default to Czech for Czech browsers, English otherwise
+      if (browserLang.startsWith('cs') || browserLang.startsWith('sk')) {
+        return 'cs';
+      }
+      return 'en';
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-cs][data-en]').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = text;
+        } else {
+          el.textContent = text;
+        }
+      });
+      const toggle = document.getElementById('langToggle');
+      toggle.textContent = lang === 'cs' ? 'EN' : 'CZ';
+      // Update page title
+      document.title = lang === 'cs'
+        ? 'RS s.r.o. — Digitalizace & Vývoj aplikací'
+        : 'RS s.r.o. — Digitalization & App Development';
+    }
+
+    function toggleLang() {
+      setLang(currentLang === 'cs' ? 'en' : 'cs');
+    }
+
+    // ── Form handler (placeholder) ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const msg = currentLang === 'cs'
+        ? 'Děkujeme za zprávu! Ozveme se vám co nejdříve.'
+        : 'Thank you for your message! We\'ll get back to you soon.';
+      alert(msg);
+      e.target.reset();
+    }
+
+    // ── Scroll animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── Close mobile nav on link click ──
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // ── Init ──
+    setLang(detectLang());
+  </script>
 </body>
 </html>
