@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sneg.prsi",
+      "sha256_cert_fingerprints": [
+        "24:40:6E:05:6D:13:BA:E8:45:9B:CC:5D:9A:C3:F7:B4:9C:80:C2:20:6A:AB:27:83:16:75:AA:65:7C:45:D7:F7"
+      ]
+    }
+  }
+]

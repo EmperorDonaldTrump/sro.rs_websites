@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prší — zahraj si stejné rozdání</title>
+<style>
+  :root { color-scheme: light dark; --bg:#0f5132; --karta:#fffdf7; --text:#1d1d1d; --akcent:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:16px; }
+  main { background:var(--karta); color:var(--text); border-radius:18px; padding:28px 24px; max-width:380px;
+         width:100%; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .karty { font-size:44px; letter-spacing:4px; margin-bottom:8px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { margin:0 0 20px; line-height:1.45; color:#444; }
+  a.tlacitko { display:block; background:var(--akcent); color:#fff; text-decoration:none; font-weight:600;
+               padding:14px 16px; border-radius:12px; font-size:17px; }
+  small { display:block; margin-top:16px; color:#777; }
+</style>
+</head>
+<body>
+<main>
+  <div class="karty" aria-hidden="true">♥ ♠ ♦ ♣</div>
+  <h1 id="nadpis">Kamarád tě zve na rozdání</h1>
+  <p id="popis">Zahraj si stejné rozdání v Prší. Hra je zdarma v Google Play; po instalaci otevři odkaz znovu.</p>
+  <a class="tlacitko" id="obchod" href="https://play.google.com/store/apps/details?id=com.sneg.prsi&amp;referrer=utm_source%3Dpozvanka%26utm_medium%3Dsdileni">Stáhnout z Google Play</a>
+  <small>RS s.r.o.</small>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var j = (q.get('j') || navigator.language || '').toLowerCase();
+    if (j.indexOf('sk') === 0) {
+      document.documentElement.lang = 'sk';
+      document.title = 'Prší — zahraj si rovnaké rozdanie';
+      document.getElementById('nadpis').textContent = 'Kamarát ťa pozýva na rozdanie';
+      document.getElementById('popis').textContent = 'Zahraj si rovnaké rozdanie v Prší. Hra je zadarmo v Google Play; po inštalácii otvor odkaz znova.';
+      document.getElementById('obchod').textContent = 'Stiahnuť z Google Play';
+    }
+  })();
+</script>
+</body>
+</html>
