@@ -22,6 +22,7 @@ a dotační projekty.
 | `spoluprace/`, `vyvoj/`, `kontakt/` | spolupráce, vývoj na míru, kontakt | ano |
 | `assets/site.css` | celý vzhled (barvy, rozložení, responzivita, zvětšování snímků) | ne, ruční |
 | `assets/site.js` | přepínač CZ/EN, menu, zvětšování snímků (lightbox) | ne, ruční |
+| `middleware.js` | Vercel middleware: země návštěvníka do cookie `geo` (výchozí jazyk) | ne, ruční |
 | `img/cs/`, `img/en/` | snímky aplikací, česká a anglická sada (WebP, `-sm` = poloviční) | ne, viz níže |
 | `tools/build_site.py` | generátor HTML stránek (všechny texty CZ i EN jsou tady) | — |
 | `tools/snimky/` | pomůcky na pořizování snímků | — |
@@ -42,8 +43,11 @@ a dotační projekty.
 
 - Každá stránka obsahuje oba jazyky. Elementy mají `data-l="cs"` nebo `data-l="en"`
   a CSS skryje ten neaktivní (`html[data-lang]`).
-- Jazyk se určí z `localStorage` (volba uživatele), jinak z jazyka prohlížeče (cs/sk → čeština, jinak angličtina).
-  Malý skript v `<head>` to nastaví ještě před vykreslením, aby stránka neproblikla.
+- Výchozí jazyk podle **polohy návštěvníka**: Česko a Slovensko → čeština, jinak angličtina.
+  Zemi z IP adresy zná Vercel (`x-vercel-ip-country`), `middleware.js` ji uloží do cookie `geo`
+  a malý skript v `<head>` podle ní nastaví jazyk ještě před vykreslením (stránka neproblikne).
+- Pořadí: ruční volba v přepínači (`localStorage`) > poloha (cookie `geo`) > jazyk prohlížeče
+  (záloha, např. při lokálním testování bez Vercelu).
 - Snímky jsou taky dvakrát: `img/cs/...` a `img/en/...`, přepínají se stejně.
 
 ## Snímky aplikací
