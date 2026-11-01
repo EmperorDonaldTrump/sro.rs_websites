@@ -1,553 +1,158 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-title-cs="RS s.r.o. — data a software pro energetiku a elektromobilitu" data-title-en="RS s.r.o. — data and software for energy and e-mobility">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RS s.r.o. — data a software pro energetiku a elektromobilitu</title>
-  <meta name="description" content="RS s.r.o. vyvíjí mapu kapacit elektrické sítě, sběr dat o obsazenosti nabíječek v EU a 3D navigaci pro elektromobily. Hledáme partnery, pilotní nasazení a společné projekty. Praha.">
+  <meta name="description" content="RS s.r.o. vyvíjí mapu kapacit elektrické sítě, sběr dat o obsazenosti nabíječek v EU a 3D navigaci pro elektromobily. Hledáme partnery a pilotní projekty.">
   <meta property="og:title" content="RS s.r.o. — data a software pro energetiku a elektromobilitu">
-  <meta property="og:description" content="Kapacity elektrické sítě, obsazenost nabíječek v EU a 3D navigace pro elektromobily. Prototypy připravené na ukázku partnerům.">
-  <meta property="og:image" content="https://sro.rs/img/grid-kapacita.webp">
+  <meta property="og:description" content="RS s.r.o. vyvíjí mapu kapacit elektrické sítě, sběr dat o obsazenosti nabíječek v EU a 3D navigaci pro elektromobily. Hledáme partnery a pilotní projekty.">
+  <meta property="og:image" content="https://sro.rs/img/cs/grid-kapacita-sm.webp">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#2346cf">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232346cf'/%3E%3Cpath d='M7 23 L13 9 L19 18 L25 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Ctext x='4' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ERS%3C/text%3E%3Ccircle cx='27' cy='21.5' r='2.4' fill='%2334d399'/%3E%3C/svg%3E">
+  <script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='cs'&&l!=='en'){var n=(navigator.language||'').toLowerCase();l=(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en'}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f4f6f9;
-      --surface: #ffffff;
-      --ink: #161a23;
-      --ink-soft: #4a5263;
-      --line: #d9dee7;
-      --cobalt: #2346cf;
-      --cobalt-deep: #1a37a8;
-      --cobalt-tint: #e7ecfc;
-      --amber: #c9790f;
-      --amber-tint: #fdf1de;
-      --serif: 'Source Serif 4', Georgia, serif;
-      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --wrap: 1120px;
-      --gutter: clamp(16px, 4vw, 40px);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font-family: var(--sans); font-size: 17px; line-height: 1.6;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: var(--cobalt); }
-    a:focus-visible, button:focus-visible { outline: 3px solid #ffb547; outline-offset: 3px; border-radius: 4px; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-    p { margin: 0 0 1em; }
-    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-    .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 200; }
-    .skip:focus { left: 8px; }
-
-    /* NAV */
-    header.top { background: var(--cobalt); color: #fff; position: relative; z-index: 10; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-    .brand { color: #fff; text-decoration: none; font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
-    .brand svg { flex: none; }
-    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 28px; }
-    .nav a.lnk { color: rgba(255,255,255,.82); text-decoration: none; font-size: .95rem; }
-    .nav a.lnk:hover { color: #fff; }
-    .lang {
-      font: inherit; font-size: .85rem; font-weight: 600; color: #fff; background: transparent;
-      border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 4px 12px; cursor: pointer;
-    }
-    .lang:hover { background: rgba(255,255,255,.12); }
-    .menu-btn { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
-
-    /* HERO */
-    .hero { background: var(--cobalt); color: #fff; padding: 56px 0 0; position: relative; }
-    .hero::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: var(--paper);
-    }
-    .hero-text { max-width: 760px; }
-    .hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); line-height: 1.06; margin-bottom: 22px; }
-    .hero .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: rgba(255,255,255,.88); max-width: 640px; margin-bottom: 30px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; font-size: .98rem;
-      padding: 12px 22px; border-radius: 8px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
-    }
-    .btn-light { background: #fff; color: var(--cobalt-deep); }
-    .btn-light:hover { background: var(--cobalt-tint); }
-    .btn-ghost { color: #fff; border-color: rgba(255,255,255,.5); }
-    .btn-ghost:hover { background: rgba(255,255,255,.1); }
-    .btn-solid { background: var(--cobalt); color: #fff; }
-    .btn-solid:hover { background: var(--cobalt-deep); }
-    .btn-line { color: var(--cobalt); border-color: var(--line); background: var(--surface); }
-    .btn-line:hover { border-color: var(--cobalt); }
-
-    .hero-shot { position: relative; z-index: 1; }
-    .frame {
-      background: #1c212c; border-radius: 12px; overflow: hidden;
-      box-shadow: 0 30px 60px -20px rgba(10,20,60,.55), 0 0 0 1px rgba(255,255,255,.06);
-    }
-    .frame-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #2a303d; }
-    .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a5263; }
-    .frame-bar span { margin-left: 10px; font-size: .75rem; color: #9aa3b5; }
-    .hero-caption { position: relative; z-index: 1; font-size: .85rem; color: var(--ink-soft); padding-top: 12px; }
-
-    /* SECTIONS */
-    section { padding: 88px 0; }
-    .sec-head { max-width: 680px; margin-bottom: 44px; }
-    .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.12; margin-bottom: 14px; }
-    .sec-head p { color: var(--ink-soft); font-size: 1.08rem; margin: 0; }
-
-    /* PRODUCTS */
-    .product { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; padding: 56px 0; border-top: 1px solid var(--line); }
-    .product:first-of-type { border-top: 0; padding-top: 8px; }
-    .product.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .product.flip .p-text { order: 2; }
-    .gallery { position: sticky; top: 24px; }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 500;
-      padding: 4px 12px 4px 10px; border-radius: 999px; margin-bottom: 16px;
-      background: var(--amber-tint); color: #7a4706;
-    }
-    .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
-    .product h3 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.15; margin-bottom: 6px; }
-    .p-sub { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 18px; }
-    .p-text > p { color: var(--ink); }
-    .p-list { list-style: none; margin: 0 0 20px; padding: 0; }
-    .p-list li { position: relative; padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); font-size: .97rem; }
-    .p-list li::before { content: ''; position: absolute; left: 2px; top: 18px; width: 9px; height: 9px; border: 2px solid var(--cobalt); border-radius: 2px; }
-    .p-for { font-size: .95rem; color: var(--ink-soft); margin: 0; }
-    .p-for strong { color: var(--ink); font-weight: 600; }
-
-    .gallery .frame { box-shadow: 0 18px 40px -18px rgba(20,30,70,.35), 0 0 0 1px rgba(20,30,60,.08); }
-    .gallery .frame img { aspect-ratio: 1266 / 665; object-fit: cover; object-position: left top; width: 100%; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tab {
-      font: inherit; font-size: .88rem; padding: 6px 13px; border-radius: 999px; cursor: pointer;
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
-    }
-    .tab:hover { border-color: var(--cobalt); color: var(--cobalt); }
-    .tab[aria-selected="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-    .shot-cap { font-size: .85rem; color: var(--ink-soft); margin-top: 10px; min-height: 2.6em; }
-
-    .linkage {
-      margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
-      padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    }
-    .linkage p { margin: 0; color: var(--ink-soft); }
-    .linkage p strong { color: var(--ink); font-weight: 600; }
-
-    /* PARTNERS */
-    #spoluprace { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
-    .offer div { padding: 22px 0; border-top: 1px solid var(--line); }
-    .offer h3 { font-size: 1.25rem; margin-bottom: 6px; }
-    .offer p { color: var(--ink-soft); margin: 0; }
-
-    /* SERVICES */
-    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
-    .services div { padding: 20px 0; border-top: 2px solid var(--ink); }
-    .services h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin-bottom: 6px; }
-    .services p { color: var(--ink-soft); font-size: .95rem; margin: 0; }
-
-    .steps { list-style: none; counter-reset: s; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-    .steps li { counter-increment: s; }
-    .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt-tint); color: var(--cobalt-deep); font-weight: 600; margin-bottom: 12px; }
-    .steps h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; }
-    .steps p { font-size: .93rem; color: var(--ink-soft); margin: 0; }
-
-    /* CONTACT */
-    #kontakt { background: var(--cobalt); color: #fff; }
-    #kontakt .sec-head p { color: rgba(255,255,255,.85); }
-    .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
-    .mail { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.8rem); color: #fff; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,.4); }
-    .mail:hover { border-color: #fff; }
-    .contact .actions { margin: 28px 0 0; }
-    .facts { font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.88); border-left: 1px solid rgba(255,255,255,.3); padding-left: 24px; }
-    .facts strong { color: #fff; }
-
-    footer { padding: 32px 0 40px; font-size: .85rem; color: var(--ink-soft); }
-    footer p { margin: 0 0 4px; }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .product, .product.flip { grid-template-columns: 1fr; gap: 28px; }
-      .product.flip .p-text { order: 0; }
-      .gallery { position: static; }
-      .services { grid-template-columns: 1fr 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .contact { grid-template-columns: 1fr; gap: 36px; }
-    }
-    @media (max-width: 720px) {
-      body { font-size: 16px; }
-      .menu-btn { display: block; }
-      .nav ul {
-        display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
-        gap: 18px; padding: 20px var(--gutter) 24px; background: var(--cobalt-deep);
-      }
-      .nav ul.open { display: flex; }
-      .hero { padding-top: 36px; }
-      .hero::after { height: 48px; }
-      section { padding: 64px 0; }
-      .offer, .services { grid-template-columns: 1fr; }
-      .linkage { grid-template-columns: 1fr; }
-      .frame-bar span { display: none; }
-    }
-    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <a class="skip" href="#produkty" data-i18n="skip">Přeskočit na obsah</a>
-
-  <header class="top">
-    <div class="wrap nav">
-      <a href="#" class="brand" aria-label="RS s.r.o.">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M7 23 L13 9 L19 18 L25 11" fill="none" stroke="#2346cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        RS s.r.o.
-      </a>
-      <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="toggleMenu(this)">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <ul id="menu">
-        <li><a class="lnk" href="#produkty" data-i18n="nav.products">Produkty</a></li>
-        <li><a class="lnk" href="#spoluprace" data-i18n="nav.partners">Spolupráce</a></li>
-        <li><a class="lnk" href="#sluzby" data-i18n="nav.services">Vývoj na míru</a></li>
-        <li><a class="lnk" href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
-        <li><button class="lang" id="langBtn" onclick="toggleLang()" aria-label="Switch to English">EN</button></li>
-      </ul>
+<a class="skip" href="#obsah"><span data-l="cs">Přeskočit na obsah</span><span data-l="en">Skip to content</span></a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a href="/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button class="drop-btn" aria-expanded="false" aria-haspopup="true"><span data-l="cs">Produkty</span><span data-l="en">Products</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/grid/"><strong><span data-l="cs">Grid Intelligence</span><span data-l="en">Grid Intelligence</span></strong><span><span data-l="cs">Kapacity a vedení elektrické sítě</span><span data-l="en">Grid capacity and power lines</span></span></a></li><li><a href="/nabijecky/"><strong><span data-l="cs">Data nabíječek EU</span><span data-l="en">EU Charger Data</span></strong><span><span data-l="cs">Obsazenost veřejných nabíječek</span><span data-l="en">Public charger occupancy</span></span></a></li><li><a href="/navi/"><strong><span data-l="cs">Navi</span><span data-l="en">Navi</span></strong><span><span data-l="cs">3D navigace pro elektromobily</span><span data-l="en">3D navigation for EVs</span></span></a></li></ul></li><li><a class="lnk" href="/spoluprace/"><span data-l="cs">Spolupráce</span><span data-l="en">Partnerships</span></a></li><li><a class="lnk" href="/vyvoj/"><span data-l="cs">Vývoj na míru</span><span data-l="en">Custom software</span></a></li><li><a class="lnk" href="/kontakt/"><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></a></li>
+      <li><button class="lang" id="langBtn" onclick="toggleLang()">EN</button></li>
+    </ul>
+  </div>
+</header>
+<main id="obsah">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span data-l="cs">Data a software pro energetiku a elektromobilitu</span><span data-l="en">Data and software for energy and e-mobility</span></h1>
+      <p class="lede"><span data-l="cs">Kde má elektrická síť volnou kapacitu, kdy jsou veřejné nabíječky obsazené a jak se s elektromobilem dostat z místa na místo. Stavíme na to vlastní produkty a pro firmy a úřady vyvíjíme software na míru.</span><span data-l="en">Where the power grid has spare capacity, when public chargers are busy, and how to get from A to B in an electric car. We build our own products around these questions and develop custom software for companies and the public sector.</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:hello@sro.rs?subject=Uk%C3%A1zka%20produkt%C5%AF"><span data-l="cs">Domluvit ukázku</span><span data-l="en">Book a demo</span></a>
+        <a class="btn btn-outline" href="#produkty"><span data-l="cs">Naše produkty</span><span data-l="en">Our products</span></a>
+      </div>
     </div>
-  </header>
-
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-text">
-        <h1 data-i18n="hero.h1">Data a software pro energetiku a elektromobilitu</h1>
-        <p class="lede" data-i18n="hero.lede">Kde má elektrická síť volnou kapacitu, kdy jsou veřejné nabíječky obsazené a jak se s elektromobilem dostat z místa na místo. Stavíme na to tři vlastní nástroje a pro firmy a úřady vyvíjíme software na míru.</p>
-        <div class="actions">
-          <a class="btn btn-light" href="mailto:hello@sro.rs?subject=Uk%C3%A1zka%20produkt%C5%AF" data-i18n="hero.cta1">Domluvit ukázku</a>
-          <a class="btn btn-ghost" href="#produkty" data-i18n="hero.cta2">Prohlédnout produkty</a>
-        </div>
-      </div>
-      <div class="hero-shot">
-        <div class="frame">
-          <div class="frame-bar"><i></i><i></i><i></i><span>Grid Intelligence</span></div>
-          <img src="img/grid-kapacita.webp" width="1266" height="665" alt="Mapa Grid Intelligence: kapacita pro připojení výroby na vysokém napětí v Česku, Rakousku a na Slovensku, barevně od vysoké po nedostupnou" data-i18n-alt="hero.alt" fetchpriority="high">
-        </div>
-      </div>
+    <div class="collage" aria-hidden="false">
+      <div class="c1"><div class="frame"><img data-l="cs" src="/img/cs/grid-kapacita-sm.webp" alt="Grid Intelligence: kapacita pro připojení výroby" loading="eager" decoding="async"><img data-l="en" src="/img/en/grid-kapacita-sm.webp" alt="Grid Intelligence: connection capacity for generation" loading="eager" decoding="async"></div></div>
+      <div class="c3"><div class="frame"><img data-l="cs" src="/img/cs/navi-plan.webp" alt="Navi: plán nabíjení elektromobilu" loading="eager" decoding="async"><img data-l="en" src="/img/en/navi-plan.webp" alt="Navi: EV charging plan" loading="eager" decoding="async"></div></div>
+      <div class="c2"><div class="frame"><img data-l="cs" src="/img/cs/navi-3d-sm.webp" alt="Navi: 3D navigace městem" loading="eager" decoding="async"><img data-l="en" src="/img/en/navi-3d-sm.webp" alt="Navi: 3D city navigation" loading="eager" decoding="async"></div></div>
     </div>
   </div>
-  <div class="wrap"><p class="hero-caption" data-i18n="hero.cap">Grid Intelligence: kde se dá připojit nová výroba na vysokém napětí. Snímek prototypu, data provozovatelů sítí a OpenStreetMap.</p></div>
+</section>
 
-  <main>
-    <section id="produkty">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 data-i18n="prod.h2">Tři produkty, jeden datový základ</h2>
-          <p data-i18n="prod.p">Všechny tři jsou prototypy ve vývoji. Fungují na skutečných datech a už teď se dají ukázat partnerům, investorům nebo použít jako podklad k dotačnímu projektu.</p>
-        </div>
-
-        <article class="product" id="grid">
-          <div class="p-text">
-            <div class="status" data-i18n="grid.status">Prototyp, použitelný na ukázky</div>
-            <h3>Grid Intelligence</h3>
-            <p class="p-sub" data-i18n="grid.sub">Mapa kapacit a vedení elektrické sítě</p>
-            <p data-i18n="grid.p">Ukazuje, kde má distribuční a přenosová soustava volnou kapacitu pro novou výrobu, úložiště nebo odběr. Data se pravidelně stahují z toho, co provozovatelé sítí sami zveřejňují, a skládají se na jednu mapu Česka, Rakouska a Slovenska.</p>
-            <ul class="p-list">
-              <li data-i18n="grid.l1">Kapacita podle napěťové hladiny (NN až ZVN) a výhledu do let 2030–2036</li>
-              <li data-i18n="grid.l2">Vedení, kabely, trafostanice a elektrárny na jedné mapě</li>
-              <li data-i18n="grid.l3">Plánované i aktuální odstávky a změny v datech</li>
-              <li data-i18n="grid.l4">Detail místa: nejbližší rozvodny, odhad napájecí cesty, spolehlivost sítě</li>
-              <li data-i18n="grid.l5">API pro napojení na vlastní systémy</li>
-            </ul>
-            <p class="p-for"><strong data-i18n="for">Pro koho:</strong> <span data-i18n="grid.for">developery fotovoltaik, bateriových úložišť a nabíjecích hubů, průmysl, obce a poradce, kteří řeší připojení k síti.</span></p>
-          </div>
-          <div class="gallery" data-gallery>
-            <div class="frame">
-              <div class="frame-bar"><i></i><i></i><i></i><span>Grid Intelligence</span></div>
-              <img src="img/grid-detail.webp" width="1266" height="665" loading="lazy" alt="">
-            </div>
-            <div class="tabs" role="tablist" aria-label="Snímky Grid Intelligence">
-              <button class="tab" role="tab" aria-selected="true" data-src="img/grid-detail.webp" data-i18n="grid.t1" data-cap="grid.c1">Detail místa</button>
-              <button class="tab" role="tab" aria-selected="false" data-src="img/grid-sit.webp" data-i18n="grid.t2" data-cap="grid.c2">Síť</button>
-              <button class="tab" role="tab" aria-selected="false" data-src="img/grid-odstavky.webp" data-i18n="grid.t3" data-cap="grid.c3">Odstávky</button>
-            </div>
-            <p class="shot-cap" aria-live="polite"></p>
-          </div>
-        </article>
-
-        <article class="product flip" id="nabijecky">
-          <div class="p-text">
-            <div class="status" data-i18n="ev.status">Prototyp, sběr dat běží</div>
-            <h3 data-i18n="ev.h3">Data nabíječek EU</h3>
-            <p class="p-sub" data-i18n="ev.sub">Historie obsazenosti veřejných nabíječek</p>
-            <p data-i18n="ev.p">Každých pět minut zjišťuje z otevřených zdrojů, které veřejné nabíječky jsou volné, obsazené nebo mimo provoz, a ukládá historii. Z ní je vidět, kdy a kde bývají nabíječky plné. Dnes přes půl milionu nabíjecích bodů z více než deseti evropských zemí.</p>
-            <ul class="p-list">
-              <li data-i18n="ev.l1">Živý stav a historie po jednotlivých nabíjecích bodech, bez duplicit mezi zdroji</li>
-              <li data-i18n="ev.l2">Mapa s filtrem podle země, provozovatele a výkonu</li>
-              <li data-i18n="ev.l3">Grafy obsazenosti a nejvytíženějších hodin</li>
-              <li data-i18n="ev.l4">U každého zdroje se hlídá licence</li>
-              <li data-i18n="ev.l5">Připravujeme export ve formátu DATEX II a napojení českých provozovatelů podle nařízení AFIR</li>
-            </ul>
-            <p class="p-for"><strong data-i18n="for">Pro koho:</strong> <span data-i18n="ev.for">provozovatele nabíjecích sítí, plánovače infrastruktury, města a navigace.</span></p>
-          </div>
-          <div class="gallery" data-gallery>
-            <div class="frame">
-              <div class="frame-bar"><i></i><i></i><i></i><span data-i18n="ev.h3">Data nabíječek EU</span></div>
-              <img src="img/nabijecky-prehled.webp" width="1266" height="665" loading="lazy" alt="">
-            </div>
-            <div class="tabs" role="tablist" aria-label="Snímky Data nabíječek EU">
-              <button class="tab" role="tab" aria-selected="true" data-src="img/nabijecky-prehled.webp" data-i18n="ev.t1" data-cap="ev.c1">Přehled</button>
-              <button class="tab" role="tab" aria-selected="false" data-src="img/nabijecky-mapa.webp" data-i18n="ev.t2" data-cap="ev.c2">Mapa</button>
-              <button class="tab" role="tab" aria-selected="false" data-src="img/nabijecky-grafy.webp" data-i18n="ev.t3" data-cap="ev.c3">Grafy</button>
-            </div>
-            <p class="shot-cap" aria-live="polite"></p>
-          </div>
-        </article>
-
-        <article class="product" id="navi">
-          <div class="p-text">
-            <div class="status" data-i18n="navi.status">Prototyp, testovací verze</div>
-            <h3>Navi</h3>
-            <p class="p-sub" data-i18n="navi.sub">3D navigace pro Českou republiku</p>
-            <p data-i18n="navi.p">Autonavigace s 3D mapou Česka, postavená na otevřených mapových datech a vlastním plánovači tras. Nepotřebuje žádnou placenou mapovou službu a plynule běží i v telefonu.</p>
-            <ul class="p-list">
-              <li data-i18n="navi.l1">3D mapa a navigace s hlasovými pokyny a jízdními pruhy</li>
-              <li data-i18n="navi.l2">Radary a úseková měření</li>
-              <li data-i18n="navi.l3">Volba mezi nejrychlejší trasou a trasou po bezpečnějších silnicích</li>
-              <li data-i18n="navi.l4">Plánování tras pro elektromobily se zastávkami na nabíjení (ve vývoji)</li>
-            </ul>
-            <p class="p-for"><strong data-i18n="for">Pro koho:</strong> <span data-i18n="navi.for">flotily a autopůjčovny s elektromobily, výrobce a prodejce aut, partnery, kteří chtějí vlastní navigaci pod svou značkou.</span></p>
-          </div>
-          <div class="gallery" data-gallery>
-            <div class="frame">
-              <div class="frame-bar"><i></i><i></i><i></i><span>Navi</span></div>
-              <img src="img/navi-3d.webp" width="1280" height="665" loading="lazy" alt="">
-            </div>
-            <div class="tabs" role="tablist" aria-label="Snímky Navi">
-              <button class="tab" role="tab" aria-selected="true" data-src="img/navi-3d.webp" data-i18n="navi.t1" data-cap="navi.c1">Navigace</button>
-              <button class="tab" role="tab" aria-selected="false" data-src="img/navi-trasa.webp" data-i18n="navi.t2" data-cap="navi.c2">Volba trasy</button>
-            </div>
-            <p class="shot-cap" aria-live="polite"></p>
-          </div>
-        </article>
-
-        <div class="linkage">
-          <svg width="196" height="56" viewBox="0 0 196 56" role="img" aria-label="Grid a Data nabíječek předávají data do Navi">
-            <rect x="1" y="2" width="62" height="22" rx="5" fill="#e7ecfc"/><text x="32" y="17" text-anchor="middle" font-size="11" font-family="IBM Plex Sans, sans-serif" fill="#1a37a8">Grid</text>
-            <rect x="1" y="32" width="62" height="22" rx="5" fill="#e7ecfc"/><text x="32" y="47" text-anchor="middle" font-size="11" font-family="IBM Plex Sans, sans-serif" fill="#1a37a8">Nabíječky</text>
-            <path d="M64 43 H112 M104 37 L112 43 L104 49" fill="none" stroke="#2346cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M64 13 H92 V30" fill="none" stroke="#9aa6c2" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <rect x="114" y="32" width="80" height="22" rx="5" fill="#2346cf"/><text x="154" y="47" text-anchor="middle" font-size="11" font-family="IBM Plex Sans, sans-serif" fill="#fff">Navi</text>
-          </svg>
-          <p data-i18n-html="link.p"><strong>Produkty na sebe navazují.</strong> Navi plánuje nabíjení podle dat o obsazenosti nabíječek a Grid ukazuje, kde má smysl stavět nové nabíjecí body. Data i mapové podklady jsou vlastní, takže je lze nabídnout i samostatně přes API.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="spoluprace">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 data-i18n="par.h2">Hledáme partnery a pilotní projekty</h2>
-          <p data-i18n="par.p">Produkty dotahujeme do ostrého provozu a chceme je ladit na skutečných potřebách. Ozvěte se, pokud vás některá z těchto forem spolupráce zajímá.</p>
-        </div>
-        <div class="offer">
-          <div><h3 data-i18n="par.o1h">Ukázka a konzultace</h3><p data-i18n="par.o1p">Projdeme s vámi prototyp na datech z vašeho území nebo segmentu a probereme, co by vám pomohlo.</p></div>
-          <div><h3 data-i18n="par.o2h">Pilotní nasazení</h3><p data-i18n="par.o2p">Omezený provoz pro jednu firmu, obec nebo flotilu, s úpravami podle vašich procesů.</p></div>
-          <div><h3 data-i18n="par.o3h">Dotační a výzkumné projekty</h3><p data-i18n="par.o3p">Do společné žádosti dodáme technické řešení, popis architektury a funkční prototyp jako doklad proveditelnosti.</p></div>
-          <div><h3 data-i18n="par.o4h">Data přes API</h3><p data-i18n="par.o4p">Kapacity sítě nebo obsazenost nabíječek napojíme do vašich systémů, s jasně uvedenými zdroji a licencemi.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sluzby">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 data-i18n="srv.h2">Vývoj na míru</h2>
-          <p data-i18n="srv.p">Stejný tým a stejné postupy nabízíme i pro vaše vlastní projekty, od analýzy po provoz.</p>
-        </div>
-        <div class="services">
-          <div><h3 data-i18n="srv.s1h">Aplikace na míru</h3><p data-i18n="srv.s1p">Webové a mobilní aplikace pro Android i iOS.</p></div>
-          <div><h3 data-i18n="srv.s2h">Mapy a geodata</h3><p data-i18n="srv.s2p">Vlastní mapové podklady, plánování tras a práce s otevřenými daty.</p></div>
-          <div><h3 data-i18n="srv.s3h">Integrace a sběr dat</h3><p data-i18n="srv.s3p">Propojení systémů, pravidelné stahování a čištění dat, API.</p></div>
-          <div><h3 data-i18n="srv.s4h">Digitalizace procesů</h3><p data-i18n="srv.s4p">Z papíru a tabulek do systému, který lidé opravdu používají.</p></div>
-          <div><h3 data-i18n="srv.s5h">Veřejné zakázky</h3><p data-i18n="srv.s5p">Technická část nabídky, dokumentace a dodávka pro veřejný sektor.</p></div>
-          <div><h3 data-i18n="srv.s6h">Provoz a správa</h3><p data-i18n="srv.s6p">Monitoring, aktualizace a podpora po nasazení.</p></div>
-        </div>
-        <ol class="steps">
-          <li><h3 data-i18n="st.1h">Analýza</h3><p data-i18n="st.1p">Zmapujeme potřeby, data a rozsah.</p></li>
-          <li><h3 data-i18n="st.2h">Prototyp</h3><p data-i18n="st.2p">Rychle postavíme funkční verzi na skutečných datech.</p></li>
-          <li><h3 data-i18n="st.3h">Vývoj</h3><p data-i18n="st.3p">Dotahujeme po krocích, s pravidelnými ukázkami.</p></li>
-          <li><h3 data-i18n="st.4h">Provoz</h3><p data-i18n="st.4p">Nasazení, zaškolení a dlouhodobá podpora.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="kontakt">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 data-i18n="ct.h2">Napište nám</h2>
-          <p data-i18n="ct.p">Rádi vám produkty ukážeme naživo. Stačí krátce popsat, čemu se věnujete.</p>
-        </div>
-        <div class="contact">
-          <div>
-            <a class="mail" href="mailto:hello@sro.rs">hello@sro.rs</a>
-            <div class="actions">
-              <a class="btn btn-light" href="mailto:hello@sro.rs?subject=Uk%C3%A1zka%20produkt%C5%AF" data-i18n="ct.b1">Domluvit ukázku</a>
-              <a class="btn btn-ghost" href="mailto:hello@sro.rs?subject=Spolupr%C3%A1ce%20na%20projektu" data-i18n="ct.b2">Navrhnout spolupráci</a>
-            </div>
-          </div>
-          <div class="facts">
-            <p><strong>RS s.r.o.</strong><br>Korunní 1208/74<br>101 00 Praha – Vinohrady</p>
-            <p><span data-i18n="ct.ico">IČO</span>: 08873585<br><span data-i18n="ct.reg">Spisová značka</span>: C 326800 <span data-i18n="ct.court">vedená u Městského soudu v Praze</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>© <span id="year">2026</span> RS s.r.o.</p>
-      <p data-i18n="ft.data">Mapové podklady na snímcích: © přispěvatelé OpenStreetMap (ODbL), Protomaps. Údaje o síti a nabíječkách pocházejí z veřejných zdrojů provozovatelů.</p>
+<section id="produkty">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="cs">Tři produkty, jeden datový základ</span><span data-l="en">Three products, one data foundation</span></h2>
+      <p><span data-l="cs">Všechny tři jsou prototypy ve vývoji. Fungují na skutečných datech a už teď se dají ukázat partnerům, investorům nebo použít jako podklad k dotačnímu projektu.</span><span data-l="en">All three are prototypes in development. They run on real data and can already be shown to partners and investors or used as the basis of a grant application.</span></p>
     </div>
-  </footer>
+    <div class="products">
+      <a class="p-card" href="/grid/">
+        <div class="shot"><div class="frame" style="border:0;border-radius:0;box-shadow:none"><img data-l="cs" src="/img/cs/grid-detail-sm.webp" alt="Detail místa v Grid Intelligence" loading="lazy" decoding="async"><img data-l="en" src="/img/en/grid-detail-sm.webp" alt="Location detail in Grid Intelligence" loading="lazy" decoding="async"></div></div>
+        <div class="body"><span class="status"><span data-l="cs">Prototyp</span><span data-l="en">Prototype</span></span><h3>Grid Intelligence</h3>
+          <p><span data-l="cs">Mapa volné kapacity a vedení elektrické sítě v Česku, Rakousku a na Slovensku, z dat provozovatelů.</span><span data-l="en">Map of spare capacity and power lines in Czechia, Austria and Slovakia, from operators’ data.</span></p>
+          <span class="more"><span data-l="cs">Více o Grid Intelligence</span><span data-l="en">More about Grid Intelligence</span></span></div>
+      </a>
+      <a class="p-card" href="/nabijecky/">
+        <div class="shot"><div class="frame" style="border:0;border-radius:0;box-shadow:none"><img data-l="cs" src="/img/cs/nabijecky-prehled-sm.webp" alt="Přehled obsazenosti nabíječek" loading="lazy" decoding="async"><img data-l="en" src="/img/en/nabijecky-prehled-sm.webp" alt="Charger occupancy overview" loading="lazy" decoding="async"></div></div>
+        <div class="body"><span class="status"><span data-l="cs">Prototyp</span><span data-l="en">Prototype</span></span><h3><span data-l="cs">Data nabíječek EU</span><span data-l="en">EU Charger Data</span></h3>
+          <p><span data-l="cs">Živý stav a historie obsazenosti přes půl milionu veřejných nabíjecích bodů v Evropě.</span><span data-l="en">Live status and occupancy history of over half a million public charging points in Europe.</span></p>
+          <span class="more"><span data-l="cs">Více o datech nabíječek</span><span data-l="en">More about charger data</span></span></div>
+      </a>
+      <a class="p-card" href="/navi/">
+        <div class="shot"><div class="frame" style="border:0;border-radius:0;box-shadow:none"><img data-l="cs" src="/img/cs/navi-3d-sm.webp" alt="3D navigace Navi" loading="lazy" decoding="async"><img data-l="en" src="/img/en/navi-3d-sm.webp" alt="Navi 3D navigation" loading="lazy" decoding="async"></div></div>
+        <div class="body"><span class="status"><span data-l="cs">Prototyp</span><span data-l="en">Prototype</span></span><h3>Navi</h3>
+          <p><span data-l="cs">3D navigace pro Česko s plánem nabíjení pro elektromobily a radary, bez placených mapových služeb.</span><span data-l="en">3D navigation for Czechia with EV charging plans and speed cameras, without paid map services.</span></p>
+          <span class="more"><span data-l="cs">Více o Navi</span><span data-l="en">More about Navi</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <script>
-    const EN = {
-      'skip': 'Skip to content',
-      'nav.products': 'Products', 'nav.partners': 'Partnerships', 'nav.services': 'Custom software', 'nav.contact': 'Contact',
-      'hero.h1': 'Data and software for energy and e-mobility',
-      'hero.lede': 'Where the power grid has spare capacity, when public chargers are busy, and how to get from A to B in an electric car. We are building three products around these questions, and we develop custom software for companies and the public sector.',
-      'hero.cta1': 'Book a demo', 'hero.cta2': 'See the products',
-      'hero.alt': 'Grid Intelligence map: medium-voltage connection capacity for generation in Czechia, Austria and Slovakia, coloured from high to unavailable',
-      'hero.cap': 'Grid Intelligence: where new generation can connect at medium voltage. Prototype screenshot, grid operator data and OpenStreetMap.',
-      'prod.h2': 'Three products, one data foundation',
-      'prod.p': 'All three are prototypes in development. They run on real data and can already be shown to partners and investors or used as the basis of a grant application.',
-      'for': 'Who it’s for:',
-      'grid.status': 'Prototype, ready for demos',
-      'grid.sub': 'Map of power grid capacity and lines',
-      'grid.p': 'Shows where the distribution and transmission grid has room for new generation, storage or load. Data is collected regularly from what grid operators publish themselves and combined into one map of Czechia, Austria and Slovakia.',
-      'grid.l1': 'Capacity by voltage level (LV to EHV) and outlook to 2030–2036',
-      'grid.l2': 'Lines, cables, substations and power plants on one map',
-      'grid.l3': 'Planned and current outages, and changes in the data',
-      'grid.l4': 'Location detail: nearest substations, estimated supply path, grid reliability',
-      'grid.l5': 'API for connecting your own systems',
-      'grid.for': 'developers of solar, battery storage and charging hubs, industry, municipalities and consultants dealing with grid connections.',
-      'grid.t1': 'Location detail', 'grid.t2': 'Network', 'grid.t3': 'Outages',
-      'grid.c1': 'A point in Brno: published capacity by voltage level and the nearest substations.',
-      'grid.c2': 'Lines and substations; brighter and wider means higher voltage.',
-      'grid.c3': 'Planned outages published by the operators.',
-      'ev.status': 'Prototype, data collection running',
-      'ev.h3': 'EU Charger Data',
-      'ev.sub': 'Occupancy history of public chargers',
-      'ev.p': 'Every five minutes it checks open data sources to see which public chargers are free, occupied or out of service, and stores the history. That shows when and where chargers tend to be full. Currently over half a million charging points from more than ten European countries.',
-      'ev.l1': 'Live status and history per charging point, deduplicated across sources',
-      'ev.l2': 'Map filtered by country, operator and power',
-      'ev.l3': 'Occupancy charts and busiest hours',
-      'ev.l4': 'The licence of every source is tracked',
-      'ev.l5': 'In preparation: DATEX II export and data from Czech operators under the AFIR regulation',
-      'ev.for': 'charging network operators, infrastructure planners, cities and navigation apps.',
-      'ev.t1': 'Overview', 'ev.t2': 'Map', 'ev.t3': 'Charts',
-      'ev.c1': 'Live status of charging points by country.',
-      'ev.c2': 'Charging locations across Europe with filters.',
-      'ev.c3': 'Share of occupied points over time by country.',
-      'navi.status': 'Prototype, test version',
-      'navi.sub': '3D navigation for the Czech Republic',
-      'navi.p': 'Car navigation with a 3D map of Czechia, built on open map data and our own route planner. It needs no paid map service and runs smoothly on a phone.',
-      'navi.l1': '3D map and voice guidance with lane hints',
-      'navi.l2': 'Speed cameras and average speed checks',
-      'navi.l3': 'Choice between the fastest route and a route on safer roads',
-      'navi.l4': 'Route planning for electric cars with charging stops (in development)',
-      'navi.for': 'EV fleets and rental companies, car makers and dealers, partners who want their own branded navigation.',
-      'navi.t1': 'Navigation', 'navi.t2': 'Route choice',
-      'navi.c1': 'Simulated drive through Prague with turn and lane guidance.',
-      'navi.c2': 'Route planning with a choice of safer roads or the fastest way.',
-      'link.p': '<strong>The products build on each other.</strong> Navi plans charging from the charger occupancy data, and Grid shows where new charging points make sense. The data and map base are our own, so they can also be offered separately via API.',
-      'par.h2': 'Looking for partners and pilot projects',
-      'par.p': 'We are taking the products to production and want to shape them around real needs. Get in touch if any of these forms of cooperation interests you.',
-      'par.o1h': 'Demo and consultation', 'par.o1p': 'We walk you through a prototype on data from your area or segment and discuss what would help you.',
-      'par.o2h': 'Pilot deployment', 'par.o2p': 'Limited operation for one company, municipality or fleet, adapted to your processes.',
-      'par.o3h': 'Grant and research projects', 'par.o3p': 'For a joint application we supply the technical solution, architecture description and a working prototype as proof of feasibility.',
-      'par.o4h': 'Data via API', 'par.o4p': 'We connect grid capacity or charger occupancy to your systems, with sources and licences clearly stated.',
-      'srv.h2': 'Custom software', 'srv.p': 'The same team and methods are available for your own projects, from analysis to operation.',
-      'srv.s1h': 'Custom applications', 'srv.s1p': 'Web and mobile apps for Android and iOS.',
-      'srv.s2h': 'Maps and geodata', 'srv.s2p': 'Own map layers, route planning and work with open data.',
-      'srv.s3h': 'Integration and data collection', 'srv.s3p': 'Connecting systems, regular data harvesting and cleaning, APIs.',
-      'srv.s4h': 'Process digitalisation', 'srv.s4p': 'From paper and spreadsheets to a system people actually use.',
-      'srv.s5h': 'Public procurement', 'srv.s5p': 'Technical part of bids, documentation and delivery for the public sector.',
-      'srv.s6h': 'Operation and maintenance', 'srv.s6p': 'Monitoring, updates and support after launch.',
-      'st.1h': 'Analysis', 'st.1p': 'We map the needs, data and scope.',
-      'st.2h': 'Prototype', 'st.2p': 'We quickly build a working version on real data.',
-      'st.3h': 'Development', 'st.3p': 'We finish it step by step, with regular demos.',
-      'st.4h': 'Operation', 'st.4p': 'Launch, training and long-term support.',
-      'ct.h2': 'Write to us', 'ct.p': 'We are happy to show you the products live. Just tell us briefly what you work on.',
-      'ct.b1': 'Book a demo', 'ct.b2': 'Propose a project',
-      'ct.ico': 'Company ID', 'ct.reg': 'Registration', 'ct.court': 'at the Municipal Court in Prague',
-      'ft.data': 'Map data in screenshots: © OpenStreetMap contributors (ODbL), Protomaps. Grid and charger data come from operators’ public sources.'
-    };
-    const CS_CAP = {
-      'grid.c1': 'Místo v Brně: zveřejněná kapacita podle napěťových hladin a nejbližší rozvodny.',
-      'grid.c2': 'Vedení a rozvodny; čím jasnější a širší čára, tím vyšší napětí.',
-      'grid.c3': 'Plánované odstávky, které zveřejňují provozovatelé.',
-      'ev.c1': 'Živý stav nabíjecích bodů po zemích.',
-      'ev.c2': 'Nabíjecí lokality v Evropě s filtry.',
-      'ev.c3': 'Podíl obsazených bodů v čase podle zemí.',
-      'navi.c1': 'Simulovaná jízda Prahou s pokyny k odbočení a jízdním pruhům.',
-      'navi.c2': 'Plánování trasy s volbou bezpečnějších silnic nebo nejrychlejší cesty.'
-    };
-    const CS = {};
-    document.querySelectorAll('[data-i18n]').forEach(el => { CS[el.dataset.i18n] = el.textContent; });
-    document.querySelectorAll('[data-i18n-html]').forEach(el => { CS[el.dataset.i18nHtml] = el.innerHTML; });
-    document.querySelectorAll('[data-i18n-alt]').forEach(el => { CS[el.dataset.i18nAlt] = el.alt; });
-    Object.assign(CS, CS_CAP);
-    let lang = 'cs';
-    const t = k => (lang === 'en' ? EN : CS)[k] ?? CS[k] ?? '';
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" style="margin-bottom:24px">
+        <h2><span data-l="cs">Produkty na sebe navazují</span><span data-l="en">The products build on each other</span></h2>
+        <p><span data-l="cs">Data i mapové podklady jsou vlastní. Každý produkt funguje samostatně, dohromady dávají víc.</span><span data-l="en">The data and map base are our own. Each product works on its own; together they do more.</span></p>
+      </div>
+      <ul class="points">
+        <li><strong><span data-l="cs">Navi plánuje nabíjení podle reálné obsazenosti</span><span data-l="en">Navi plans charging from real occupancy</span></strong><span><span data-l="cs">Z historie nabíječek ví, kde bývá plno, a počítá se zálohou.</span><span data-l="en">Charger history tells it where stations tend to be full, so it plans with a backup.</span></span></li>
+        <li><strong><span data-l="cs">Grid ukazuje, kde stavět</span><span data-l="en">Grid shows where to build</span></strong><span><span data-l="cs">Kapacita sítě a vytížení nabíječek dohromady ukážou, kde má smysl nový nabíjecí bod.</span><span data-l="en">Grid capacity combined with charger load shows where a new charging point makes sense.</span></span></li>
+        <li><strong><span data-l="cs">Data přes API</span><span data-l="en">Data via API</span></strong><span><span data-l="cs">Kapacity i obsazenost se dají napojit do vašich systémů, se zdroji a licencemi.</span><span data-l="en">Capacity and occupancy can feed your systems, with sources and licences stated.</span></span></li>
+      </ul>
+    </div>
+    <figure class="fig"><div class="frame"><img data-l="cs" src="/img/cs/navi-graf.webp" alt="Navi: stav baterie podél trasy s nabíjecí zastávkou" loading="lazy" decoding="async"><img data-l="en" src="/img/en/navi-graf.webp" alt="Navi: battery level along the route with a charging stop" loading="lazy" decoding="async"></div><figcaption><span data-l="cs">Navi: stav baterie podél trasy Praha – Brno s jednou nabíjecí zastávkou.</span><span data-l="en">Navi: battery level along the Prague – Brno route with one charging stop.</span></figcaption></figure>
+  </div>
+</section>
 
-    function updateCaption(g) {
-      const tab = g.querySelector('.tab[aria-selected="true"]');
-      const img = g.querySelector('img');
-      g.querySelector('.shot-cap').textContent = t(tab.dataset.cap);
-      img.alt = t(tab.dataset.cap);
-    }
-    function setLang(l) {
-      lang = l;
-      document.documentElement.lang = l;
-      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-      document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
-      document.querySelectorAll('[data-gallery]').forEach(updateCaption);
-      const b = document.getElementById('langBtn');
-      b.textContent = l === 'cs' ? 'EN' : 'CZ';
-      b.setAttribute('aria-label', l === 'cs' ? 'Switch to English' : 'Přepnout do češtiny');
-      document.title = l === 'cs' ? 'RS s.r.o. — data a software pro energetiku a elektromobilitu' : 'RS s.r.o. — data and software for energy and e-mobility';
-    }
-    function toggleLang() { setLang(lang === 'cs' ? 'en' : 'cs'); }
-    function toggleMenu(btn) {
-      const m = document.getElementById('menu');
-      const open = m.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
-    }
-    document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
-      document.getElementById('menu').classList.remove('open');
-      document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
-    }));
-
-    document.querySelectorAll('[data-gallery]').forEach(g => {
-      const img = g.querySelector('img');
-      g.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
-        g.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === tab ? 'true' : 'false'));
-        img.src = tab.dataset.src;
-        updateCaption(g);
-      }));
-      updateCaption(g);
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const nav = navigator.language || '';
-    setLang(nav.startsWith('cs') || nav.startsWith('sk') ? 'cs' : 'en');
-  </script>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="cs">Jak můžeme spolupracovat</span><span data-l="en">How we can work together</span></h2>
+      <p><span data-l="cs">Hledáme partnery pro pilotní nasazení a společné projekty. Stejný tým dodává i software na míru.</span><span data-l="en">We are looking for partners for pilots and joint projects. The same team also builds custom software.</span></p>
+    </div>
+    <div class="next">
+      <a href="/spoluprace/"><small><span data-l="cs">Piloty, dotace, API</span><span data-l="en">Pilots, grants, API</span></small><strong><span data-l="cs">Spolupráce na produktech</span><span data-l="en">Partnering on our products</span></strong></a>
+      <a href="/vyvoj/"><small><span data-l="cs">Aplikace, mapy, integrace</span><span data-l="en">Apps, maps, integration</span></small><strong><span data-l="cs">Vývoj na míru</span><span data-l="en">Custom software</span></strong></a>
+    </div>
+  </div>
+</section>
+<section><div class="wrap"><div class="cta-band">
+  <div><h2><span data-l="cs">Ukážeme vám to naživo</span><span data-l="en">We’ll show you live</span></h2><p><span data-l="cs">Krátké online představení na datech z vašeho území nebo segmentu.</span><span data-l="en">A short online walkthrough on data from your area or segment.</span></p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="mailto:hello@sro.rs?subject=Uk%C3%A1zka%20produkt%C5%AF"><span data-l="cs">Domluvit ukázku</span><span data-l="en">Book a demo</span></a>
+    <a class="btn btn-outline" href="/kontakt/"><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></a>
+  </div>
+</div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+        <p style="margin-top:10px"><span data-l="cs">Data a software pro energetiku a elektromobilitu.</span><span data-l="en">Data and software for energy and e-mobility.</span></p>
+      </div>
+      <div>
+        <h3><span data-l="cs">Produkty</span><span data-l="en">Products</span></h3>
+        <ul>
+          <li><a href="/grid/">Grid Intelligence</a></li>
+          <li><a href="/nabijecky/"><span data-l="cs">Data nabíječek EU</span><span data-l="en">EU Charger Data</span></a></li>
+          <li><a href="/navi/">Navi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="cs">Firma</span><span data-l="en">Company</span></h3>
+        <ul>
+          <li><a href="/spoluprace/"><span data-l="cs">Spolupráce</span><span data-l="en">Partnerships</span></a></li>
+          <li><a href="/vyvoj/"><span data-l="cs">Vývoj na míru</span><span data-l="en">Custom software</span></a></li>
+          <li><a href="/kontakt/"><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="cs">Kontakt</span><span data-l="en">Contact</span></h3>
+        <ul>
+          <li><a href="mailto:hello@sro.rs">hello@sro.rs</a></li>
+          <li>Korunní 1208/74<br>101 00 Praha</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>© <span id="year">2026</span> RS s.r.o. · <span data-l="cs">IČO</span><span data-l="en">Company ID</span> 08873585 · <span data-l="cs">zapsaná u Městského soudu v Praze, oddíl C, vložka 326800</span><span data-l="en">registered at the Municipal Court in Prague, section C, file 326800</span></p>
+      <p><span data-l="cs">Mapové podklady na snímcích: © přispěvatelé OpenStreetMap (ODbL), Protomaps. Údaje o síti a nabíječkách pocházejí z veřejných zdrojů provozovatelů.</span><span data-l="en">Map data in screenshots: © OpenStreetMap contributors (ODbL), Protomaps. Grid and charger data come from operators’ public sources.</span></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
 </body>
 </html>
