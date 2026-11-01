@@ -138,7 +138,7 @@ def page(path, active, title_cs, title_en, desc_cs, desc_en, body, og_image="/im
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#101010">
   <link rel="icon" href="{FAVICON}">
-  <script>(function(){{var l;try{{l=localStorage.getItem('lang')}}catch(e){{}}if(l!=='cs'&&l!=='en'){{var n=(navigator.language||'').toLowerCase();l=(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en'}}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l}})();</script>
+  <script>(function(){{var l;try{{l=localStorage.getItem('lang')}}catch(e){{}}if(l!=='cs'&&l!=='en'){{var g=document.cookie.match(/(?:^|; )geo=([A-Z]{{2}})/);if(g){{l=(g[1]==='CZ'||g[1]==='SK')?'cs':'en'}}else{{var n=(navigator.language||'').toLowerCase();l=(n.indexOf('cs')===0||n.indexOf('sk')===0)?'cs':'en'}}}}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
