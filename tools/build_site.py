@@ -193,15 +193,17 @@ def next_links(current):
 
 def product_hero(status_cs, status_en, name_cs, name_en, sub_cs, sub_en, lede_cs, lede_en, img, alt_cs, alt_en, cap_cs, cap_en):
     return f'''<section class="page-hero">
-  <div class="wrap">
-    <div class="crumb"><a href="/">{t("Úvod", "Home")}</a> / {t("Produkty", "Products")}</div>
-    <span class="status">{t(status_cs, status_en)}</span>
-    <h1>{t(name_cs, name_en)}</h1>
-    <p class="sub">{t(sub_cs, sub_en)}</p>
-    <p class="lede">{t(lede_cs, lede_en)}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="mailto:{MAIL}?subject={name_cs.replace(' ', '%20')}%20%E2%80%93%20uk%C3%A1zka">{t("Domluvit ukázku", "Book a demo")}</a>
-      <a class="btn btn-outline" href="/spoluprace/">{t("Možnosti spolupráce", "Ways to work together")}</a>
+  <div class="wrap ph-grid">
+    <div class="ph-text">
+      <div class="crumb"><a href="/">{t("Úvod", "Home")}</a> / {t("Produkty", "Products")}</div>
+      <span class="status">{t(status_cs, status_en)}</span>
+      <h1>{t(name_cs, name_en)}</h1>
+      <p class="sub">{t(sub_cs, sub_en)}</p>
+      <p class="lede">{t(lede_cs, lede_en)}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:{MAIL}?subject={name_cs.replace(' ', '%20')}%20%E2%80%93%20uk%C3%A1zka">{t("Domluvit ukázku", "Book a demo")}</a>
+        <a class="btn btn-outline" href="/spoluprace/">{t("Možnosti spolupráce", "Ways to work together")}</a>
+      </div>
     </div>
     <figure class="fig hero-shot">{shot(img, alt_cs, alt_en, eager=True)}<figcaption>{t(cap_cs, cap_en)}</figcaption></figure>
   </div>
