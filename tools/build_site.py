@@ -233,26 +233,26 @@ home = f'''<section class="hero">
 <section id="produkty">
   <div class="wrap">
     <div class="sec-head">
-      <h2>{t("Tři produkty, jeden datový základ", "Three products, one data foundation")}</h2>
-      <p>{t("Všechny tři jsou prototypy ve vývoji. Fungují na skutečných datech a už teď se dají ukázat partnerům, investorům nebo použít jako podklad k dotačnímu projektu.",
-            "All three are prototypes in development. They run on real data and can already be shown to partners and investors or used as the basis of a grant application.")}</p>
+      <h2>{t("Naše produkty", "Our products")}</h2>
+      <p>{t("Tři nástroje pro energetiku a elektromobilitu, které už běží na skutečných datech. Teď je ladíme s prvními partnery a rádi je přizpůsobíme i vám.",
+            "Three tools for energy and e-mobility, already running on real data. We are fine-tuning them with our first partners and would be glad to tailor them to you.")}</p>
     </div>
     <div class="products">
       <a class="p-card" href="/grid/">
         <div class="shot">{shot("grid-detail-sm", "Detail místa v Grid Intelligence", "Location detail in Grid Intelligence").replace('class="frame"', 'class="frame" style="border:0;border-radius:0;box-shadow:none"')}</div>
-        <div class="body"><span class="status">{t("Prototyp", "Prototype")}</span><h3>Grid Intelligence</h3>
+        <div class="body"><span class="status">{t("Pilotní provoz", "Pilot")}</span><h3>Grid Intelligence</h3>
           <p>{t("Mapa volné kapacity a vedení elektrické sítě v Česku, Rakousku a na Slovensku, z dat provozovatelů.", "Map of spare capacity and power lines in Czechia, Austria and Slovakia, from operators’ data.")}</p>
           <span class="more">{t("Více o Grid Intelligence", "More about Grid Intelligence")}</span></div>
       </a>
       <a class="p-card" href="/nabijecky/">
         <div class="shot">{shot("nabijecky-prehled-sm", "Přehled obsazenosti nabíječek", "Charger occupancy overview").replace('class="frame"', 'class="frame" style="border:0;border-radius:0;box-shadow:none"')}</div>
-        <div class="body"><span class="status">{t("Prototyp", "Prototype")}</span><h3>{t("Data nabíječek EU", "EU Charger Data")}</h3>
+        <div class="body"><span class="status">{t("Pilotní provoz", "Pilot")}</span><h3>{t("Data nabíječek EU", "EU Charger Data")}</h3>
           <p>{t("Živý stav a historie obsazenosti přes půl milionu veřejných nabíjecích bodů v Evropě.", "Live status and occupancy history of over half a million public charging points in Europe.")}</p>
           <span class="more">{t("Více o datech nabíječek", "More about charger data")}</span></div>
       </a>
       <a class="p-card" href="/navi/">
         <div class="shot">{shot("navi-3d-sm", "3D navigace Navi", "Navi 3D navigation").replace('class="frame"', 'class="frame" style="border:0;border-radius:0;box-shadow:none"')}</div>
-        <div class="body"><span class="status">{t("Prototyp", "Prototype")}</span><h3>Navi</h3>
+        <div class="body"><span class="status">{t("Pilotní provoz", "Pilot")}</span><h3>Navi</h3>
           <p>{t("3D navigace pro Česko s plánem nabíjení pro elektromobily a radary, bez placených mapových služeb.", "3D navigation for Czechia with EV charging plans and speed cameras, without paid map services.")}</p>
           <span class="more">{t("Více o Navi", "More about Navi")}</span></div>
       </a>
@@ -264,7 +264,7 @@ home = f'''<section class="hero">
   <div class="wrap split">
     <div>
       <div class="sec-head" style="margin-bottom:24px">
-        <h2>{t("Produkty na sebe navazují", "The products build on each other")}</h2>
+        <h2>{t("Jak spolu produkty souvisí", "How the products fit together")}</h2>
         <p>{t("Data i mapové podklady jsou vlastní. Každý produkt funguje samostatně, dohromady dávají víc.", "The data and map base are our own. Each product works on its own; together they do more.")}</p>
       </div>
       <ul class="points">
