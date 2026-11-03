@@ -297,3 +297,11 @@ html[data-lang="en"] [data-l="cs"], html:not([data-lang="en"]) [data-l="en"] { d
 .lb-stage.full img { max-width: none; max-height: none; cursor: zoom-out; }
 body.lb-open { overflow: hidden; }
 @media (max-width: 820px) { .lb-cap { font-size: .82rem; } }
+
+/* Řada tří snímků (Navi): stejné rámečky, aby byly horní i spodní hrany a popisky v jedné linii */
+@media (min-width: 821px) {
+  .figs-3 { align-items: stretch; }
+  .figs-3 .frame { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #0e0f11; }
+  .figs-3 .frame img { width: 100%; height: 100%; object-fit: contain; }
+  .figs-3 .zoom-hint { top: 10px; bottom: auto; }
+}
