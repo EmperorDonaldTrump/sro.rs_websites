@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6QMN4FP8RY.com.sneg.prsi"],
+        "components": [{ "/": "/prsi/r/*", "comment": "Pozvánka na rozdání (zadání 129)" }]
+      }
+    ]
+  }
+}

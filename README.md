@@ -29,6 +29,7 @@ a dotační projekty.
 | `hormuz/privacy/`, `mochomurka/privacy/`, `prsi/privacy/`, `stablegenius/privacy/` | zásady ochrany soukromí her (odkazují na ně obchody s aplikacemi) | **ne, neměnit bez důvodu** |
 | `prsi/r/` | stránka sdíleného rozdání z hry Prší | ne |
 | `.well-known/assetlinks.json` | Android App Links pro `com.sneg.prsi` | **ne, neměnit** |
+| `.well-known/apple-app-site-association` | iOS Universal Links pro Prší (`/prsi/r/*`, zdroj `prsi/distribution/web/`); `vercel.json` mu dává `Content-Type: application/json` | **ne, neměnit** |
 | `app-ads.txt` | AdMob, musí ležet v kořeni domény | **ne, neměnit** |
 | `googleb9198760f025ac60.html` | ověření Google Search Console | **ne, neměnit** |
 
