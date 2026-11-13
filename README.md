@@ -26,7 +26,7 @@ a dotační projekty.
 | `img/cs/`, `img/en/` | snímky aplikací, česká a anglická sada (WebP, `-sm` = poloviční) | ne, viz níže |
 | `tools/build_site.py` | generátor HTML stránek (všechny texty CZ i EN jsou tady) | — |
 | `tools/snimky/` | pomůcky na pořizování snímků | — |
-| `hormuz/privacy/`, `mochomurka/privacy/`, `prsi/privacy/`, `stablegenius/privacy/`, `navi/privacy/` | zásady ochrany soukromí her a Navi (odkazují na ně obchody s aplikacemi) | **ne, neměnit bez důvodu** |
+| `hormuz/privacy/`, `mochomurka/privacy/`, `prsi/privacy/`, `faraon/privacy/`, `stablegenius/privacy/`, `navi/privacy/` | zásady ochrany soukromí her a Navi (odkazují na ně obchody s aplikacemi) | **ne, neměnit bez důvodu** |
 | `prsi/r/` | stránka sdíleného rozdání z hry Prší | ne |
 | `.well-known/assetlinks.json` | Android App Links pro `com.sneg.prsi` | **ne, neměnit** |
 | `.well-known/apple-app-site-association` | iOS Universal Links pro Prší (`/prsi/r/*`, zdroj `prsi/distribution/web/`); `vercel.json` mu dává `Content-Type: application/json` | **ne, neměnit** |
