@@ -435,6 +435,15 @@ navi = product_hero(
 </section>
 <section>
   <div class="wrap">
+    <div class="sec-head"><h2>{t("Navi v telefonu", "Navi on the phone")}</h2></div>
+    <figure class="fig" style="max-width:360px;margin:0 auto">
+      <video src="/navi/video/navi-telefon.mp4" controls muted playsinline preload="metadata" style="width:100%;border-radius:16px;display:block"></video>
+      <figcaption>{t("Testovací verze pro Android: hlasové pokyny běží dál i se zamčeným telefonem, v oznámení je další odbočka a tlačítko Ukončit.", "Android test version: voice guidance keeps running with the phone locked; the notification shows the next turn and a Stop button.")}</figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <div class="wrap">
     <div class="sec-head"><h2>{t("Pro koho", "Who it’s for")}</h2></div>
     {for_list([
         ("Flotily s elektromobily", "EV fleets", "spolehlivé plánování služebních cest", "reliable planning of business trips"),
