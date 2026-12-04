@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System integrations and MCP servers for AI | RS s.r.o.</title>
+  <meta name="description" content="In-house MCP servers for secure AI access to mail, chat, documents, tickets and knowledge. Under the user’s identity, via OAuth and SSO. API integrations.">
+  <link rel="canonical" href="https://www.sro.rs/en/integrace/">
+  <link rel="alternate" hreflang="cs" href="https://www.sro.rs/integrace/">
+  <link rel="alternate" hreflang="en" href="https://www.sro.rs/en/integrace/">
+  <link rel="alternate" hreflang="x-default" href="https://www.sro.rs/integrace/">
+  <meta property="og:title" content="System integrations and MCP servers for AI | RS s.r.o.">
+  <meta property="og:description" content="In-house MCP servers for secure AI access to mail, chat, documents, tickets and knowledge. Under the user’s identity, via OAuth and SSO. API integrations.">
+  <meta property="og:url" content="https://www.sro.rs/en/integrace/">
+  <meta property="og:image" content="https://www.sro.rs/img/og-en.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RS s.r.o.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Ctext x='4' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ERS%3C/text%3E%3Ccircle cx='27' cy='21.5' r='2.4' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automation, AI agents on top of source code, MCP integrations and custom app development for companies.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "A service through which AI works with a company system, following the Model Context Protocol standard. It defines what AI may do (read tickets, search documents, prepare a draft reply) and does it under a specific user’s identity."}}, {"@type": "Question", "name": "Will AI see data the user has no access to?", "acceptedAnswer": {"@type": "Answer", "text": "No. All servers run under the identity of a specific user and respect that user’s permissions."}}, {"@type": "Question", "name": "Why aren’t off-the-shelf connectors enough?", "acceptedAnswer": {"@type": "Answer", "text": "They often don’t cover the actions you need or require a sign-in method company security doesn’t permit, typically long-lived API tokens. Our servers use OAuth and SSO."}}, {"@type": "Question", "name": "Do you also build integrations without AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We connect systems via APIs, build regular data collection and cleaning, and reporting. Our own data products are built on exactly that."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "System integrations and MCP servers", "description": "In-house MCP servers for secure AI access to company mail, chat, documents, tickets and knowledge; API integrations and data collection.", "serviceType": "System integrations and MCP servers", "url": "https://www.sro.rs/en/integrace/", "provider": {"@id": "https://www.sro.rs/#org"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a href="/en/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button class="drop-btn is-current" aria-expanded="false" aria-haspopup="true">Services<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/ai-automatizace/"><strong>AI automation</strong><span>Assistant, tickets, SLA, traceability</span></a></li><li><a href="/en/ai-agenti/"><strong>AI agents on your code</strong><span>Knowledge platform and autonomous team</span></a></li><li><a href="/en/integrace/" aria-current="page"><strong>Integrations and MCP</strong><span>AI securely inside company systems</span></a></li><li><a href="/en/vyvoj/"><strong>Custom software</strong><span>Apps, data, operations</span></a></li></ul></li><li class="has-drop"><button class="drop-btn" aria-expanded="false" aria-haspopup="true">Products<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/grid/"><strong>Grid Intelligence</strong><span>Grid capacity and power lines</span></a></li><li><a href="/en/nabijecky/"><strong>EU Charger Data</strong><span>Public charger occupancy</span></a></li><li><a href="/en/navi/"><strong>Navi</strong><span>3D navigation for EVs</span></a></li></ul></li><li><a class="lnk" href="/en/spoluprace/">Partnerships</a></li><li><a class="lnk" href="/en/kontakt/">Contact</a></li>
+      <li><a class="lang" href="/integrace/" hreflang="cs" lang="cs" data-setlang="cs" aria-label="Přepnout do češtiny">CZ</a></li>
+    </ul>
+  </div>
+</header>
+<main id="obsah">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="ph-text">
+      <div class="crumb"><a href="/en/">Home</a> / Services</div>
+      <h1>Integrations and MCP servers</h1>
+      <p class="sub">AI access to company systems, controlled by IT.</p>
+      <p class="lede">MCP (Model Context Protocol) is the standard through which AI uses company systems securely. We build our own servers where off-the-shelf connectors fall short or would require a non-permitted sign-in method. We run more than ten of them in production.</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:hello@sro.rs?subject=AI%20automation%20consultation">Book a consultation</a><a class="btn btn-outline" href="/en/spoluprace/">How to start</a></div>
+    </div>
+    
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Our MCP servers</h2>
+      <p>What AI can access through them:</p></div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th scope="col">Server</th><th scope="col">What it gives AI access to</th></tr></thead>
+      <tbody><tr><th scope="row">Team chat</th><td>chats, channels, files, meeting recordings and transcripts</td></tr><tr><th scope="row">Mail and calendar</th><td>email, calendar, contacts</td></tr><tr><th scope="row">Documents</th><td>intranet sites, libraries, lists, files</td></tr><tr><th scope="row">Ticketing and wiki</th><td>tickets, boards, service desk, wiki pages (OAuth, no API tokens)</td></tr><tr><th scope="row">Knowledge platform</th><td>verified system knowledge, flows, rules, discrepancy reports</td></tr><tr><th scope="row">Team knowledge base</th><td>semantic search over team material with citations</td></tr><tr><th scope="row">Sign-in renewal</th><td>silent sign-in renewal via company SSO, no passwords</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="sec-head" style="margin:0">
+      <h2>Security</h2>
+      <p>We build integrations to pass a security review.</p>
+    </div>
+    <ul class="points">
+      <li><strong>A specific user’s identity</strong><span>All servers run under that user’s identity and respect their permissions.</span></li>
+      <li><strong>Writes can be switched off</strong><span>Write tools can be disabled across the board for autonomous agents.</span></li>
+      <li><strong>OAuth and SSO, no tokens</strong><span>No API tokens in code and no shared passwords; secrets in a key vault.</span></li>
+      <li><strong>Data in the EU</strong><span>Models in your own EU deployments; sensitive data never leaves the approved environment.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Classic integrations and data pipelines</h2>
+      <p>We build integrations without AI too. Our EU Charger Data, for example, collects live status from open sources in more than ten countries every five minutes and removes duplicates.</p>
+    </div>
+    <div class="features"><div class="feature"><h3>Connecting systems and APIs</h3><p>We connect applications that don’t talk to each other today and give them a stable API.</p></div><div class="feature"><h3>Data collection and cleaning</h3><p>Regular collection from public and company sources, licence checks, deduplication.</p></div><div class="feature"><h3>Reports and dashboards</h3><p>Overviews that refresh themselves, such as SLA by contract calendar.</p></div></div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><h2>Frequently asked questions</h2></div>
+    <div class="faq"><details class="faq-item"><summary>What is an MCP server?</summary><p>A service through which AI works with a company system, following the Model Context Protocol standard. It defines what AI may do (read tickets, search documents, prepare a draft reply) and does it under a specific user’s identity.</p></details><details class="faq-item"><summary>Will AI see data the user has no access to?</summary><p>No. All servers run under the identity of a specific user and respect that user’s permissions.</p></details><details class="faq-item"><summary>Why aren’t off-the-shelf connectors enough?</summary><p>They often don’t cover the actions you need or require a sign-in method company security doesn’t permit, typically long-lived API tokens. Our servers use OAuth and SSO.</p></details><details class="faq-item"><summary>Do you also build integrations without AI?</summary><p>Yes. We connect systems via APIs, build regular data collection and cleaning, and reporting. Our own data products are built on exactly that.</p></details></div>
+  </div>
+</section>
+<section><div class="wrap"><div class="cta-band">
+  <div><h2>Need to connect AI to your systems?</h2><p>Tell us which systems you work with and we’ll propose a secure integration.</p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="mailto:hello@sro.rs?subject=AI%20automation%20consultation">Book a consultation</a>
+    <a class="btn btn-outline" href="/en/kontakt/">Contact</a>
+  </div>
+</div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/en/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+        <p style="margin-top:10px">AI automation, integrations and app development for companies.</p>
+        <p><a href="mailto:hello@sro.rs">hello@sro.rs</a><br>Korunní 1208/74, 101 00 Praha</p>
+      </div>
+      <div><h3>Services</h3><ul><li><a href="/en/ai-automatizace/">AI automation</a></li><li><a href="/en/ai-agenti/">AI agents on your code</a></li><li><a href="/en/integrace/">Integrations and MCP</a></li><li><a href="/en/vyvoj/">Custom software</a></li></ul></div>
+      <div><h3>Products</h3><ul><li><a href="/en/grid/">Grid Intelligence</a></li><li><a href="/en/nabijecky/">EU Charger Data</a></li><li><a href="/en/navi/">Navi</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="/en/spoluprace/">Partnerships</a></li><li><a href="/en/kontakt/">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-legal">
+      <p>© <span id="year">2026</span> RS s.r.o. · Company ID 08873585 · registered at the Municipal Court in Prague, section C, file 326800</p>
+      <p>Map data in screenshots: © OpenStreetMap contributors (ODbL), Protomaps. Grid and charger data come from operators’ public sources.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
