@@ -15,6 +15,7 @@ soubory se negenerují a generátor na ně nesahá.
 """
 import datetime
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -245,7 +246,7 @@ def header(active, other_url):
     </button>
     <ul class="menu" id="menu">
       {dropdown(("Služby", "Services"), SERVICES, active)}{dropdown(("Produkty", "Products"), PRODUCTS, active)}{links}
-      <li><a class="lang" href="{other_url}" hreflang="{other}" lang="{other}" data-setlang="{other}" aria-label="{t("Switch to English", "Přepnout do češtiny")}">{t("EN", "CZ")}</a></li>
+      <li><a class="lang" href="{other_url}" hreflang="{other}" lang="{other}" data-setlang="{other}" aria-label="{t("EN – English version", "CZ – česká verze")}">{t("EN", "CZ")}</a></li>
     </ul>
   </div>
 </header>'''
@@ -295,7 +296,11 @@ def org_ld():
                          "AI automation, AI agents on top of source code, MCP integrations and custom app development for companies."),
         "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha",
                     "postalCode": "101 00", "addressCountry": "CZ"},
+        "legalName": "RS s.r.o.",
         "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"},
+        "taxID": "08873585",
+        "contactPoint": {"@type": "ContactPoint", "contactType": t("obchodní dotazy", "sales"), "email": MAIL,
+                         "availableLanguage": ["cs", "en"]},
         "areaServed": ["CZ", "SK", "AT", "DE", "EU"],
         "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers",
                        "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting",
@@ -309,6 +314,18 @@ def service_ld(path, name, desc):
             "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "inLanguage": LANG}
 
 
+def nbsp(html):
+    """České typografické pravidlo: za jednopísmennou předložkou/spojkou patří pevná mezera (jen v textu stránky)."""
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>|<title>.*?</title>)", html, flags=re.S)
+    out = []
+    for part in parts:
+        if part.startswith(("<script", "<style", "<title")):
+            out.append(part)
+        else:
+            out.append(re.sub(r">([^<>]+)<", lambda m: ">" + re.sub(r"(?<![\w&;])([KkSsVvZzOoUuAaIi]) (?=\w)", r"\1&nbsp;", m.group(1)) + "<", part))
+    return "".join(out)
+
+
 def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
     """Vygeneruje stránku v aktuálním jazyce. title/desc = (cs, en); body_fn() vrací HTML nebo (HTML, [ld])."""
     res = body_fn()
@@ -318,7 +335,14 @@ def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
     lds = [org_ld()] + extra_ld
     cs_url, en_url = url_of(path, "cs"), url_of(path, "en")
     own, other = (cs_url, en_url) if LANG == "cs" else (en_url, cs_url)
-    og = og_image or f"/img/og-{LANG}.png"
+    og = (og_image or f"/img/og-{LANG}.png").replace("/img/cs/", f"/img/{LANG}/")
+    og_size = ('\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">'
+               if og_image is None else "")
+    if path != "index.html":
+        name = t(*title).split(" | ")[0].split(": ")[0].split(" — ")[0]
+        lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "RS s.r.o.", "item": url_of("index.html", LANG)},
+            {"@type": "ListItem", "position": 2, "name": name, "item": own}]})
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     html = f'''<!DOCTYPE html>
 <html lang="{LANG}">
@@ -334,16 +358,21 @@ def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
   <meta property="og:title" content="{t(*title)}">
   <meta property="og:description" content="{t(*desc)}">
   <meta property="og:url" content="{own}">
-  <meta property="og:image" content="{SITE}{og}">
+  <meta property="og:image" content="{SITE}{og}">{og_size}
+  <meta property="og:image:alt" content="{t(*title).split(" | ")[0]}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RS s.r.o.">
   <meta property="og:locale" content="{t("cs_CZ", "en_US")}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{t(*title)}">
+  <meta name="twitter:description" content="{t(*desc)}">
+  <meta name="twitter:image" content="{SITE}{og}">
   <meta name="theme-color" content="#101010">
   <link rel="icon" href="{FAVICON}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/site.css">
 {ld_html}
 </head>
@@ -357,6 +386,8 @@ def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
 </body>
 </html>
 '''
+    if LANG == "cs":
+        html = nbsp(html)
     out = ROOT / (path if LANG == "cs" else "en/" + path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -631,6 +662,9 @@ def ai_automation():
 
 def ai_agents():
     faq_html, faq_ld = faq([
+        ("Co jsou AI agenti a co je agentní AI?", "What are AI agents and what is agentic AI?",
+         "AI agent je program s jazykovým modelem, který neodpovídá jen na otázky, ale sám plní kroky úkolu: hledá v systémech, používá nástroje a výsledek předá člověku ke schválení. Agentní AI je souhrnný název pro takové systémy. U nás agenti pracují nad zdrojovým kódem.",
+         "An AI agent is a program built on a language model that does not only answer questions but carries out the steps of a task itself: it searches systems, uses tools and hands the result to a person for approval. Agentic AI is the umbrella term for such systems. Ours work on top of source code."),
         ("Nahradí AI agenti vývojáře?", "Will AI agents replace developers?",
          "Ne. Převezmou rutinu: hledání v kódu, dokumentaci, první návrh a testy. Vývojář dostane hotový podklad a o tom, co se dostane do kódu, rozhoduje on.",
          "No. They take over the routine work: searching the code, documentation, a first draft and tests. The developer gets a ready basis and decides what goes into the code."),
@@ -1004,7 +1038,21 @@ def coop():
 
 
 def dev():
-    return page_hero(("Služby", "Services"), ("Vývoj aplikací na míru", "Custom software development"), None,
+    faq_html, faq_ld = faq([
+        ("Jaké aplikace na míru vyvíjíte?", "What kinds of custom applications do you build?",
+         "Webové, desktopové a mobilní aplikace pro Android i iOS, integrace a datové služby, včetně AI automatizace, map a geodat.",
+         "Web, desktop and mobile apps for Android and iOS, integrations and data services, including AI automation, maps and geodata."),
+        ("Jak vývoj na míru probíhá?", "How does custom development work?",
+         "Zmapujeme potřeby, data a rozsah, rychle postavíme prototyp na skutečných datech a dotáhneme ho po krocích s pravidelnými ukázkami a testy. Pak aplikaci nasadíme, zaškolíme vaše lidi a zajistíme podporu.",
+         "We map the needs, data and scope, quickly build a prototype on real data and finish it step by step with regular demos and tests. Then we deploy the app, train your people and provide support."),
+        ("Děláte vývoj i pro veřejný sektor?", "Do you also work for the public sector?",
+         "Ano. Připravíme technickou část nabídky do veřejné zakázky, dokumentaci i dodávku.",
+         "Yes. We prepare the technical part of a public tender bid, the documentation and the delivery."),
+        ("Jak začít?", "How do we start?",
+         "Napište nám na hello@sro.rs, co potřebujete. První konzultace je nezávazná.",
+         "Write to us at hello@sro.rs with what you need. The first consultation is free of obligation."),
+    ])
+    body = page_hero(("Služby", "Services"), ("Vývoj aplikací na míru", "Custom software development"), None,
                      ("Webové a mobilní aplikace, integrace a datové služby, vyvíjené s pomocí AI. Stejný tým a postupy jako u našich produktů a AI automatizace nabízíme pro vaše projekty, pro firmy i veřejný sektor.",
                       "Web and mobile apps, integrations and data services, developed with AI assistance. The same team and methods behind our own products and AI automation are available for your projects, for companies and the public sector.")) + f'''
 <section>
@@ -1031,7 +1079,10 @@ def dev():
     </ol>
   </div>
 </section>
-''' + cta_band("Řešíte podobný projekt?", "Working on something similar?", "Popište nám ho, první konzultace je nezávazná.", "Tell us about it; the first consultation is free of obligation.")
+''' + faq_html + cta_band("Řešíte podobný projekt?", "Working on something similar?", "Popište nám ho, první konzultace je nezávazná.", "Tell us about it; the first consultation is free of obligation.")
+    return body, [faq_ld, service_ld("vyvoj/index.html", t("Vývoj aplikací na míru", "Custom software development"),
+                           t("Vývoj webových, desktopových a mobilních aplikací na míru, integrace, AI automatizace, mapy a geodata, provoz.",
+                             "Custom web, desktop and mobile app development, integrations, AI automation, maps and geodata, operation."))]
 
 
 def contact():
@@ -1061,8 +1112,8 @@ def contact():
 PAGES = [
     ("index.html", "home",
      ("AI automatizace, AI agenti a integrace pro firmy | RS s.r.o.", "AI automation, AI agents and integrations for companies | RS s.r.o."),
-     ("AI agenti nad kódem, AI asistent v týmovém chatu a CI/CD, automatická analýza tiketů a bezpečné MCP integrace. Navrhneme, postavíme a provozujeme u vás. Praha.",
-      "AI agents on top of your code, an AI assistant in team chat and CI/CD, automated ticket analysis and secure MCP integrations. We design, build and run them for you."),
+     ("AI automatizace, AI agenti nad kódem, integrace systémů přes MCP a vývoj aplikací na míru. Navrhneme, postavíme a provozujeme. RS s.r.o., Praha.",
+      "AI automation, AI agents on top of your code, system integration via MCP and custom app development. We design, build and run it. RS s.r.o., Prague."),
      home, None),
     ("ai-automatizace/index.html", "ai-automatizace",
      ("AI automatizace firemních procesů a IT provozu | RS s.r.o.", "AI automation for business processes and IT operations | RS s.r.o."),
@@ -1081,33 +1132,33 @@ PAGES = [
      integrations, None),
     ("grid/index.html", "grid",
      ("Grid Intelligence: mapa kapacit elektrické sítě | RS s.r.o.", "Grid Intelligence: power grid capacity map | RS s.r.o."),
-     ("Grid Intelligence: mapa volné kapacity a vedení elektrické sítě v Česku, Rakousku a na Slovensku z dat provozovatelů.",
-      "Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data."),
+     ("Grid Intelligence: mapa volné kapacity a vedení elektrické sítě v Česku, Rakousku a na Slovensku z dat provozovatelů. Prototyp, ukázka na vyžádání.",
+      "Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data. Prototype, demo on request."),
      grid, "/img/cs/grid-kapacita-sm.webp"),
     ("nabijecky/index.html", "nabijecky",
      ("Data nabíječek EU: obsazenost veřejných nabíječek | RS s.r.o.", "EU Charger Data: public charger occupancy | RS s.r.o."),
-     ("Data nabíječek EU: živý stav a historie obsazenosti přes půl milionu veřejných nabíjecích bodů v Evropě.",
-      "EU Charger Data: live status and occupancy history of over half a million public charging points in Europe."),
+     ("Data nabíječek EU: živý stav a historie obsazenosti přes půl milionu veřejných nabíjecích bodů v Evropě. Prototyp, ukázka na vyžádání.",
+      "EU Charger Data: live status and occupancy history of over half a million public charging points in Europe. Prototype, demo on request."),
      chargers, "/img/cs/nabijecky-prehled-sm.webp"),
     ("navi/index.html", "navi",
      ("Navi — 3D navigace pro elektromobily | RS s.r.o.", "Navi — 3D navigation for EVs | RS s.r.o."),
-     ("Navi: 3D navigace pro Česko s plánem nabíjení pro elektromobily, radary a vlastním mapovým podkladem.",
-      "Navi: 3D navigation for Czechia with EV charging plans, speed cameras and its own map base."),
+     ("Navi: 3D navigace pro Česko s plánem nabíjení pro elektromobily, radary a vlastním mapovým podkladem. Prototyp, ukázka na vyžádání.",
+      "Navi: 3D navigation for Czechia with EV charging plans, speed cameras and its own map base. Prototype, demo on request."),
      navi, "/img/cs/navi-3d-sm.webp"),
     ("spoluprace/index.html", "spoluprace",
-     ("Spolupráce a pilotní nasazení AI | RS s.r.o.", "Partnerships and AI pilot deployments | RS s.r.o."),
-     ("Úvodní konzultace, pilotní nasazení AI automatizace, dotační a výzkumné projekty a dlouhodobý provoz.",
-      "Initial consultation, AI automation pilot deployments, grant and research projects and long-term operation."),
+     ("Pilotní nasazení AI automatizace a spolupráce | RS s.r.o.", "AI automation pilot deployments and partnerships | RS s.r.o."),
+     ("Nezávazná úvodní konzultace, pilotní nasazení AI automatizace na vaší reálné práci, dotační a výzkumné projekty a dlouhodobý provoz. Napište nám.",
+      "A free initial consultation, AI automation pilots on your real work, grant and research projects and long-term operation. Write to us."),
      coop, None),
     ("vyvoj/index.html", "vyvoj",
-     ("Vývoj aplikací na míru s pomocí AI | RS s.r.o.", "Custom software development with AI | RS s.r.o."),
-     ("Vývoj webových a mobilních aplikací na míru, integrace, AI automatizace, mapy a geodata, veřejné zakázky a provoz.",
-      "Custom web and mobile app development, integrations, AI automation, maps and geodata, public procurement and operation."),
+     ("Vývoj aplikací a softwaru na míru s AI | RS s.r.o.", "Custom software and app development with AI | RS s.r.o."),
+     ("Vývoj webových a mobilních aplikací na míru, integrace, AI automatizace, mapy a geodata. Analýza, prototyp na vašich datech, vývoj i provoz. Domluvte konzultaci.",
+      "Custom web and mobile app development, integrations, AI automation, maps and geodata. Analysis, a prototype on your data, development and operation. Book a consultation."),
      dev, None),
     ("kontakt/index.html", "kontakt",
-     ("Kontakt | RS s.r.o.", "Contact | RS s.r.o."),
-     ("Kontakt na RS s.r.o.: hello@sro.rs, Korunní 1208/74, Praha. Konzultace AI automatizace a ukázky produktů.",
-      "Contact RS s.r.o.: hello@sro.rs, Korunní 1208/74, Prague. AI automation consultations and product demos."),
+     ("Kontakt: konzultace AI automatizace | RS s.r.o.", "Contact: AI automation consultation | RS s.r.o."),
+     ("Napište na hello@sro.rs: konzultace AI automatizace, ukázka produktů. RS s.r.o., IČO 08873585, Korunní 1208/74, Praha.",
+      "Write to hello@sro.rs: AI automation consultation or a product demo. RS s.r.o., company ID 08873585, Korunní 1208/74, Prague."),
      contact, None),
 ]
 
