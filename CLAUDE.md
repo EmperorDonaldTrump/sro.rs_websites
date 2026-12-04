@@ -7,8 +7,12 @@ Nejdřív si přečti `README.md` (co je kde, jak se nasazuje, proč je to takhl
 - **Stránky se generují:** texty a struktura jsou v `tools/build_site.py`, po změně spusť
   `python3 tools/build_site.py`. Vygenerované `index.html` ručně needituj.
 - Vzhled: `assets/site.css`, chování (jazyk, menu, zvětšování snímků): `assets/site.js`.
-- Každý text má českou i anglickou verzi (`t("cs", "en")`), snímky jsou v `img/cs/` a `img/en/`.
-  Když přidáš snímek, přidej obě jazykové verze.
+- Každý text má českou i anglickou verzi (`t("cs", "en")`); generátor z nich udělá dvě stránky
+  (`/cesta/` a `/en/cesta/`) s hreflang a záznamem v `sitemap.xml`. Snímky jsou v `img/cs/` a `img/en/`.
+  Když přidáš snímek, přidej obě jazykové verze. Novou stránku přidej i do `PAGES` v `middleware.js`.
+- Kanonická doména je `https://www.sro.rs` (holá doména přesměrovává na www).
+- Web je postavený hlavně na AI automatizaci, AI agentech a integracích (Robinovy podklady 11/2026).
+  Stavy (V provozu / Pilot / Prototyp) odpovídají podkladům; nepovyšuj je bez potvrzení.
 - **Neměnit bez důvodu:** zásady ochrany soukromí her (`*/privacy/`), `prsi/r/`, `app-ads.txt`,
   `.well-known/assetlinks.json`, `googleb*.html`. Odkazují na ně obchody s aplikacemi a AdMob.
 - Logo `RS.` (zelená tečka) a zelená barva jsou oficiální, neměnit.

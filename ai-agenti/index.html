@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agenti nad kódem a autonomní vývojový tým | RS s.r.o.</title>
+  <meta name="description" content="Agentní platforma nad zdrojovým kódem: graf kódu, dokumentace ověřená třemi agenty, analýza dopadu změn a autonomní tým AI agentů se schválením člověkem.">
+  <link rel="canonical" href="https://www.sro.rs/ai-agenti/">
+  <link rel="alternate" hreflang="cs" href="https://www.sro.rs/ai-agenti/">
+  <link rel="alternate" hreflang="en" href="https://www.sro.rs/en/ai-agenti/">
+  <link rel="alternate" hreflang="x-default" href="https://www.sro.rs/ai-agenti/">
+  <meta property="og:title" content="AI agenti nad kódem a autonomní vývojový tým | RS s.r.o.">
+  <meta property="og:description" content="Agentní platforma nad zdrojovým kódem: graf kódu, dokumentace ověřená třemi agenty, analýza dopadu změn a autonomní tým AI agentů se schválením člověkem.">
+  <meta property="og:url" content="https://www.sro.rs/ai-agenti/">
+  <meta property="og:image" content="https://www.sro.rs/img/og-cs.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RS s.r.o.">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Ctext x='4' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ERS%3C/text%3E%3Ccircle cx='27' cy='21.5' r='2.4' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automatizace, AI agenti nad kódem, MCP integrace a vývoj aplikací na míru pro firmy.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Nahradí AI agenti vývojáře?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Převezmou rutinu – hledání v kódu, dokumentaci, první návrh a testy – a vývojář dostane hotový podklad. O tom, co se dostane do kódu, vždy rozhoduje člověk."}}, {"@type": "Question", "name": "Pro jaké technologie platforma funguje?", "acceptedAnswer": {"@type": "Answer", "text": "Dnes běží nad rozsáhlým systémem mikroslužeb v .NET, kde graf kódu staví statická analýza Roslyn. Pro jiné technologie analýzu přizpůsobíme na míru."}}, {"@type": "Question", "name": "Jak víte, že dokumentace od AI sedí?", "acceptedAnswer": {"@type": "Answer", "text": "Každý výstup kontrolují tři nezávislí ověřovací agenti proti kódu: fakta, úplnost pokrytí a test, jestli by se služba dala z dokumentace znovu postavit. Když se později najde nesoulad, AI ho ověří a znalost opraví."}}, {"@type": "Question", "name": "Kde platforma běží?", "acceptedAnswer": {"@type": "Answer", "text": "Na vlastní cloudové infrastruktuře s firemním SSO, modely jsou vlastní nasazení v EU. U vás ji postavíme ve vašem cloudu."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI agenti nad zdrojovým kódem", "description": "Agentní znalostní platforma nad kódem, analýza dopadu změn a autonomní vývojový tým AI agentů se schválením člověkem.", "serviceType": "AI agenti nad zdrojovým kódem", "url": "https://www.sro.rs/ai-agenti/", "provider": {"@id": "https://www.sro.rs/#org"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "inLanguage": "cs"}</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a href="/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button class="drop-btn is-current" aria-expanded="false" aria-haspopup="true">Služby<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/ai-automatizace/"><strong>AI automatizace</strong><span>Asistent, tikety, SLA, trasovatelnost</span></a></li><li><a href="/ai-agenti/" aria-current="page"><strong>AI agenti nad kódem</strong><span>Znalostní platforma a autonomní tým</span></a></li><li><a href="/integrace/"><strong>Integrace a MCP</strong><span>AI bezpečně ve firemních systémech</span></a></li><li><a href="/vyvoj/"><strong>Vývoj na míru</strong><span>Aplikace, data, provoz</span></a></li></ul></li><li class="has-drop"><button class="drop-btn" aria-expanded="false" aria-haspopup="true">Produkty<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/grid/"><strong>Grid Intelligence</strong><span>Kapacity a vedení elektrické sítě</span></a></li><li><a href="/nabijecky/"><strong>Data nabíječek EU</strong><span>Obsazenost veřejných nabíječek</span></a></li><li><a href="/navi/"><strong>Navi</strong><span>3D navigace pro elektromobily</span></a></li></ul></li><li><a class="lnk" href="/spoluprace/">Spolupráce</a></li><li><a class="lnk" href="/kontakt/">Kontakt</a></li>
+      <li><a class="lang" href="https://www.sro.rs/en/ai-agenti/" hreflang="en" lang="en" data-setlang="en" aria-label="Switch to English">EN</a></li>
+    </ul>
+  </div>
+</header>
+<main id="obsah">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="ph-text">
+      <div class="crumb"><a href="/">Úvod</a> / Služby</div>
+      <h1>Agentní platforma nad zdrojovým kódem</h1>
+      <p class="sub">Odpovídá z kódu, ne z odhadu.</p>
+      <p class="lede">Vlastní platforma promění kód velkého mikroslužbového systému v ověřenou znalostní bázi a pouští nad ní AI agenty. Odpoví, jak věci fungují a co ovlivní plánovaná změna. Nad stejnými daty pracuje autonomní vývojový tým AI agentů.</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:hello@sro.rs?subject=Konzultace%20AI%20automatizace">Domluvit konzultaci</a><a class="btn btn-outline" href="/spoluprace/">Jak začít</a></div>
+    </div>
+    
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Jak platforma funguje</h2></div>
+    <ol class="flow" style="--n:6"><li><b>Kód a historie Gitu</b><span>desítky služeb, stovky API endpointů</span></li><li><b>Graf kódu</b><span>statická analýza Roslyn: volání, závislosti, vazby změn</span></li><li><b>Specializovaní agenti</b><span>technický writer, business analytik, editor, reviewer</span></li><li><b>Tři ověřovatelé</b><span>fakta · úplnost · rekonstrukce služby</span></li><li><b>Ověřená znalost</b><span>karty funkcí, business pohledy, dopad změn</span></li><li><b>Přes MCP k lidem a AI</b><span>nalezený nesoulad se ověří a opraví</span></li></ol><p class="flow-note">Smyčka se uzavírá: když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost se sama opraví.</p>
+  </div>
+</section>
+
+<section id="platforma">
+  <div class="wrap">
+    <div class="sec-head"><h2>Co platforma umí</h2></div>
+    <div class="features"><div class="feature"><h3>Graf kódu</h3><p>Statická analýza (Roslyn) projde desítky služeb – stovky API endpointů, konzumenty zpráv, plánované úlohy i konfiguraci – a sestaví graf volání a závislostí, včetně vazeb změn z historie Gitu.</p></div><div class="feature"><h3>Karty funkcí a business pohledy</h3><p>Specializovaní agenti z grafu píšou dokumentaci pro business i vývoj: pravidla, procesní toky a rozdíly mezi variantami nasazení.</p></div><div class="feature"><h3>Nezávislé ověření</h3><p>Každý výstup kontrolují tři ověřovací agenti: fakta proti kódu, úplnost pokrytí a test, jestli by se služba dala z dokumentace znovu postavit.</p></div><div class="feature"><h3>Analýza dopadu</h3><p>Z popisu záměru nebo epicu určí dotčené služby, rozhraní a lidi. Zpětné testy na skutečných epicích našly velkou většinu repozitářů, které se nakonec opravdu měnily.</p></div><div class="feature"><h3>Samoopravná znalost</h3><p>AI nástroje platformu používají přes MCP. Když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost se sama opraví.</p></div><div class="feature"><h3>Vlastní infrastruktura</h3><p>Platforma běží na vlastní cloudové infrastruktuře s firemním SSO, modely jsou vlastní nasazení v EU.</p></div></div>
+  </div>
+</section>
+
+<section id="tym">
+  <div class="wrap split">
+    <div>
+      <span class="status pilot">Pilot na reálné práci</span>
+      <div class="sec-head" style="margin:14px 0 0">
+        <h2>Autonomní vývojový tým</h2>
+        <p>Tým AI agentů pracuje nad daty platformy: product owner, analytik, vývojář, tester a reviewer. Převezme tiket, navrhne řešení, implementuje ho, otestuje a projde review. Pull request vznikne až po zelených testech, úspěšném review a schválení diffu člověkem. Každá funkce má rozpočet a veškerá spotřeba se účtuje na pracovní položku.</p>
+      </div>
+    </div>
+    <div class="agent-card">
+  <div class="ac-head"><span class="ac-pulse" aria-hidden="true"></span>Autonomní vývojový tým<span class="ac-tag">ilustrace průběhu</span></div>
+  <ol class="ac-steps"><li class="done"><b>Product owner</b><span>Upřesní zadání a nastaví rozpočet položky</span></li><li class="done"><b>Analytik</b><span>Dopadová analýza: dotčené služby a rozhraní</span></li><li class="done"><b>Vývojář</b><span>Implementace ve vlastní větvi</span></li><li class="done"><b>Tester</b><span>Testy zelené</span></li><li class="done"><b>Reviewer</b><span>Review prošlo</span></li><li class="wait"><b>Člověk</b><span>Schválí diff, teprve pak vznikne pull request</span></li></ol>
+  <div class="ac-foot">Každá funkce má rozpočet, spotřeba se účtuje na pracovní položku.</div>
+</div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><h2>Časté otázky</h2></div>
+    <div class="faq"><details class="faq-item"><summary>Nahradí AI agenti vývojáře?</summary><p>Ne. Převezmou rutinu – hledání v kódu, dokumentaci, první návrh a testy – a vývojář dostane hotový podklad. O tom, co se dostane do kódu, vždy rozhoduje člověk.</p></details><details class="faq-item"><summary>Pro jaké technologie platforma funguje?</summary><p>Dnes běží nad rozsáhlým systémem mikroslužeb v .NET, kde graf kódu staví statická analýza Roslyn. Pro jiné technologie analýzu přizpůsobíme na míru.</p></details><details class="faq-item"><summary>Jak víte, že dokumentace od AI sedí?</summary><p>Každý výstup kontrolují tři nezávislí ověřovací agenti proti kódu: fakta, úplnost pokrytí a test, jestli by se služba dala z dokumentace znovu postavit. Když se později najde nesoulad, AI ho ověří a znalost opraví.</p></details><details class="faq-item"><summary>Kde platforma běží?</summary><p>Na vlastní cloudové infrastruktuře s firemním SSO, modely jsou vlastní nasazení v EU. U vás ji postavíme ve vašem cloudu.</p></details></div>
+  </div>
+</section>
+<section><div class="wrap"><div class="cta-band">
+  <div><h2>Chcete platformu nad svým kódem?</h2><p>Ukážeme, jak funguje, a navrhneme pilot na jedné části vašeho systému.</p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="mailto:hello@sro.rs?subject=Konzultace%20AI%20automatizace">Domluvit konzultaci</a>
+    <a class="btn btn-outline" href="/kontakt/">Kontakt</a>
+  </div>
+</div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+        <p style="margin-top:10px">AI automatizace, integrace a vývoj aplikací pro firmy.</p>
+        <p><a href="mailto:hello@sro.rs">hello@sro.rs</a><br>Korunní 1208/74, 101 00 Praha</p>
+      </div>
+      <div><h3>Služby</h3><ul><li><a href="/ai-automatizace/">AI automatizace</a></li><li><a href="/ai-agenti/">AI agenti nad kódem</a></li><li><a href="/integrace/">Integrace a MCP</a></li><li><a href="/vyvoj/">Vývoj na míru</a></li></ul></div>
+      <div><h3>Produkty</h3><ul><li><a href="/grid/">Grid Intelligence</a></li><li><a href="/nabijecky/">Data nabíječek EU</a></li><li><a href="/navi/">Navi</a></li></ul></div>
+      <div><h3>Firma</h3><ul><li><a href="/spoluprace/">Spolupráce</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
+    </div>
+    <div class="foot-legal">
+      <p>© <span id="year">2026</span> RS s.r.o. · IČO 08873585 · zapsaná u Městského soudu v Praze, oddíl C, vložka 326800</p>
+      <p>Mapové podklady na snímcích: © přispěvatelé OpenStreetMap (ODbL), Protomaps. Údaje o síti a nabíječkách pocházejí z veřejných zdrojů provozovatelů.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

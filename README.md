@@ -1,14 +1,18 @@
 # sro.rs — web RS s.r.o.
 
-Firemní web **RS s.r.o.** (B2B: data a software pro energetiku a elektromobilitu) a k tomu
-technické stránky her (zásady ochrany soukromí, `app-ads.txt`, App Links).
-Herní studio má vlastní web jinde (sneg.cz). Tady jsou vážné aplikace pro partnery, investory
-a dotační projekty.
+Firemní web **RS s.r.o.** – „Company automation & app development“: AI automatizace, AI agenti
+nad kódem, integrace a MCP servery, vývoj na míru a vlastní datové produkty (Grid, Data nabíječek,
+Navi). K tomu technické stránky her (zásady ochrany soukromí, `app-ads.txt`, App Links).
+Herní studio má vlastní web jinde (sneg.cz).
+
+Od 4. 12. 2026 je web postavený hlavně na AI automatizaci (texty podle podkladů od Robina:
+„AI in Software Platform Operations and Development“, 25. 11. 2026) a na SEO, aby se ukazoval
+na dotazy jako „AI automatizace“, „AI agenti“, „integrace“, „MCP server“.
 
 ## Nasazení
 
 - Hosting: **Vercel**, projekt `srorswebovky`, napojený na tento GitHub repozitář.
-- **Push / merge do `main` = okamžité nasazení do produkce** na https://sro.rs.
+- **Push / merge do `main` = okamžité nasazení do produkce** na https://www.sro.rs (holá doména `sro.rs` přesměrovává na `www`, proto kanonické adresy vedou na `www`).
 - Každá jiná větev (a PR) dostane náhled na adrese `srorswebovky-git-<větev>-…vercel.app` (odkaz najdeš u commitu/PR ve stavu „Vercel“).
 - Build se nedělá: Vercel servíruje soubory tak, jak jsou v repu (čisté HTML/CSS/JS).
 - Postup: větev → PR → zkontrolovat náhled (desktop i telefon) → merge. Merge jen se souhlasem majitele.
@@ -17,12 +21,16 @@ a dotační projekty.
 
 | Cesta | Co to je | Generuje se? |
 |---|---|---|
-| `index.html` | úvodní stránka | ano, `tools/build_site.py` |
-| `grid/`, `nabijecky/`, `navi/` | stránky tří produktů | ano |
+| `index.html` | úvodní stránka (česky) | ano, `tools/build_site.py` |
+| `ai-automatizace/`, `ai-agenti/`, `integrace/` | služby: AI automatizace, agentní platforma nad kódem a autonomní tým, MCP integrace | ano |
+| `grid/`, `nabijecky/`, `navi/index.html` | stránky tří produktů | ano |
 | `spoluprace/`, `vyvoj/`, `kontakt/` | spolupráce, vývoj na míru, kontakt | ano |
+| `en/…` | anglické verze všech stránek výše | ano |
+| `sitemap.xml`, `robots.txt` | pro vyhledávače (obě jazykové verze s hreflang) | ano |
+| `img/logo.png`, `img/og-cs.png`, `img/og-en.png` | logo pro strukturovaná data, náhledy pro sdílení | ne, vykreslené písmem Outfit |
 | `assets/site.css` | celý vzhled (barvy, rozložení, responzivita, zvětšování snímků) | ne, ruční |
-| `assets/site.js` | přepínač CZ/EN, menu, zvětšování snímků (lightbox) | ne, ruční |
-| `middleware.js` | Vercel middleware: země návštěvníka do cookie `geo` (výchozí jazyk) | ne, ruční |
+| `assets/site.js` | menu, přepínač jazyka (zapamatuje volbu v cookie `lang`), zvětšování snímků | ne, ruční |
+| `middleware.js` | Vercel middleware: výchozí jazyk podle země návštěvníka (přesměrování na `/en/`) | ne, ruční |
 | `img/cs/`, `img/en/` | snímky aplikací, česká a anglická sada (WebP, `-sm` = poloviční) | ne, viz níže |
 | `tools/build_site.py` | generátor HTML stránek (všechny texty CZ i EN jsou tady) | — |
 | `tools/snimky/` | pomůcky na pořizování snímků | — |
@@ -38,18 +46,32 @@ a dotační projekty.
 1. Uprav texty v `tools/build_site.py`. Každý text je ve dvojici `t("česky", "English")`.
 2. Spusť `python3 tools/build_site.py` (z kořene repa). Přepíše všechny generované `index.html`.
 3. Nikdy needituj vygenerované HTML ručně, při dalším spuštění by se změny ztratily.
-4. Nová stránka = nové volání `page("cesta/index.html", ...)` na konci skriptu a odkaz do `NAV` nebo `PRODUCTS`.
+4. Nová stránka = funkce s obsahem + řádek v `PAGES` (cesta, klíč, titulek a popis v obou jazycích)
+   + odkaz do `SERVICES`, `PRODUCTS` nebo `NAV`. Novou cestu přidej i do `PAGES` v `middleware.js`.
+5. Titulek (`<title>`) a popis (`meta description`) jsou hlavní signál pro Google: v titulku má být
+   hledaná fráze na začátku, popis do ~155 znaků.
 
 ## Jak funguje dvojjazyčnost
 
-- Každá stránka obsahuje oba jazyky. Elementy mají `data-l="cs"` nebo `data-l="en"`
-  a CSS skryje ten neaktivní (`html[data-lang]`).
-- Výchozí jazyk podle **polohy návštěvníka**: Česko a Slovensko → čeština, jinak angličtina.
-  Zemi z IP adresy zná Vercel (`x-vercel-ip-country`), `middleware.js` ji uloží do cookie `geo`
-  a malý skript v `<head>` podle ní nastaví jazyk ještě před vykreslením (stránka neproblikne).
-- Pořadí: ruční volba v přepínači (`localStorage`) > poloha (cookie `geo`) > jazyk prohlížeče
-  (záloha, např. při lokálním testování bez Vercelu).
-- Snímky jsou taky dvakrát: `img/cs/...` a `img/en/...`, přepínají se stejně.
+- **Každý jazyk má vlastní adresu**: čeština `/<cesta>/`, angličtina `/en/<cesta>/`. Dřív byly oba
+  jazyky v jedné stránce a jeden se skrýval; Google pak indexoval jen jednu verzi (podle toho, odkud
+  robot přišel), takže se web nemohl ukazovat na české i anglické dotazy zároveň.
+- Každá stránka má `canonical`, `hreflang` (cs, en, x-default = cs), `og:locale`, strukturovaná data
+  JSON-LD (Organization, u služeb Service a FAQPage) a je v `sitemap.xml`.
+- Výchozí jazyk podle **polohy návštěvníka** řeší `middleware.js`: kdo nemá uloženou volbu a není
+  z Česka ani Slovenska, je přesměrován na `/en/…`. Uložená volba z přepínače (cookie `lang`) má
+  přednost. **Roboti vyhledávačů se nepřesměrovávají**, aby indexovali obě verze.
+- Snímky jsou dvakrát: `img/cs/...` a `img/en/...`; stránka bere sadu podle svého jazyka.
+
+## Vyhledávače (SEO)
+
+- Cílové dotazy: AI automatizace, AI agenti, agentní AI, integrace systémů, MCP server, AI analýza
+  tiketů, vývoj aplikací na míru (a anglické ekvivalenty). Každá služba má vlastní stránku s frází
+  v titulku, nadpisu a URL.
+- `sitemap.xml` je potřeba jednou odeslat v Google Search Console (vlastnictví ověřuje
+  `googleb9198760f025ac60.html`); po změnách se Google vrací sám.
+- Pozici „první na Googlu“ nejde zaručit: rozhoduje i stáří domény, odkazy z jiných webů
+  (katalogy firem, LinkedIn, články, partneři) a čas. Tohle je technický a obsahový základ.
 
 ## Snímky aplikací
 

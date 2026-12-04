@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agents on your code and an autonomous dev team | RS s.r.o.</title>
+  <meta name="description" content="Agentic platform on top of source code: code graph, documentation verified by three agents, change impact analysis and an autonomous AI dev team with human approval.">
+  <link rel="canonical" href="https://www.sro.rs/en/ai-agenti/">
+  <link rel="alternate" hreflang="cs" href="https://www.sro.rs/ai-agenti/">
+  <link rel="alternate" hreflang="en" href="https://www.sro.rs/en/ai-agenti/">
+  <link rel="alternate" hreflang="x-default" href="https://www.sro.rs/ai-agenti/">
+  <meta property="og:title" content="AI agents on your code and an autonomous dev team | RS s.r.o.">
+  <meta property="og:description" content="Agentic platform on top of source code: code graph, documentation verified by three agents, change impact analysis and an autonomous AI dev team with human approval.">
+  <meta property="og:url" content="https://www.sro.rs/en/ai-agenti/">
+  <meta property="og:image" content="https://www.sro.rs/img/og-en.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RS s.r.o.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Ctext x='4' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ERS%3C/text%3E%3Ccircle cx='27' cy='21.5' r='2.4' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automation, AI agents on top of source code, MCP integrations and custom app development for companies.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will AI agents replace developers?", "acceptedAnswer": {"@type": "Answer", "text": "No. They take over the routine work – searching the code, documentation, a first draft and tests – and the developer gets a ready basis. A human always decides what goes into the code."}}, {"@type": "Question", "name": "Which technologies does the platform support?", "acceptedAnswer": {"@type": "Answer", "text": "Today it runs on a large .NET microservice system, where the code graph is built by Roslyn static analysis. For other technologies we adapt the analysis."}}, {"@type": "Question", "name": "How do you know the AI documentation is right?", "acceptedAnswer": {"@type": "Answer", "text": "Every output is checked by three independent verifier agents against the code: facts, completeness of coverage and a test of whether the service could be rebuilt from the documentation. If a discrepancy turns up later, AI checks it and corrects the knowledge."}}, {"@type": "Question", "name": "Where does the platform run?", "acceptedAnswer": {"@type": "Answer", "text": "On our own cloud infrastructure with company SSO; the models are our own EU deployments. For you, we build it in your cloud."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI agents on top of source code", "description": "Agentic knowledge platform on top of source code, change impact analysis and an autonomous AI dev team with human approval.", "serviceType": "AI agents on top of source code", "url": "https://www.sro.rs/en/ai-agenti/", "provider": {"@id": "https://www.sro.rs/#org"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a href="/en/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="menu" id="menu">
+      <li class="has-drop"><button class="drop-btn is-current" aria-expanded="false" aria-haspopup="true">Services<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/ai-automatizace/"><strong>AI automation</strong><span>Assistant, tickets, SLA, traceability</span></a></li><li><a href="/en/ai-agenti/" aria-current="page"><strong>AI agents on your code</strong><span>Knowledge platform and autonomous team</span></a></li><li><a href="/en/integrace/"><strong>Integrations and MCP</strong><span>AI securely inside company systems</span></a></li><li><a href="/en/vyvoj/"><strong>Custom software</strong><span>Apps, data, operations</span></a></li></ul></li><li class="has-drop"><button class="drop-btn" aria-expanded="false" aria-haspopup="true">Products<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/grid/"><strong>Grid Intelligence</strong><span>Grid capacity and power lines</span></a></li><li><a href="/en/nabijecky/"><strong>EU Charger Data</strong><span>Public charger occupancy</span></a></li><li><a href="/en/navi/"><strong>Navi</strong><span>3D navigation for EVs</span></a></li></ul></li><li><a class="lnk" href="/en/spoluprace/">Partnerships</a></li><li><a class="lnk" href="/en/kontakt/">Contact</a></li>
+      <li><a class="lang" href="https://www.sro.rs/ai-agenti/" hreflang="cs" lang="cs" data-setlang="cs" aria-label="Přepnout do češtiny">CZ</a></li>
+    </ul>
+  </div>
+</header>
+<main id="obsah">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="ph-text">
+      <div class="crumb"><a href="/en/">Home</a> / Services</div>
+      <h1>An agentic platform on top of your source code</h1>
+      <p class="sub">Answers from the code, not from guesswork.</p>
+      <p class="lede">Our own platform turns the code of a large microservice system into a verified knowledge base and runs AI agents on top of it. It answers “how does this work” and “what will this change affect”. An autonomous team of AI agents works on the same data.</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:hello@sro.rs?subject=AI%20automation%20consultation">Book a consultation</a><a class="btn btn-outline" href="/en/spoluprace/">How to start</a></div>
+    </div>
+    
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>How the platform works</h2></div>
+    <ol class="flow" style="--n:6"><li><b>Code and Git history</b><span>dozens of services, hundreds of API endpoints</span></li><li><b>Code graph</b><span>Roslyn static analysis: calls, dependencies, change coupling</span></li><li><b>Specialised agents</b><span>technical writer, business analyst, editor, reviewer</span></li><li><b>Three verifiers</b><span>facts · completeness · service rebuild</span></li><li><b>Verified knowledge</b><span>function cards, business views, change impact</span></li><li><b>Via MCP to people and AI</b><span>found discrepancies are checked and corrected</span></li></ol><p class="flow-note">The loop closes: when anyone finds a discrepancy, AI checks it against the code and the knowledge corrects itself.</p>
+  </div>
+</section>
+
+<section id="platforma">
+  <div class="wrap">
+    <div class="sec-head"><h2>What the platform does</h2></div>
+    <div class="features"><div class="feature"><h3>Code graph</h3><p>Static analysis (Roslyn) walks dozens of services (hundreds of API endpoints, message consumers, scheduled jobs, configuration) and builds a call and dependency graph, including change coupling from Git history.</p></div><div class="feature"><h3>Function cards and business views</h3><p>Specialised agents write documentation from the graph for both business and engineering: rules, process flows and differences between deployment variants.</p></div><div class="feature"><h3>Independent verification</h3><p>Every output is checked by three verifier agents: facts against the code, completeness of coverage, and a test of whether the service could be rebuilt from the documentation.</p></div><div class="feature"><h3>Impact analysis</h3><p>From a description of an intent or an epic, it identifies the affected services, interfaces and people. Backtests on real epics found the large majority of the repositories that were actually changed.</p></div><div class="feature"><h3>Self-correcting knowledge</h3><p>AI tools use the platform over MCP; when anyone finds a discrepancy, AI checks it against the code and the knowledge corrects itself.</p></div><div class="feature"><h3>Own infrastructure</h3><p>The platform runs on our own cloud infrastructure with company SSO; the models are our own deployments in the EU.</p></div></div>
+  </div>
+</section>
+
+<section id="tym">
+  <div class="wrap split">
+    <div>
+      <span class="status pilot">Pilot on real work</span>
+      <div class="sec-head" style="margin:14px 0 0">
+        <h2>Autonomous dev team</h2>
+        <p>A team of AI agents works on top of the platform’s data: product owner, analyst, developer, tester and reviewer. It takes a ticket, designs a solution, implements it, tests it and runs it through review. A pull request is opened only after green tests, a passed review and a human approving the diff. Every feature has a budget, and all usage is accounted per work item.</p>
+      </div>
+    </div>
+    <div class="agent-card">
+  <div class="ac-head"><span class="ac-pulse" aria-hidden="true"></span>Autonomous dev team<span class="ac-tag">how a work item flows</span></div>
+  <ol class="ac-steps"><li class="done"><b>Product owner</b><span>Refines the request and sets the item budget</span></li><li class="done"><b>Analyst</b><span>Impact analysis: affected services and interfaces</span></li><li class="done"><b>Developer</b><span>Implementation on its own branch</span></li><li class="done"><b>Tester</b><span>Tests green</span></li><li class="done"><b>Reviewer</b><span>Review passed</span></li><li class="wait"><b>Human</b><span>Approves the diff, only then a pull request opens</span></li></ol>
+  <div class="ac-foot">Every feature has a budget; usage is accounted per work item.</div>
+</div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><h2>Frequently asked questions</h2></div>
+    <div class="faq"><details class="faq-item"><summary>Will AI agents replace developers?</summary><p>No. They take over the routine work – searching the code, documentation, a first draft and tests – and the developer gets a ready basis. A human always decides what goes into the code.</p></details><details class="faq-item"><summary>Which technologies does the platform support?</summary><p>Today it runs on a large .NET microservice system, where the code graph is built by Roslyn static analysis. For other technologies we adapt the analysis.</p></details><details class="faq-item"><summary>How do you know the AI documentation is right?</summary><p>Every output is checked by three independent verifier agents against the code: facts, completeness of coverage and a test of whether the service could be rebuilt from the documentation. If a discrepancy turns up later, AI checks it and corrects the knowledge.</p></details><details class="faq-item"><summary>Where does the platform run?</summary><p>On our own cloud infrastructure with company SSO; the models are our own EU deployments. For you, we build it in your cloud.</p></details></div>
+  </div>
+</section>
+<section><div class="wrap"><div class="cta-band">
+  <div><h2>Want the platform on your code?</h2><p>We’ll show you how it works and propose a pilot on one part of your system.</p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="mailto:hello@sro.rs?subject=AI%20automation%20consultation">Book a consultation</a>
+    <a class="btn btn-outline" href="/en/kontakt/">Contact</a>
+  </div>
+</div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/en/" class="nav-logo" aria-label="RS s.r.o.">RS<span>.</span></a>
+        <p style="margin-top:10px">AI automation, integrations and app development for companies.</p>
+        <p><a href="mailto:hello@sro.rs">hello@sro.rs</a><br>Korunní 1208/74, 101 00 Praha</p>
+      </div>
+      <div><h3>Services</h3><ul><li><a href="/en/ai-automatizace/">AI automation</a></li><li><a href="/en/ai-agenti/">AI agents on your code</a></li><li><a href="/en/integrace/">Integrations and MCP</a></li><li><a href="/en/vyvoj/">Custom software</a></li></ul></div>
+      <div><h3>Products</h3><ul><li><a href="/en/grid/">Grid Intelligence</a></li><li><a href="/en/nabijecky/">EU Charger Data</a></li><li><a href="/en/navi/">Navi</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="/en/spoluprace/">Partnerships</a></li><li><a href="/en/kontakt/">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-legal">
+      <p>© <span id="year">2026</span> RS s.r.o. · Company ID 08873585 · registered at the Municipal Court in Prague, section C, file 326800</p>
+      <p>Map data in screenshots: © OpenStreetMap contributors (ODbL), Protomaps. Grid and charger data come from operators’ public sources.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
