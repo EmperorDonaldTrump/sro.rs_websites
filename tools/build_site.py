@@ -348,7 +348,7 @@ def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
 {ld_html}
 </head>
 <body>
-{header(active, other)}
+{header(active, other[len(SITE):])}
 <main id="obsah">
 {body}
 </main>
