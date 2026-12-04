@@ -162,9 +162,9 @@ def principles():
         ("Měřitelné náklady", "Measurable cost",
          "Každé volání modelu se účtuje na pracovní položku a roli, agenti mají rozpočtovou brzdu.",
          "Every model call is accounted per work item and role; agents have a budget brake."),
-        ("Ověřování místo důvěry", "Verification over trust",
-         "Výstupy AI kontrolují nezávislí ověřovací agenti a testy, ne jen další prompt.",
-         "AI output is checked by independent verifier agents and tests, not just another prompt."),
+        ("Výstupy se ověřují", "Output is verified",
+         "Výstupy AI kontrolují nezávislí ověřovací agenti a testy.",
+         "AI output is checked by independent verifier agents and by tests."),
     ]
     return '<ul class="points">' + "".join(f'<li><strong>{t(a, b)}</strong><span>{t(c, d)}</span></li>' for a, b, c, d in items) + "</ul>"
 
@@ -388,15 +388,15 @@ def home():
             ("Bezpečný přístup AI k poště, chatu, dokumentům, tiketům a znalostem, vždy pod identitou uživatele.",
              "Secure AI access to mail, chat, documents, tickets and knowledge, always under the user’s identity.")),
         svc("/ai-automatizace/#trasovatelnost", status("ok"), ("Reporty trasovatelnosti", "Traceability reporting"),
-            ("Požadavek → test → vývoj jedním klikem, publikované na wiki. Ručně dny práce, takhle minuty.",
-             "Requirement → test → development in one click, published to the wiki. Days by hand, minutes this way.")),
+            ("Report požadavek → test → vývoj jedním klikem, rovnou na wiki. Ručně to trvá dny, nástroj to zvládne za minuty.",
+             "A requirement → test → development report in one click, published straight to the wiki. By hand this takes days; the tool takes minutes.")),
     ])
     body = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>{t("AI automatizace, která ve firmě opravdu pracuje", "AI automation that actually works inside your company")}</h1>
-      <p class="lede">{t("Nasazujeme AI agenty nad zdrojovým kódem, AI asistenta do týmového chatu a CI/CD, automatickou analýzu tiketů a vlastní MCP integrace do firemních systémů. U nás to každý den běží v provozu. Stejné řešení navrhneme, postavíme a provozujeme i u vás.",
-                         "We deploy AI agents on top of source code, an AI assistant in team chat and CI/CD, automated ticket analysis and in-house MCP integrations into company systems. It runs in production with us every day. We will design, build and run the same for you.")}</p>
+      <h1>{t("AI automatizace pro firmy", "AI automation for companies")}</h1>
+      <p class="lede">{t("Stavíme AI agenty nad zdrojovým kódem, AI asistenta do týmového chatu a CI/CD, automatickou analýzu tiketů a MCP integrace do firemních systémů. Sami to každý den používáme a stejné řešení navrhneme, postavíme a provozujeme i u vás.",
+                         "We build AI agents on top of source code, an AI assistant for team chat and CI/CD, automated ticket analysis and MCP integrations into company systems. We use all of it every day, and we will design, build and run the same for you.")}</p>
       <div class="actions">
         <a class="btn btn-primary" href="{mailto("Konzultace AI automatizace", "AI automation consultation")}">{t("Domluvit konzultaci", "Book a consultation")}</a>
         <a class="btn btn-outline" href="{L("/ai-automatizace/")}">{t("Co umíme", "What we do")}</a>
@@ -411,8 +411,8 @@ def home():
   <div class="wrap">
     <div class="sec-head">
       <h2>{t("Co vám dodáme", "What we deliver")}</h2>
-      <p>{t("Každá z těchto oblastí u nás běží na skutečné práci, ne na slajdech. Začneme tam, kde vám AI ušetří nejvíc času, a postupně přidáme další.",
-            "Each of these runs on real work with us, not on slides. We start where AI saves you the most time and add the rest step by step.")}</p>
+      <p>{t("U každé oblasti je uvedeno, jestli ji u nás máme v provozu, nebo v pilotu. Začneme tam, kde vám AI ušetří nejvíc času, a další přidáme postupně.",
+            "Each area shows whether we run it in production or as a pilot. We start where AI saves you the most time and add the rest step by step.")}</p>
     </div>
     <div class="svc-grid">{cards}</div>
   </div>
@@ -421,9 +421,9 @@ def home():
 <section>
   <div class="wrap split">
     <div class="sec-head" style="margin:0">
-      <h2>{t("Bezpečně, měřitelně a pod kontrolou", "Secure, measurable and under control")}</h2>
-      <p>{t("AI u nás nic nepošle ven bez člověka a každé volání modelu má svou cenu na konkrétní položce. Stejná pravidla zavedeme i u vás.",
-            "With us, AI sends nothing out without a human, and every model call has its cost on a specific work item. We bring the same rules to you.")}</p>
+      <h2>{t("Pravidla, podle kterých AI pracuje", "The rules AI works by")}</h2>
+      <p>{t("AI nic nepošle ven bez schválení člověkem a každé volání modelu se účtuje na konkrétní pracovní položku. Stejná pravidla nastavíme i u vás.",
+            "AI sends nothing out without human approval, and every model call is booked to a specific work item. We set up the same rules for you.")}</p>
     </div>
     {principles()}
   </div>
@@ -501,7 +501,7 @@ def ai_automation():
     ])
     body = page_hero(("Služby", "Services"),
                      ("AI automatizace pro provoz a vývoj softwaru", "AI automation for software operations and development"),
-                     ("Ne pilot, ale každodenní práce.", "Not a pilot, but everyday work."),
+                     None,
                      ("Náš provozní tým používá AI jako součást běžné práce: vlastní agentní platformu nad zdrojovým kódem, AI asistenta v týmovém chatu a CI/CD, automatickou analýzu tiketů a sadu vlastních integrací, které dávají AI řízený přístup do firemních systémů. Všechno běží ve vlastním cloudu, pod firemními identitami a se schválením člověka u každého kroku, který opouští tým. Totéž postavíme u vás.",
                       "Our operations team uses AI as part of everyday work: our own agentic platform on top of the source code, an AI assistant in team chat and CI/CD, automated ticket analysis, and a set of in-house integrations that give AI controlled access to company systems. Everything runs in our own cloud, under company identities, with human approval for every step that leaves the team. We will build the same for you.")) + f'''
 <section>
@@ -527,7 +527,7 @@ def ai_automation():
          "Rozbité pipeline s analýzou příčiny (selhané kroky, konec logu, commity od posledního úspěšného běhu) a stav pull requestů napříč desítkami projektů.",
          "Failed pipelines with root-cause analysis (failed steps, end of log, commits since the last good run) and pull request status across dozens of projects."),
         ("Tikety", "Tickets",
-         "Hlídá nové interní tikety, analyzuje je a navrhne řešení jako komentář, nebo rovnou jako draft pull request s opravou.",
+         "Hlídá nové interní tikety, analyzuje je a navrhne řešení jako komentář, nebo rovnou jako rozpracovaný pull request s opravou.",
          "Watches new internal tickets, analyses them and proposes a solution as a comment, or directly as a draft pull request with a fix."),
         ("Model podle obtížnosti", "Model choice by difficulty",
          "Router posílá jednoduché dotazy levnému modelu a složitou analýzu nejsilnějšímu. Typická odpověď přijde během sekund.",
@@ -546,8 +546,8 @@ def ai_automation():
   <div class="wrap">
     <div class="sec-head">
       <h2>{t("AI analýza tiketů a přehled SLA", "AI ticket analysis and SLA overview")}</h2>
-      <p>{t("AI tikety jen nečte: analyzuje je proti kódu, datům a historii. Analytik dostane hotovou hypotézu s důkazy, ne prázdný tiket.",
-            "AI does more than read tickets: it analyses them against code, data and history. The analyst receives a ready hypothesis with evidence, not an empty ticket.")}</p>
+      <p>{t("AI tikety analyzuje proti kódu, datům a historii. Analytik dostane hotovou hypotézu i s důkazy.",
+            "AI analyses tickets against code, data and history. The analyst receives a ready hypothesis with the evidence.")}</p>
     </div>
     {features([
         ("Analýza incidentů", "Incident analysis",
@@ -590,11 +590,11 @@ def ai_automation():
          "Služba ve stylu NotebookLM nad cloudovým vyhledáváním. Tým nahraje podklady a AI z nich odpovídá s citací zdrojů.",
          "A NotebookLM-style service on cloud search. The team uploads material, and AI answers from it with source citations."),
         ("LLM wiki", "LLM wiki",
-         "Znalost zkompilovaná z pracovních AI sessions. Nová zjištění se každou noc automaticky vytáhnou a zařadí, takže jednou vyřešený problém se už znovu neodvozuje.",
+         "Znalosti posbírané z pracovních relací s AI. Každou noc se z nich automaticky vytáhnou a zařadí nová zjištění, takže jednou vyřešený problém už nikdo neřeší znovu.",
          "Compiled knowledge from working AI sessions. New findings are extracted and filed automatically every night, so a problem solved once is never re-derived."),
-        ("Sdílené skills", "Shared skills",
-         "Know-how týmu jako verzované instrukce pro AI: směrování požadavků, postupy RCA, přístupy do prostředí.",
-         "Team know-how as versioned instructions for AI: request routing, RCA procedures, environment access."),
+        ("Sdílené dovednosti (skills)", "Shared skills",
+         "Zkušenosti týmu sepsané jako verzované instrukce pro AI: kam směrovat požadavky, jak postupovat při RCA, jak se dostat do prostředí.",
+         "Team know-how written down as versioned instructions for AI: where to route requests, how to run an RCA, how to reach each environment."),
         ("Stále běžící pracovní agent", "Always-on work agent",
          "Agent na firemním cloudovém VM s webovým rozhraním a SSO. Sestaví přehled týmu, připraví koncepty a pracuje s office nástroji a tikety v režimu jen pro čtení nebo se schválením.",
          "An agent on a company cloud VM with a web interface and SSO. It compiles a team overview, prepares drafts and works with office tools and ticketing in read-only or approval-gated mode."),
@@ -612,7 +612,7 @@ def ai_automation():
   <div class="wrap split">
     <div class="sec-head" style="margin:0">
       <h2>{t("Jak to děláme", "How we do it")}</h2>
-      <p>{t("Pravidla, podle kterých AI provozujeme u sebe a stejně je nastavíme u vás.", "The rules we run AI by ourselves, and the ones we set up for you.")}</p>
+      <p>{t("Podle těchto pravidel AI provozujeme u sebe a stejně je nastavíme u vás.", "We run AI by these rules ourselves and set up the same ones for you.")}</p>
     </div>
     {principles()}
   </div>
@@ -632,8 +632,8 @@ def ai_automation():
 def ai_agents():
     faq_html, faq_ld = faq([
         ("Nahradí AI agenti vývojáře?", "Will AI agents replace developers?",
-         "Ne. Převezmou rutinu – hledání v kódu, dokumentaci, první návrh a testy – a vývojář dostane hotový podklad. O tom, co se dostane do kódu, vždy rozhoduje člověk.",
-         "No. They take over the routine work – searching the code, documentation, a first draft and tests – and the developer gets a ready basis. A human always decides what goes into the code."),
+         "Ne. Převezmou rutinu: hledání v kódu, dokumentaci, první návrh a testy. Vývojář dostane hotový podklad a o tom, co se dostane do kódu, rozhoduje on.",
+         "No. They take over the routine work: searching the code, documentation, a first draft and tests. The developer gets a ready basis and decides what goes into the code."),
         ("Pro jaké technologie platforma funguje?", "Which technologies does the platform support?",
          "Dnes běží nad rozsáhlým systémem mikroslužeb v .NET, kde graf kódu staví statická analýza Roslyn. Pro jiné technologie analýzu přizpůsobíme na míru.",
          "Today it runs on a large .NET microservice system, where the code graph is built by Roslyn static analysis. For other technologies we adapt the analysis."),
@@ -646,21 +646,21 @@ def ai_agents():
     ])
     body = page_hero(("Služby", "Services"),
                      ("Agentní platforma nad zdrojovým kódem", "An agentic platform on top of your source code"),
-                     ("Odpovídá z kódu, ne z odhadu.", "Answers from the code, not from guesswork."),
-                     ("Vlastní platforma promění kód velkého mikroslužbového systému v ověřenou znalostní bázi a pouští nad ní AI agenty. Odpoví, jak věci fungují a co ovlivní plánovaná změna. Nad stejnými daty pracuje autonomní vývojový tým AI agentů.",
-                      "Our own platform turns the code of a large microservice system into a verified knowledge base and runs AI agents on top of it. It answers “how does this work” and “what will this change affect”. An autonomous team of AI agents works on the same data.")) + f'''
+                     ("Odpovědi vycházejí přímo z kódu.", "Answers come straight from the code."),
+                     ("Vlastní platforma udělá z kódu velkého mikroslužbového systému ověřenou znalostní bázi a nad ní pracují AI agenti. Odpoví, jak daná věc funguje a co ovlivní plánovaná změna. Ze stejných dat vychází i autonomní vývojový tým AI agentů.",
+                      "Our own platform turns the code of a large microservice system into a verified knowledge base, and AI agents work on top of it. It answers how something works and what a planned change will affect. An autonomous team of AI agents works from the same data.")) + f'''
 <section>
   <div class="wrap">
     <div class="sec-head"><h2>{t("Jak platforma funguje", "How the platform works")}</h2></div>
     {flow([
         ("Kód a historie Gitu", "Code and Git history", "desítky služeb, stovky API endpointů", "dozens of services, hundreds of API endpoints"),
         ("Graf kódu", "Code graph", "statická analýza Roslyn: volání, závislosti, vazby změn", "Roslyn static analysis: calls, dependencies, change coupling"),
-        ("Specializovaní agenti", "Specialised agents", "technický writer, business analytik, editor, reviewer", "technical writer, business analyst, editor, reviewer"),
-        ("Tři ověřovatelé", "Three verifiers", "fakta · úplnost · rekonstrukce služby", "facts · completeness · service rebuild"),
+        ("Specializovaní agenti", "Specialised agents", "technický redaktor, business analytik, editor, reviewer", "technical writer, business analyst, editor, reviewer"),
+        ("Tři ověřovatelé", "Three verifiers", "fakta, úplnost a rekonstrukce služby", "facts, completeness and a service rebuild"),
         ("Ověřená znalost", "Verified knowledge", "karty funkcí, business pohledy, dopad změn", "function cards, business views, change impact"),
         ("Přes MCP k lidem a AI", "Via MCP to people and AI", "nalezený nesoulad se ověří a opraví", "found discrepancies are checked and corrected"),
-    ], ("Smyčka se uzavírá: když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost se sama opraví.",
-        "The loop closes: when anyone finds a discrepancy, AI checks it against the code and the knowledge corrects itself."))}
+    ], ("Když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost se opraví.",
+        "When anyone finds a discrepancy, AI checks it against the code and the knowledge is corrected."))}
   </div>
 </section>
 
@@ -669,7 +669,7 @@ def ai_agents():
     <div class="sec-head"><h2>{t("Co platforma umí", "What the platform does")}</h2></div>
     {features([
         ("Graf kódu", "Code graph",
-         "Statická analýza (Roslyn) projde desítky služeb – stovky API endpointů, konzumenty zpráv, plánované úlohy i konfiguraci – a sestaví graf volání a závislostí, včetně vazeb změn z historie Gitu.",
+         "Statická analýza (Roslyn) projde desítky služeb včetně stovek API endpointů, konzumentů zpráv, plánovaných úloh a konfigurace a sestaví graf volání a závislostí. Přidá i vazby změn z historie Gitu.",
          "Static analysis (Roslyn) walks dozens of services (hundreds of API endpoints, message consumers, scheduled jobs, configuration) and builds a call and dependency graph, including change coupling from Git history."),
         ("Karty funkcí a business pohledy", "Function cards and business views",
          "Specializovaní agenti z grafu píšou dokumentaci pro business i vývoj: pravidla, procesní toky a rozdíly mezi variantami nasazení.",
@@ -678,10 +678,10 @@ def ai_agents():
          "Každý výstup kontrolují tři ověřovací agenti: fakta proti kódu, úplnost pokrytí a test, jestli by se služba dala z dokumentace znovu postavit.",
          "Every output is checked by three verifier agents: facts against the code, completeness of coverage, and a test of whether the service could be rebuilt from the documentation."),
         ("Analýza dopadu", "Impact analysis",
-         "Z popisu záměru nebo epicu určí dotčené služby, rozhraní a lidi. Zpětné testy na skutečných epicích našly velkou většinu repozitářů, které se nakonec opravdu měnily.",
-         "From a description of an intent or an epic, it identifies the affected services, interfaces and people. Backtests on real epics found the large majority of the repositories that were actually changed."),
+         "Z popisu záměru nebo epicu určí dotčené služby, rozhraní a lidi. Při zpětných testech na skutečných epicích našla velkou většinu repozitářů, které se nakonec měnily.",
+         "From a description of an intent or an epic, it identifies the affected services, interfaces and people. In backtests on real epics it found the large majority of the repositories that ended up being changed."),
         ("Samoopravná znalost", "Self-correcting knowledge",
-         "AI nástroje platformu používají přes MCP. Když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost se sama opraví.",
+         "AI nástroje platformu používají přes MCP. Když kdokoli najde nesoulad, AI ho ověří proti kódu a znalost opraví.",
          "AI tools use the platform over MCP; when anyone finds a discrepancy, AI checks it against the code and the knowledge corrects itself."),
         ("Vlastní infrastruktura", "Own infrastructure",
          "Platforma běží na vlastní cloudové infrastruktuře s firemním SSO, modely jsou vlastní nasazení v EU.",
@@ -728,8 +728,8 @@ def integrations():
     tr = "".join(f'<tr><th scope="row">{t(a, b)}</th><td>{t(c, d)}</td></tr>' for a, b, c, d in servers)
     faq_html, faq_ld = faq([
         ("Co je MCP server?", "What is an MCP server?",
-         "Most mezi AI a firemním systémem podle standardu Model Context Protocol. Popisuje, jaké akce AI smí dělat – číst tikety, hledat v dokumentech, připravit koncept odpovědi – a provádí je pod identitou konkrétního uživatele.",
-         "A bridge between AI and a company system, following the Model Context Protocol standard. It describes which actions AI may take – reading tickets, searching documents, preparing a draft reply – and performs them under a specific user’s identity."),
+         "Služba, přes kterou AI pracuje s firemním systémem podle standardu Model Context Protocol. Určuje, co AI smí dělat (číst tikety, hledat v dokumentech, připravit koncept odpovědi), a provádí to pod identitou konkrétního uživatele.",
+         "A service through which AI works with a company system, following the Model Context Protocol standard. It defines what AI may do (read tickets, search documents, prepare a draft reply) and does it under a specific user’s identity."),
         ("Uvidí AI data, ke kterým uživatel nemá přístup?", "Will AI see data the user has no access to?",
          "Ne. Všechny servery běží pod identitou konkrétního uživatele a respektují jeho oprávnění.",
          "No. All servers run under the identity of a specific user and respect that user’s permissions."),
@@ -742,7 +742,7 @@ def integrations():
     ])
     body = page_hero(("Služby", "Services"),
                      ("Integrace a MCP servery", "Integrations and MCP servers"),
-                     ("AI bezpečně ve vašich firemních systémech.", "AI, securely inside your company systems."),
+                     ("Přístup AI do firemních systémů pod kontrolou IT.", "AI access to company systems, controlled by IT."),
                      ("MCP (Model Context Protocol) je standard, přes který AI bezpečně používá firemní systémy. Vlastní servery stavíme tam, kde hotové konektory nestačí nebo by vyžadovaly nepovolený způsob přihlášení. V provozu jich máme přes deset.",
                       "MCP (Model Context Protocol) is the standard through which AI uses company systems securely. We build our own servers where off-the-shelf connectors fall short or would require a non-permitted sign-in method. We run more than ten of them in production.")) + f'''
 <section>
@@ -759,8 +759,8 @@ def integrations():
 <section>
   <div class="wrap split">
     <div class="sec-head" style="margin:0">
-      <h2>{t("Bezpečnost na prvním místě", "Security first")}</h2>
-      <p>{t("Integrace stavíme tak, aby jim prošel bezpečnostní audit, ne aby se obcházel.", "We build integrations to pass a security review, not to get around one.")}</p>
+      <h2>{t("Bezpečnost", "Security")}</h2>
+      <p>{t("Integrace stavíme tak, aby prošly bezpečnostním auditem.", "We build integrations to pass a security review.")}</p>
     </div>
     <ul class="points">
       <li><strong>{t("Identita konkrétního uživatele", "A specific user’s identity")}</strong><span>{t("Všechny servery běží pod jeho identitou a respektují jeho oprávnění.", "All servers run under that user’s identity and respect their permissions.")}</span></li>
@@ -779,7 +779,7 @@ def integrations():
             "We build integrations without AI too. Our EU Charger Data, for example, collects live status from open sources in more than ten countries every five minutes and removes duplicates.")}</p>
     </div>
     {features([
-        ("Propojení systémů a API", "Connecting systems and APIs", "Napojíme na sebe aplikace, které spolu dnes nemluví, a dáme jim stabilní API.", "We connect applications that don’t talk to each other today and give them a stable API."),
+        ("Propojení systémů a API", "Connecting systems and APIs", "Propojíme aplikace, které si dnes data nepředávají, a dáme jim stabilní API.", "We connect applications that don’t talk to each other today and give them a stable API."),
         ("Sběr a čištění dat", "Data collection and cleaning", "Pravidelné stahování z veřejných i firemních zdrojů, kontrola licencí, odstranění duplicit.", "Regular collection from public and company sources, licence checks, deduplication."),
         ("Reporty a dashboardy", "Reports and dashboards", "Přehledy, které se obnovují samy, například SLA podle smluvního kalendáře.", "Overviews that refresh themselves, such as SLA by contract calendar."),
     ])}
@@ -990,13 +990,13 @@ def coop():
   <div class="wrap split">
     <div class="sec-head" style="margin:0">
       <h2>{t("Proč s námi", "Why us")}</h2>
-      <p>{t("Nabízíme řešení, která sami každý den používáme. Ne prezentace, ale věci, které běží v provozu a dají se ukázat naživo.",
-            "We offer solutions we use ourselves every day. Not presentations, but things that run in production and can be shown live.")}</p>
+      <p>{t("Nabízíme řešení, která sami každý den používáme a můžeme je ukázat naživo.",
+            "We offer solutions we use ourselves every day and can show you live.")}</p>
     </div>
     <ul class="points">
-      <li><strong>{t("Ověřeno v provozu", "Proven in production")}</strong><span>{t("AI asistent, analýza tiketů i MCP integrace u nás běží na skutečné práci.", "The AI assistant, ticket analysis and MCP integrations run on real work with us.")}</span></li>
+      <li><strong>{t("Ověřeno v provozu", "Proven in production")}</strong><span>{t("AI asistent, analýza tiketů i MCP integrace u nás běží v provozu.", "The AI assistant, ticket analysis and MCP integrations run in production with us.")}</span></li>
       <li><strong>{t("Analýza i vývoj v jednom týmu", "Analysis and development in one team")}</strong><span>{t("Od požadavků po provoz, bez předávání mezi dodavateli.", "From requirements to operation, without hand-offs between vendors.")}</span></li>
-      <li><strong>{t("Bezpečnost od prvního dne", "Security from day one")}</strong><span>{t("Firemní identity, data v EU a schválení člověkem u všeho, co jde ven.", "Company identities, data in the EU and human approval for everything that goes out.")}</span></li>
+      <li><strong>{t("Bezpečnost od začátku", "Security from the start")}</strong><span>{t("Firemní identity, data v EU a schválení člověkem u všeho, co jde ven.", "Company identities, data in the EU and human approval for everything that goes out.")}</span></li>
     </ul>
   </div>
 </section>
@@ -1005,7 +1005,7 @@ def coop():
 
 def dev():
     return page_hero(("Služby", "Services"), ("Vývoj aplikací na míru", "Custom software development"), None,
-                     ("Webové a mobilní aplikace, integrace a datové služby, vyvíjené s pomocí AI. Stejný tým a postupy, na kterých stavíme vlastní produkty a AI automatizaci, nabízíme pro vaše projekty, pro firmy i veřejný sektor.",
+                     ("Webové a mobilní aplikace, integrace a datové služby, vyvíjené s pomocí AI. Stejný tým a postupy jako u našich produktů a AI automatizace nabízíme pro vaše projekty, pro firmy i veřejný sektor.",
                       "Web and mobile apps, integrations and data services, developed with AI assistance. The same team and methods behind our own products and AI automation are available for your projects, for companies and the public sector.")) + f'''
 <section>
   <div class="wrap">

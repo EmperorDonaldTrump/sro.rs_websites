@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automatizace, AI agenti nad kódem, MCP integrace a vývoj aplikací na míru pro firmy.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co je MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "Most mezi AI a firemním systémem podle standardu Model Context Protocol. Popisuje, jaké akce AI smí dělat – číst tikety, hledat v dokumentech, připravit koncept odpovědi – a provádí je pod identitou konkrétního uživatele."}}, {"@type": "Question", "name": "Uvidí AI data, ke kterým uživatel nemá přístup?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Všechny servery běží pod identitou konkrétního uživatele a respektují jeho oprávnění."}}, {"@type": "Question", "name": "Proč nestačí hotové konektory?", "acceptedAnswer": {"@type": "Answer", "text": "Často nepokrývají potřebné akce nebo vyžadují přihlášení, které firemní bezpečnost nepovoluje, typicky dlouhodobé API tokeny. Naše servery používají OAuth a SSO."}}, {"@type": "Question", "name": "Děláte i integrace bez AI?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Propojujeme systémy přes API, stavíme pravidelný sběr a čištění dat a reporty. Na tom stojí i naše vlastní datové produkty."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co je MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "Služba, přes kterou AI pracuje s firemním systémem podle standardu Model Context Protocol. Určuje, co AI smí dělat (číst tikety, hledat v dokumentech, připravit koncept odpovědi), a provádí to pod identitou konkrétního uživatele."}}, {"@type": "Question", "name": "Uvidí AI data, ke kterým uživatel nemá přístup?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Všechny servery běží pod identitou konkrétního uživatele a respektují jeho oprávnění."}}, {"@type": "Question", "name": "Proč nestačí hotové konektory?", "acceptedAnswer": {"@type": "Answer", "text": "Často nepokrývají potřebné akce nebo vyžadují přihlášení, které firemní bezpečnost nepovoluje, typicky dlouhodobé API tokeny. Naše servery používají OAuth a SSO."}}, {"@type": "Question", "name": "Děláte i integrace bez AI?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Propojujeme systémy přes API, stavíme pravidelný sběr a čištění dat a reporty. Na tom stojí i naše vlastní datové produkty."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Integrace systémů a MCP servery", "description": "Vlastní MCP servery pro bezpečný přístup AI k firemní poště, chatu, dokumentům, tiketům a znalostem, integrace přes API a sběr dat.", "serviceType": "Integrace systémů a MCP servery", "url": "https://www.sro.rs/integrace/", "provider": {"@id": "https://www.sro.rs/#org"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "inLanguage": "cs"}</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
     <div class="ph-text">
       <div class="crumb"><a href="/">Úvod</a> / Služby</div>
       <h1>Integrace a MCP servery</h1>
-      <p class="sub">AI bezpečně ve vašich firemních systémech.</p>
+      <p class="sub">Přístup AI do firemních systémů pod kontrolou IT.</p>
       <p class="lede">MCP (Model Context Protocol) je standard, přes který AI bezpečně používá firemní systémy. Vlastní servery stavíme tam, kde hotové konektory nestačí nebo by vyžadovaly nepovolený způsob přihlášení. V provozu jich máme přes deset.</p>
       <div class="actions"><a class="btn btn-primary" href="mailto:hello@sro.rs?subject=Konzultace%20AI%20automatizace">Domluvit konzultaci</a><a class="btn btn-outline" href="/spoluprace/">Jak začít</a></div>
     </div>
@@ -68,8 +68,8 @@
 <section>
   <div class="wrap split">
     <div class="sec-head" style="margin:0">
-      <h2>Bezpečnost na prvním místě</h2>
-      <p>Integrace stavíme tak, aby jim prošel bezpečnostní audit, ne aby se obcházel.</p>
+      <h2>Bezpečnost</h2>
+      <p>Integrace stavíme tak, aby prošly bezpečnostním auditem.</p>
     </div>
     <ul class="points">
       <li><strong>Identita konkrétního uživatele</strong><span>Všechny servery běží pod jeho identitou a respektují jeho oprávnění.</span></li>
@@ -86,13 +86,13 @@
       <h2>Klasické integrace a datové toky</h2>
       <p>Integrace stavíme i bez AI. Například naše Data nabíječek EU každých pět minut stahují živý stav z otevřených zdrojů z více než deseti zemí a čistí duplicity.</p>
     </div>
-    <div class="features"><div class="feature"><h3>Propojení systémů a API</h3><p>Napojíme na sebe aplikace, které spolu dnes nemluví, a dáme jim stabilní API.</p></div><div class="feature"><h3>Sběr a čištění dat</h3><p>Pravidelné stahování z veřejných i firemních zdrojů, kontrola licencí, odstranění duplicit.</p></div><div class="feature"><h3>Reporty a dashboardy</h3><p>Přehledy, které se obnovují samy, například SLA podle smluvního kalendáře.</p></div></div>
+    <div class="features"><div class="feature"><h3>Propojení systémů a API</h3><p>Propojíme aplikace, které si dnes data nepředávají, a dáme jim stabilní API.</p></div><div class="feature"><h3>Sběr a čištění dat</h3><p>Pravidelné stahování z veřejných i firemních zdrojů, kontrola licencí, odstranění duplicit.</p></div><div class="feature"><h3>Reporty a dashboardy</h3><p>Přehledy, které se obnovují samy, například SLA podle smluvního kalendáře.</p></div></div>
   </div>
 </section>
 <section id="faq">
   <div class="wrap faq-wrap">
     <div class="sec-head"><h2>Časté otázky</h2></div>
-    <div class="faq"><details class="faq-item"><summary>Co je MCP server?</summary><p>Most mezi AI a firemním systémem podle standardu Model Context Protocol. Popisuje, jaké akce AI smí dělat – číst tikety, hledat v dokumentech, připravit koncept odpovědi – a provádí je pod identitou konkrétního uživatele.</p></details><details class="faq-item"><summary>Uvidí AI data, ke kterým uživatel nemá přístup?</summary><p>Ne. Všechny servery běží pod identitou konkrétního uživatele a respektují jeho oprávnění.</p></details><details class="faq-item"><summary>Proč nestačí hotové konektory?</summary><p>Často nepokrývají potřebné akce nebo vyžadují přihlášení, které firemní bezpečnost nepovoluje, typicky dlouhodobé API tokeny. Naše servery používají OAuth a SSO.</p></details><details class="faq-item"><summary>Děláte i integrace bez AI?</summary><p>Ano. Propojujeme systémy přes API, stavíme pravidelný sběr a čištění dat a reporty. Na tom stojí i naše vlastní datové produkty.</p></details></div>
+    <div class="faq"><details class="faq-item"><summary>Co je MCP server?</summary><p>Služba, přes kterou AI pracuje s firemním systémem podle standardu Model Context Protocol. Určuje, co AI smí dělat (číst tikety, hledat v dokumentech, připravit koncept odpovědi), a provádí to pod identitou konkrétního uživatele.</p></details><details class="faq-item"><summary>Uvidí AI data, ke kterým uživatel nemá přístup?</summary><p>Ne. Všechny servery běží pod identitou konkrétního uživatele a respektují jeho oprávnění.</p></details><details class="faq-item"><summary>Proč nestačí hotové konektory?</summary><p>Často nepokrývají potřebné akce nebo vyžadují přihlášení, které firemní bezpečnost nepovoluje, typicky dlouhodobé API tokeny. Naše servery používají OAuth a SSO.</p></details><details class="faq-item"><summary>Děláte i integrace bez AI?</summary><p>Ano. Propojujeme systémy přes API, stavíme pravidelný sběr a čištění dat a reporty. Na tom stojí i naše vlastní datové produkty.</p></details></div>
   </div>
 </section>
 <section><div class="wrap"><div class="cta-band">

@@ -406,3 +406,4 @@ a.lang { display: inline-block; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .ac-pulse { animation: none; } .svc:hover { transform: none; } }
 .ac-tag { white-space: nowrap; }
 @media (max-width: 520px) { .ac-tag { display: none; } }
+.page-hero h1 + .lede { margin-top: 14px; }
