@@ -3,7 +3,11 @@
 Nejdřív si přečti `README.md` (co je kde, jak se nasazuje, proč je to takhle). Tady jen to podstatné.
 
 - **Merge / push do `main` = produkce na https://sro.rs (Vercel).** Pracuj ve větvi, otevři PR,
-  zkontroluj náhled Vercelu na desktopu i na telefonu (šířka 390 px) a mergeuj až na výslovný pokyn.
+  zkontroluj náhled Vercelu na desktopu i na telefonu (šířka 390 px) a **mergeuj sám, bez čekání na schválení**
+  (Zdeněk 10. 12. 2026: „nasazování našich vlastních webů se má dít automaticky bez mého svolení“). Podmínka:
+  náhled prošel (nic nepřetéká, obrázky, konzole bez chyb) a po merge ověřit ostrou adresu. Zdeňkovi se to
+  oznamuje až po nasazení. Výjimka, kde se dál ptá: smazání stránky, změna domény/DNS a odkazy, na které
+  míří obchody (`app-ads.txt`, `.well-known/assetlinks.json`, `googleb*.html`).
 - **Stránky se generují:** texty a struktura jsou v `tools/build_site.py`, po změně spusť
   `python3 tools/build_site.py`. Vygenerované `index.html` ručně needituj.
 - Vzhled: `assets/site.css`, chování (jazyk, menu, zvětšování snímků): `assets/site.js`.
