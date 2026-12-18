@@ -456,6 +456,7 @@ def home():
           <span class="more">{t("Více o Navi", "More about Navi")}</span></div>
       </a>
     </div>
+    {'<p class="note">Mobilní aplikace: <a href="/zkousky-finance/">Zkoušky nanečisto: finance</a>, příprava na odborné zkoušky ČNB z pojištění, investic a spotřebitelského úvěru.</p>' if LANG == "cs" else ""}
   </div>
 </section>
 {cta_band("Ukážeme vám, co AI zvládne u vás", "We’ll show you what AI can do for you",
@@ -1058,6 +1059,157 @@ def contact():
 
 # ================================================================ seznam stránek
 
+# ================================================================ Zkoušky nanečisto: finance (jen česky)
+# Studio zadání weby/008 (17. 12. 2026): stránka pro lidi, kteří hledají otázky ke zkouškám ČNB. Čísla zkoušek jsou
+# z fakta.json (vyhlášky), počty otázek a co je zdarma doslova ze záznamu v Google Play (repo testy). Aplikace slibuje
+# „bez sběru dat“, proto stránka nenačítá nic cizího (ani písmo z Google Fonts) a nemá anglickou verzi.
+
+ZKOUSKY_PLAY = ("https://play.google.com/store/apps/details?id=com.sneg.testy.finance"
+                "&amp;referrer=utm_source%3Dweb%26utm_medium%3Dstranka")
+ZKOUSKY_UPOZORNENI = ("Aplikace není oficiálním produktem České národní banky. Nezastupuje žádný státní ani veřejnoprávní "
+                      "subjekt. Otázky, odpovědi a zdůvodnění zveřejnila Česká národní banka; aplikace jejich znění nemění.")
+ZKOUSKY_SADY = [
+    ("pojisteni", "Pojištění", "zákona č. 170/2018 Sb., o distribuci pojištění a zajištění", "vyhláška č. 195/2018 Sb., § 8", [
+        ("I", "Životní pojištění", 120, 52, 3),
+        ("II", "Pojištění motorových vozidel", 90, 40, 2),
+        ("III", "Neživotní občanské pojištění", 120, 52, 3),
+        ("IV", "Neživotní pojištění podnikatelů", 135, 60, 3),
+        ("V", "Pojištění velkých pojistných rizik", 150, 72, 3),
+        ("VI", "Životní pojištění a motorová vozidla", 135, 60, 3),
+        ("VII", "Životní a neživotní občanské pojištění", 180, 80, 4),
+        ("VIII", "Životní pojištění a pojištění podnikatelů", 180, 80, 4),
+        ("IX", "Životní pojištění a velká pojistná rizika", 180, 80, 4)]),
+    ("investice", "Investice", "zákona č. 256/2004 Sb., o podnikání na kapitálovém trhu", "vyhláška č. 319/2017 Sb., § 8 odst. 1 a 2", [
+        ("I", "Investice: zúžený rozsah nástrojů", 135, 60, 3),
+        ("II", "Investice: plný rozsah nástrojů", 180, 92, 3)]),
+    ("uver", "Spotřebitelský úvěr", "zákona č. 257/2016 Sb., o spotřebitelském úvěru", "vyhláška č. 384/2016 Sb., § 8 až 10", [
+        ("I", "Úvěr jiný než na bydlení", 120, 60, 2),
+        ("II", "Vázaný spotřebitelský úvěr", 90, 32, 2),
+        ("III", "Úvěr na bydlení", 120, 60, 2),
+        ("IV", "Úvěr na bydlení i jiný než na bydlení", 180, 92, 3)]),
+]
+
+
+def zkousky_finance():
+    def tabulka(sada):
+        sid, nazev, zakon, pramen, zk = sada
+        rows = "".join(f"<tr><th>{kod}. {n}</th><td>{m} min</td><td>{o}</td><td>{st}</td></tr>" for kod, n, m, o, st in zk)
+        return f'''<section id="{sid}">
+  <div class="wrap">
+    <div class="sec-head"><h2>{nazev}</h2><p>Odborná zkouška podle {zakon}.</p></div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Zkouška</th><th>Délka</th><th>Otázek</th><th>Případových studií</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <p class="note">Délka zkoušky, počet otázek a případových studií: {pramen}.</p>
+  </div>
+</section>'''
+
+    def snimek(name, alt, cap):
+        return (f'<figure class="fig"><div class="frame"><img src="/img/cs/{name}.webp" alt="{alt}" width="540" height="960" '
+                f'loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>')
+
+    btn = f'<a class="btn btn-primary" href="{ZKOUSKY_PLAY}" rel="noopener">Stáhnout na Google Play</a>'
+    return f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="/">Úvod</a> / Aplikace</div>
+    <h1>Otázky ke zkouškám ČNB: pojištění, investice, spotřebitelský úvěr</h1>
+    <p class="sub"><img src="/img/cs/zkousky-ikona.webp" alt="" width="40" height="40" style="display:inline-block;vertical-align:middle;border-radius:9px;margin-right:10px">Zkoušky nanečisto: finance, aplikace pro Android</p>
+    <p class="lede">Procvičujete otázky, které ke zkouškám zveřejnila Česká národní banka, a zkoušku si složíte nanečisto přesně podle předpisu: stejný počet otázek, čas, body a hranice úspěchu jako u skutečné zkoušky.</p>
+    <div class="actions">{btn}<a class="btn btn-outline" href="#zkousky">Přehled zkoušek</a></div>
+    <p class="note">{ZKOUSKY_UPOZORNENI}</p>
+  </div>
+</section>
+
+<section id="zkousky">
+  <div class="wrap">
+    <div class="sec-head"><h2>Co v aplikaci je</h2>
+      <p>4 575 otázek, z toho 1 130 ve 226 případových studiích, ve třech sadách: Pojištění, Investice, Spotřebitelský úvěr. 15 druhů zkoušek: 9 pro pojištění, 2 pro investice, 4 pro spotřebitelský úvěr.</p>
+      <p>Sady platné od: Pojištění 20. 8. 2026, Investice 23. 7. 2026, Spotřebitelský úvěr 20. 2. 2025.</p></div>
+    {features([
+        ("Procvičování po deseti otázkách", "", "Hned vidíte správnou odpověď, zdůvodnění a zdroj tak, jak je vydala Česká národní banka.", ""),
+        ("Zkouška nanečisto", "", "Stejný počet otázek, čas, body a hranice úspěchu jako u skutečné zkoušky. Na konci výsledek a rozbor každé otázky.", ""),
+        ("Krátká zkouška na cestu", "", "Čtvrtina otázek a čtvrtina času celé zkoušky (23 až 45 minut), oblasti ve stejném poměru.", ""),
+        ("Chyby a označené otázky", "", "Na jednom místě. Co ještě neumíte, se vám vrací.", ""),
+    ])}
+  </div>
+</section>
+{"".join(tabulka(x) for x in ZKOUSKY_SADY)}
+<section id="zdarma">
+  <div class="wrap">
+    <div class="sec-head"><h2>Co je zdarma a co odemkne jedna platba</h2>
+      <p>Zdarma je z každé sady první společná oblast (pojištění 223 otázek, investice 96, úvěr 86) a na každou sadu jedna celá a jedna krátká zkouška nanečisto včetně rozboru.</p>
+      <p>Jednou platbou odemknete všechny otázky, zkoušky nanečisto (celé i krátké) bez omezení a budoucí aktualizace sad. Platí se jednorázově, cenu ukáže obchod. Žádné předplatné, bez reklam, bez účtu, bez sběru dat.</p></div>
+    <div class="actions">{btn}</div>
+  </div>
+</section>
+
+<section id="snimky">
+  <div class="wrap">
+    <div class="sec-head"><h2>Jak aplikace vypadá</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px">
+      {snimek("zkousky-domu", "Úvodní obrazovka aplikace", "Výběr zkoušky a přehled, co už umíte")}
+      {snimek("zkousky-otazka", "Otázka při procvičování", "Otázka se zdůvodněním a zdrojem")}
+      {snimek("zkousky-zkouska", "Zkouška nanečisto", "Zkouška nanečisto s odpočtem času")}
+    </div>
+  </div>
+</section>
+
+<section id="zdroj">
+  <div class="wrap">
+    <div class="sec-head"><h2>Zdroj a upozornění</h2>
+      <p>{ZKOUSKY_UPOZORNENI}</p>
+      <p>S Českou národní bankou ani s pořadateli zkoušek nejsme nijak spojeni. Zkoušku skládáte u akreditované osoby, tedy u pořadatele, kterému Česká národní banka udělila akreditaci.</p>
+      <p>Zdroj otázek: <a href="https://apl.cnb.cz/spt/r/spot/spot/home" rel="noopener">systém SPOT České národní banky</a>.
+        <a href="/zkousky-finance/privacy/">Zásady ochrany soukromí aplikace</a>. Kontakt: <a href="mailto:{MAIL}">{MAIL}</a>.</p></div>
+  </div>
+</section>'''
+
+
+def write_zkousky_finance():
+    path = "zkousky-finance/index.html"
+    url = SITE + "/zkousky-finance/"
+    title = "Otázky ke zkouškám ČNB: pojištění, investice, úvěr | Zkoušky nanečisto: finance"
+    desc = ("Příprava na odborné zkoušky ČNB z pojištění, investic a spotřebitelského úvěru: 15 druhů zkoušek, délka, počty "
+            "otázek a případových studií podle vyhlášek. Procvičování a zkouška nanečisto v aplikaci pro Android.")
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zkoušky nanečisto: finance",
+           "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "inLanguage": "cs",
+           "url": url, "installUrl": ZKOUSKY_PLAY.replace("&amp;", "&"), "publisher": {"@id": SITE + "/#org"}}
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (org_ld(), app))
+    html = f'''<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}/img/cs/zkousky-domu.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RS s.r.o.">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="{FAVICON}">
+  <link rel="stylesheet" href="/assets/site.css">
+{ld}
+</head>
+<body>
+{header("zkousky-finance", "/en/")}
+<main id="obsah">
+{zkousky_finance()}
+</main>
+{footer()}
+<script src="/assets/site.js"></script>
+</body>
+</html>
+'''
+    (ROOT / path).write_text(html, encoding="utf-8")
+    print("napsáno", path)
+
+
 PAGES = [
     ("index.html", "home",
      ("AI automatizace, AI agenti a integrace pro firmy | RS s.r.o.", "AI automation, AI agents and integrations for companies | RS s.r.o."),
@@ -1114,6 +1266,8 @@ PAGES = [
 for LANG in ("cs", "en"):
     for path, key, title, desc, fn, og in PAGES:
         page(path, key, title, desc, fn, og_image=og)
+LANG = "cs"
+write_zkousky_finance()
 
 # ---------------------------------------------------------------- sitemap a robots
 today = datetime.date.today().isoformat()
@@ -1126,6 +1280,7 @@ for path in GENERATED:
     prio = "1.0" if path == "index.html" else ("0.9" if path.split("/")[0] in ("ai-automatizace", "ai-agenti", "integrace") else "0.7")
     for u in (cs_u, en_u):
         urls.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{prio}</priority>{alts}</url>")
+urls.append(f"  <url><loc>{SITE}/zkousky-finance/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>")
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
