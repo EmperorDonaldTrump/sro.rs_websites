@@ -1090,6 +1090,36 @@ ZKOUSKY_SADY = [
 ]
 
 
+def zkousky_kviz(btn):
+    """'Zkus si 10 otázek' (web task 011): sample from zkousky-finance/otazky.json (tools/zkousky_vzorek.py)."""
+    vzorek = json.loads((ROOT / "zkousky-finance/otazky.json").read_text(encoding="utf-8"))
+    def datum(iso):
+        y, m, d = iso.split("-")
+        return f"{int(d)}. {int(m)}. {y}"
+    sady = ", ".join(f"{x['nazev']} platná od {datum(x['platnost'])}" for x in vzorek["sady"])
+    vydal = vzorek["sady"][0]["vydal"]
+    return f'''<section id="vyzkousejte">
+  <div class="wrap">
+    <div class="sec-head"><h2>Zkus si 10 otázek</h2>
+      <p>Vyzkoušejte si zdarma přímo tady, bez instalace: deset otázek z části, která je v aplikaci zdarma. Po odpovědi hned uvidíte správnou odpověď a zdůvodnění.</p></div>
+    <div class="kviz" id="kviz" aria-live="polite">
+      <noscript><p>Otázky na stránce potřebují zapnutý JavaScript. Procvičovat můžete v aplikaci.</p></noscript>
+    </div>
+    <template id="kviz-konec">
+      <p>V aplikaci:</p>
+      <ul class="kviz-navic">
+        <li>4 575 otázek, z toho 1 130 ve 226 případových studiích, ve třech sadách: Pojištění, Investice, Spotřebitelský úvěr</li>
+        <li>Zkouška nanečisto: stejný počet otázek, čas, body a hranice úspěchu jako u skutečné zkoušky. Na konci výsledek a rozbor každé otázky</li>
+        <li>Jednou platbou odemkneš všechny otázky, zkoušky nanečisto (celé i krátké) bez omezení a budoucí aktualizace sad. Žádné předplatné.</li>
+      </ul>
+      <div class="actions">{btn}</div>
+    </template>
+    <p class="note">Otázky vydala {vydal}: sada {sady}. {ZKOUSKY_UPOZORNENI}</p>
+  </div>
+</section>
+<script src="/zkousky-finance/vzorek.js" defer></script>'''
+
+
 def zkousky_finance():
     def tabulka(sada):
         sid, nazev, zakon, pramen, zk = sada
@@ -1120,6 +1150,8 @@ def zkousky_finance():
     <p class="note">{ZKOUSKY_UPOZORNENI}</p>
   </div>
 </section>
+
+{zkousky_kviz(btn)}
 
 <section id="zkousky">
   <div class="wrap">
@@ -1169,9 +1201,9 @@ def zkousky_finance():
 def write_zkousky_finance():
     path = "zkousky-finance/index.html"
     url = SITE + "/zkousky-finance/"
-    title = "Otázky ke zkouškám ČNB: pojištění, investice, úvěr | Zkoušky nanečisto: finance"
-    desc = ("Příprava na odborné zkoušky ČNB z pojištění, investic a spotřebitelského úvěru: 15 druhů zkoušek, délka, počty "
-            "otázek a případových studií podle vyhlášek. Procvičování a zkouška nanečisto v aplikaci pro Android.")
+    title = "Otázky a testy ke zkouškám ČNB: pojištění, investice, úvěry | vyzkoušet zdarma"
+    desc = ("Odborná zkouška ČNB z pojištění, investic a úvěrů: vyzkoušejte zdarma 10 otázek přímo na stránce. 15 druhů "
+            "zkoušek a zkouška nanečisto v aplikaci pro Android.")
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zkoušky nanečisto: finance",
            "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "inLanguage": "cs",
            "url": url, "installUrl": ZKOUSKY_PLAY.replace("&amp;", "&"), "publisher": {"@id": SITE + "/#org"}}
