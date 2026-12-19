@@ -407,3 +407,25 @@ a.lang { display: inline-block; text-decoration: none; }
 .ac-tag { white-space: nowrap; }
 @media (max-width: 520px) { .ac-tag { display: none; } }
 .page-hero h1 + .lede { margin-top: 14px; }
+
+/* Zkoušky: 10 sample questions on /zkousky-finance/ (studio web task 011) */
+.kviz { max-width: 760px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 4vw, 28px); }
+.kviz-stav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+.kviz-otazka { font-size: 1.1rem; font-weight: 600; margin: 0 0 16px; overflow-wrap: anywhere; }
+.kviz-odpovedi { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kviz-odpovedi button {
+  width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--card-2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; cursor: pointer; overflow-wrap: anywhere; line-height: 1.45;
+}
+.kviz-odpovedi button:hover:not(:disabled) { border-color: var(--accent-dim); }
+.kviz-odpovedi button:disabled { cursor: default; }
+.kviz-odpovedi button.ok { border-color: var(--accent); background: var(--accent-glow); }
+.kviz-odpovedi button.chyba { border-color: var(--amber); background: rgba(245, 177, 76, .10); }
+.kviz-znacka { font-weight: 700; margin-right: 6px; }
+.kviz-vysvetleni { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.kviz-vysvetleni p { margin: 0 0 8px; }
+.kviz-vysvetleni .kviz-zdroj { color: var(--muted); font-size: .9rem; }
+.kviz-dalsi { margin-top: 16px; }
+.kviz-vysledek { font-size: 1.6rem; font-weight: 700; margin: 0 0 8px; }
+.kviz-navic { list-style: none; padding: 0; margin: 12px 0 16px; }
+.kviz-navic li { border-left: 2px solid var(--accent); padding: 4px 0 4px 12px; margin-bottom: 8px; }
