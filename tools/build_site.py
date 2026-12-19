@@ -1096,7 +1096,7 @@ def zkousky_kviz(btn):
     def datum(iso):
         y, m, d = iso.split("-")
         return f"{int(d)}. {int(m)}. {y}"
-    sady = ", ".join(f"{x['nazev']} platná od {datum(x['platnost'])}" for x in vzorek["sady"])
+    sady = ", ".join(f"{x['nazev']} {datum(x['platnost'])}" for x in vzorek["sady"])
     vydal = vzorek["sady"][0]["vydal"]
     return f'''<section id="vyzkousejte">
   <div class="wrap">
@@ -1114,7 +1114,7 @@ def zkousky_kviz(btn):
       </ul>
       <div class="actions">{btn}</div>
     </template>
-    <p class="note">Otázky vydala {vydal}: sada {sady}. {ZKOUSKY_UPOZORNENI}</p>
+    <p class="note">Otázky vydala {vydal}, sady platné od: {sady}. {ZKOUSKY_UPOZORNENI}</p>
   </div>
 </section>
 <script src="/zkousky-finance/vzorek.js" defer></script>'''
