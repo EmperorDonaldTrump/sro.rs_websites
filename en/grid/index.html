@@ -4,26 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grid Intelligence: power grid capacity map | RS s.r.o.</title>
-  <meta name="description" content="Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data.">
+  <meta name="description" content="Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data. Prototype, demo on request.">
   <link rel="canonical" href="https://www.sro.rs/en/grid/">
   <link rel="alternate" hreflang="cs" href="https://www.sro.rs/grid/">
   <link rel="alternate" hreflang="en" href="https://www.sro.rs/en/grid/">
   <link rel="alternate" hreflang="x-default" href="https://www.sro.rs/grid/">
   <meta property="og:title" content="Grid Intelligence: power grid capacity map | RS s.r.o.">
-  <meta property="og:description" content="Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data.">
+  <meta property="og:description" content="Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data. Prototype, demo on request.">
   <meta property="og:url" content="https://www.sro.rs/en/grid/">
-  <meta property="og:image" content="https://www.sro.rs/img/cs/grid-kapacita-sm.webp">
+  <meta property="og:image" content="https://www.sro.rs/img/en/grid-kapacita-sm.webp">
+  <meta property="og:image:alt" content="Grid Intelligence: power grid capacity map">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RS s.r.o.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grid Intelligence: power grid capacity map | RS s.r.o.">
+  <meta name="twitter:description" content="Grid Intelligence: map of spare capacity and power lines in Czechia, Austria and Slovakia from grid operators’ data. Prototype, demo on request.">
+  <meta name="twitter:image" content="https://www.sro.rs/img/en/grid-kapacita-sm.webp">
   <meta name="theme-color" content="#101010">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Ctext x='4' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ERS%3C/text%3E%3Ccircle cx='27' cy='21.5' r='2.4' fill='%2334d399'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automation, AI agents on top of source code, MCP integrations and custom app development for companies.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.sro.rs/#org", "name": "RS s.r.o.", "url": "https://www.sro.rs/", "logo": "https://www.sro.rs/img/logo.png", "email": "hello@sro.rs", "slogan": "Company automation & app development", "description": "AI automation, AI agents on top of source code, MCP integrations and custom app development for companies.", "address": {"@type": "PostalAddress", "streetAddress": "Korunní 1208/74", "addressLocality": "Praha", "postalCode": "101 00", "addressCountry": "CZ"}, "legalName": "RS s.r.o.", "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "08873585"}, "taxID": "08873585", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@sro.rs", "availableLanguage": ["cs", "en"]}, "areaServed": ["CZ", "SK", "AT", "DE", "EU"], "knowsAbout": ["AI automation", "AI agents", "agentic AI", "Model Context Protocol", "MCP servers", "system integration", "LLM", "RAG", "DevOps automation", "ticket analysis", "SLA reporting", "AI automatizace", "AI agenti", "integrace systémů"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RS s.r.o.", "item": "https://www.sro.rs/en/"}, {"@type": "ListItem", "position": 2, "name": "Grid Intelligence", "item": "https://www.sro.rs/en/grid/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#obsah">Skip to content</a>
@@ -35,7 +41,7 @@
     </button>
     <ul class="menu" id="menu">
       <li class="has-drop"><button class="drop-btn" aria-expanded="false" aria-haspopup="true">Services<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/ai-automatizace/"><strong>AI automation</strong><span>Assistant, tickets, SLA, traceability</span></a></li><li><a href="/en/ai-agenti/"><strong>AI agents on your code</strong><span>Knowledge platform and autonomous team</span></a></li><li><a href="/en/integrace/"><strong>Integrations and MCP</strong><span>AI securely inside company systems</span></a></li><li><a href="/en/vyvoj/"><strong>Custom software</strong><span>Apps, data, operations</span></a></li></ul></li><li class="has-drop"><button class="drop-btn is-current" aria-expanded="false" aria-haspopup="true">Products<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="dropdown"><li><a href="/en/grid/" aria-current="page"><strong>Grid Intelligence</strong><span>Grid capacity and power lines</span></a></li><li><a href="/en/nabijecky/"><strong>EU Charger Data</strong><span>Public charger occupancy</span></a></li><li><a href="/en/navi/"><strong>Navi</strong><span>3D navigation for EVs</span></a></li></ul></li><li><a class="lnk" href="/en/spoluprace/">Partnerships</a></li><li><a class="lnk" href="/en/kontakt/">Contact</a></li>
-      <li><a class="lang" href="/grid/" hreflang="cs" lang="cs" data-setlang="cs" aria-label="Přepnout do češtiny">CZ</a></li>
+      <li><a class="lang" href="/grid/" hreflang="cs" lang="cs" data-setlang="cs" aria-label="CZ – česká verze">CZ</a></li>
     </ul>
   </div>
 </header>
