@@ -429,3 +429,4 @@ a.lang { display: inline-block; text-decoration: none; }
 .kviz-vysledek { font-size: 1.6rem; font-weight: 700; margin: 0 0 8px; }
 .kviz-navic { list-style: none; padding: 0; margin: 12px 0 16px; }
 .kviz-navic li { border-left: 2px solid var(--accent); padding: 4px 0 4px 12px; margin-bottom: 8px; }
+.kviz-vysvetleni .kviz-zakon { font-weight: 700; margin-top: 4px; }
