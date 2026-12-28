@@ -456,7 +456,7 @@ def home():
           <span class="more">{t("Více o Navi", "More about Navi")}</span></div>
       </a>
     </div>
-    {'<p class="note">Mobilní aplikace: <a href="/zkousky-finance/">Zkoušky nanečisto: finance</a>, příprava na odborné zkoušky ČNB z pojištění, investic a spotřebitelského úvěru.</p>' if LANG == "cs" else ""}
+    {'<p class="note">Mobilní aplikace: <a href="/zkousky-finance/">Zkoušky nanečisto: finance</a>, příprava na odborné zkoušky ČNB z pojištění, investic a spotřebitelského úvěru. <a href="/zkousky-autoskola/">Testy na řidičák 2027</a>: deset otázek z nového znění na zkoušku.</p>' if LANG == "cs" else ""}
   </div>
 </section>
 {cta_band("Ukážeme vám, co AI zvládne u vás", "We’ll show you what AI can do for you",
@@ -1057,6 +1057,162 @@ def contact():
 </section>'''
 
 
+# ================================================================ Autoškola nanečisto (jen česky)
+# Studio zadání weby/016 (ředitel 27. 12. 2026): lidé hledají testy na řidičák podle znění z 14. 12. 2026, na které zkušební
+# místa přecházejí do 15. 1. 2027. Čísla jen z podkladů (studio/zadani/weby/podklady/zkousky-autoskola/fakta.json),
+# znění otázek, odpovědí a vět zákona beze změny (zkousky-autoskola/otazky.json je jejich kopie). Ministerstvo nevydává
+# zdůvodnění, proto „Co říká zákon“. Dokud aplikace není v Google Play, žádné tlačítko ani datum (AUTOSKOLA_PLAY = None).
+AUTOSKOLA_PLAY = None  # po vydání: "https://play.google.com/store/apps/details?id=com.sneg.testy.autoskola&amp;referrer=utm_source%3Dweb%26utm_medium%3Dstranka"
+AUTOSKOLA_UPOZORNENI = ("Aplikace není oficiálním produktem Ministerstva dopravy. Nezastupuje žádný státní ani veřejnoprávní "
+                        "subjekt. Otázky, odpovědi a obrázky vydalo Ministerstvo dopravy ve Věstníku dopravy; aplikace jejich "
+                        "znění nemění.")
+# fakta.json → zkousky: (kód, název, otázek v bance, minut, otázek v testu, bodů, hranice)
+AUTOSKOLA_ZKOUSKY = [
+    ("A", "Motorka", 985, 30, 25, 50, 43),
+    ("B", "Osobní auto", 1002, 30, 25, 50, 43),
+    ("BE", "Osobní auto s přívěsem", 984, 30, 25, 50, 43),
+    ("C", "Nákladní auto", 1031, 30, 25, 50, 43),
+    ("CE", "Nákladní auto s přívěsem", 971, 30, 25, 50, 43),
+    ("D", "Autobus", 996, 30, 25, 50, 43),
+    ("DE", "Autobus s přívěsem", 971, 30, 25, 50, 43),
+]
+
+
+def zkousky_autoskola():
+    def snimek(name, alt, cap):
+        return (f'<figure class="fig"><div class="frame"><img src="/img/cs/{name}.webp" alt="{alt}" width="540" height="960" '
+                f'loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>')
+    if AUTOSKOLA_PLAY:
+        akce = f'<div class="actions"><a class="btn btn-primary" href="{AUTOSKOLA_PLAY}" rel="noopener">Stáhnout na Google Play</a></div>'
+    else:
+        akce = '<p><strong>Aplikaci připravujeme.</strong></p>'
+    rows = "".join(f"<tr><th>{k} · {n}</th><td>{b}</td><td>{m} min</td><td>{o}</td><td>{h} z {body}</td></tr>"
+                   for k, n, b, m, o, body, h in AUTOSKOLA_ZKOUSKY)
+    return f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="/">Úvod</a> / Aplikace</div>
+    <h1>Testy na řidičák 2027: vyzkoušej si 10 otázek</h1>
+    <p class="lede">Otázky jsou z nového znění, které vydalo Ministerstvo dopravy ve Věstníku dopravy 14. 12. 2026.</p>
+    <p class="note">{AUTOSKOLA_UPOZORNENI}</p>
+  </div>
+</section>
+
+<section id="vyzkousejte">
+  <div class="wrap">
+    <div class="sec-head"><h2>Zkus si 10 otázek</h2>
+      <p>Zdarma přímo tady, bez instalace: deset otázek pro osobní auto (skupina B). Po odpovědi hned uvidíte správnou odpověď a větu zákona, která říká, jak to je.</p></div>
+    <div class="kviz" id="kviz" aria-live="polite">
+      <noscript><p>Otázky na stránce potřebují zapnutý JavaScript.</p></noscript>
+    </div>
+    <template id="kviz-konec">
+      <p>V aplikaci:</p>
+      <ul class="kviz-navic">
+        <li>Sedm řidičáků v jedné aplikaci: A, B, BE, C, CE, D a DE. Test losuje jen otázky pro tvoji skupinu.</li>
+        <li>Test nanečisto jako v autoškole: 25 otázek, 30 minut, k úspěchu 43 bodů z 50.</li>
+        <li>Po chybě vidíš u víc než 370 otázek přesnou větu zákona, která říká, jak to je. Bez výkladů navíc.</li>
+      </ul>
+      {akce}
+    </template>
+    <p class="note">Otázky vydalo Ministerstvo dopravy ve Věstníku dopravy, znění platné od 14. 12. 2026. Znění otázek, odpovědí i zákona je beze změny.</p>
+  </div>
+</section>
+<script src="/zkousky-autoskola/vzorek.js" defer></script>
+
+<section id="zmeny">
+  <div class="wrap">
+    <div class="sec-head"><h2>Co se od ledna mění</h2>
+      <p>Zkušební místa přecházejí na novou zkušební aplikaci nejpozději 15. 1. 2027.</p>
+      <p>Proti znění z 8. 10. 2026 ubylo 12 otázek; žádná nepřibyla ani se nezměnila.</p>
+      <p>Test má dál 25 otázek, 30 minut a k úspěchu je potřeba 43 bodů z 50.</p>
+      <p>Otázky ve Věstníku dopravy: <a href="https://etesty.md.gov.cz/ro/Bulletin" rel="noopener">etesty.md.gov.cz</a>.</p></div>
+  </div>
+</section>
+
+<section id="skupiny">
+  <div class="wrap">
+    <div class="sec-head"><h2>Test podle skupiny řidičského oprávnění</h2>
+      <p>V nové bance je 1 124 otázek. Pro každou skupinu se losuje jen z těch, které k ní patří.</p></div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Skupina</th><th>Otázek v bance</th><th>Délka</th><th>Otázek v testu</th><th>K úspěchu bodů</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="aplikace">
+  <div class="wrap">
+    <div class="sec-head"><h2><img src="/img/cs/autoskola-ikona.webp" alt="" width="40" height="40" style="display:inline-block;vertical-align:middle;border-radius:9px;margin-right:10px">Autoškola testy nanečisto 2027, aplikace pro Android</h2>
+      <ul>
+        <li>Sedm řidičáků v jedné aplikaci: A, B, BE, C, CE, D a DE. Test losuje jen otázky pro tvoji skupinu.</li>
+        <li>Test nanečisto jako v autoškole: 25 otázek, 30 minut, k úspěchu 43 bodů z 50.</li>
+        <li>Po chybě vidíš u víc než 370 otázek přesnou větu zákona, která říká, jak to je. Bez výkladů navíc.</li>
+      </ul>
+      {akce}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px">
+      {snimek("autoskola-otazka", "Otázka v aplikaci", "Otázka pro vybranou skupinu")}
+      {snimek("autoskola-zkouska", "Test nanečisto", "Test nanečisto: 25 otázek, 30 minut")}
+      {snimek("autoskola-zakon", "Věta zákona po chybě", "Po chybě věta zákona s paragrafem")}
+    </div>
+  </div>
+</section>
+
+<section id="zdroj">
+  <div class="wrap">
+    <div class="sec-head"><h2>Zdroj a upozornění</h2>
+      <p>{AUTOSKOLA_UPOZORNENI}</p>
+      <p>S Ministerstvem dopravy ani s autoškolami nejsme nijak spojeni.</p>
+      <p>Zdroj otázek: <a href="https://etesty.md.gov.cz/ro/Bulletin" rel="noopener">Věstník dopravy, portál eTesty</a>.
+        <a href="/zkousky-autoskola/privacy/">Zásady ochrany soukromí aplikace</a>. Kontakt: <a href="mailto:{MAIL}">{MAIL}</a>.</p></div>
+  </div>
+</section>'''
+
+
+def write_zkousky_autoskola():
+    path = "zkousky-autoskola/index.html"
+    url = SITE + "/zkousky-autoskola/"
+    title = "Testy na řidičák 2027 zdarma: 10 otázek z nového znění | Autoškola nanečisto"
+    desc = ("Testy v autoškole podle nového znění z Věstníku dopravy ze 14. 12. 2026: vyzkoušejte si zdarma 10 otázek přímo "
+            "na stránce, po odpovědi i větu zákona. Sedm skupin od motorky po autobus.")
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Autoškola testy nanečisto 2027",
+           "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "inLanguage": "cs",
+           "url": url, "publisher": {"@id": SITE + "/#org"}}
+    if AUTOSKOLA_PLAY:
+        app["installUrl"] = AUTOSKOLA_PLAY.replace("&amp;", "&")
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (org_ld(), app))
+    html = f'''<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}/img/cs/autoskola-otazka.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RS s.r.o.">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="{FAVICON}">
+  <link rel="stylesheet" href="/assets/site.css">
+{ld}
+</head>
+<body>
+{header("zkousky-autoskola", "/en/")}
+<main id="obsah">
+{zkousky_autoskola()}
+</main>
+{footer()}
+<script src="/assets/site.js"></script>
+</body>
+</html>
+'''
+    (ROOT / path).write_text(html, encoding="utf-8")
+    print("napsáno", path)
+
+
 # ================================================================ seznam stránek
 
 # ================================================================ Zkoušky nanečisto: finance (jen česky)
@@ -1300,6 +1456,7 @@ for LANG in ("cs", "en"):
         page(path, key, title, desc, fn, og_image=og)
 LANG = "cs"
 write_zkousky_finance()
+write_zkousky_autoskola()
 
 # ---------------------------------------------------------------- sitemap a robots
 today = datetime.date.today().isoformat()
@@ -1313,6 +1470,7 @@ for path in GENERATED:
     for u in (cs_u, en_u):
         urls.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{prio}</priority>{alts}</url>")
 urls.append(f"  <url><loc>{SITE}/zkousky-finance/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>")
+urls.append(f"  <url><loc>{SITE}/zkousky-autoskola/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>")
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

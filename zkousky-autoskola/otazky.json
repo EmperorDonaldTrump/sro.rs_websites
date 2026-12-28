@@ -1,0 +1,698 @@
+{
+ "vydal": "Ministerstvo dopravy",
+ "platnost": "2026-12-14",
+ "odkaz": "https://etesty.md.gov.cz/ro/Bulletin",
+ "skupina": "B",
+ "otazky": [
+  {
+   "id": 604257,
+   "text": "Autobus s označením \"Označení autobusu přepravujícího děti\" zastavil v označené zastávce. Řidič vozidla, které jede za ním:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Je povinen zastavit vozidlo za tímto autobusem a pokračovat v jízdě může až po odjezdu autobusu ze zastávky.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Smí tento autobus objet, pokud při tom dbá zvýšené opatrnosti a přihlédne k možnosti vběhnutí dětí do vozovky.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Smí autobus objet, jen pokud mu dopravce dává znamení, že je možné autobus bezpečně objet.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Za autobusem s označením „Označení autobusu přepravujícího děti“, který zastavil v označené zastávce, musí řidič jiného vozidla zastavit vozidlo. Pokračovat v jízdě může až po odjezdu autobusu ze zastávky.",
+   "zdroj": "§ 15 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 605272,
+   "text": "Nakládání či skládání nákladu na pozemní komunikaci:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Je dovoleno jen tehdy, nelze-li to provést mimo pozemní komunikaci.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Je zakázáno. Výjimku může udělit příslušný útvar Policie České republiky.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Je dovoleno, s výjimkou skládání sypkých substrátů (např. písku).",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Nakládání a skládání nákladu na pozemní komunikaci je dovoleno jen tehdy, nelze-li to provést mimo pozemní komunikaci.",
+   "zdroj": "§ 52 odst. 7 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 605521,
+   "text": "V obytné zóně řidič:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Nesmí stát jinde než na místech označených jako parkoviště, zastavit ale může i mimo parkoviště.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Nesmí zastavit a stát jinde než na místech označených jako parkoviště.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Nesmí mimo parkoviště ani zastavit vozidlo.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "V obytné zóně a pěší zóně smí řidič jet rychlostí nejvýše 20 km.h⁻¹. Přitom musí dbát zvýšené ohleduplnosti vůči chodcům, které nesmí ohrozit; v případě nutnosti musí zastavit vozidlo. Stání je dovoleno jen na místech označených jako parkoviště.",
+   "zdroj": "§ 39 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 605522,
+   "text": "V pěší zóně:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Nesmí řidič stát jinde než na místech označených jako parkoviště, zastavit ale může i mimo parkoviště.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Nesmí řidič zastavit a stát jinde než na místech označených jako parkoviště.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Nesmí řidič mimo parkoviště ani zastavit vozidlo.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "V obytné zóně a pěší zóně smí řidič jet rychlostí nejvýše 20 km.h⁻¹. Přitom musí dbát zvýšené ohleduplnosti vůči chodcům, které nesmí ohrozit; v případě nutnosti musí zastavit vozidlo. Stání je dovoleno jen na místech označených jako parkoviště.",
+   "zdroj": "§ 39 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 605531,
+   "text": "Chodci v pěší zóně:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Musí umožnit jízdu všem vozidlům.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Musí umožnit jízdu pouze vozidlům s právem přednostní jízdy.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Nemusí při užívání pěší zóny brát ohled na pohyb vozidel.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "V obytné zóně a pěší zóně musí chodci umožnit vozidlům jízdu.",
+   "zdroj": "§ 39 odst. 7 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606061,
+   "text": "Během jízdy na dálnici mimo obec se ukázalo, že s Vaším vozidlem ve stoupání nelze dosáhnout rychlosti nejméně 80 km/h (např. pro nedostatečný výkon motoru nebo pro hmotnost přepravovaného nákladu). Můžete pokračovat v jízdě po dálnici?",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Ano. Důležité je, že vozidlo může dosáhnout této rychlosti na rovině.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Ne. Dálnici musíte opustit na nejbližším výjezdu.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Ne. Vozidlo musíte odstavit na krajnici a označit jako překážku provozu.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Dojde-li během jízdy na vozidle nebo nákladu k závadě, pro kterou nelze dosáhnout na rovině rychlosti nejméně 80 km.h⁻¹, musí řidič dálnici opustit na nejbližším výjezdu.",
+   "zdroj": "§ 36 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606073,
+   "text": "Přejíždět z jednoho jízdního pruhu do druhého smí řidič jen tehdy:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Neomezí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; znamení o změně směru nedává.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Neohrozí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; znamení o změně směru nedává.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Neohrozí-li a neomezí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; přitom musí dávat znamení o změně směru jízdy.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Přejíždět z jednoho jízdního pruhu do druhého smí řidič jen tehdy, neohrozí-li a neomezí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; přitom musí dávat znamení o změně směru jízdy.",
+   "zdroj": "§ 12 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606099,
+   "text": "Tramvaj zastavila v zastávce bez nástupního ostrůvku. Řidič jiného vozidla jedoucího za touto tramvají musí:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Zastavit vozidlo. Pokračovat v jízdě smí teprve tehdy, neohrozí-li již cestující, kteří nastupují nebo vystupují.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Zastavit vozidlo na dobu, než tramvaj odjede z prostoru zastávky.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Tramvaj se zvýšenou opatrností objet vlevo; přitom musí svou jízdu přizpůsobit zejména možnosti vstoupení chodců do vozovky.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Za vozidlem hromadné dopravy osob, které zastavilo v obci v zastávce bez nástupního ostrůvku nebo bez nástupiště na zvýšeném tramvajovém pásu, musí řidič jiného vozidla zastavit vozidlo; je-li v zastávce více vozidel hromadné dopravy osob, musí zastavit za druhým z nich. V jízdě smí pokračovat teprve tehdy, neohrozí-li již cestující, kteří nastupují nebo vystupují.",
+   "zdroj": "§ 15 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606101,
+   "text": "Řidič, který se po předjetí zařazuje před vozidlo, které předjel:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Může omezit řidiče vozidla, které předjel, a musí dávat znamení o změně směru jízdy.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Musí dávat znamení o změně směru jízdy a nesmí ohrozit ani omezit řidiče vozidla, které předjel.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Nemusí dávat znamení o změně směru jízdy, pokud neomezí řidiče vozidla, které předjel.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Řidič, který se po předjetí zařazuje před vozidlo, které předjel, musí dávat znamení o změně směru jízdy a nesmí ohrozit ani omezit řidiče vozidla, které předjel.",
+   "zdroj": "§ 17 odst. 3 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606108,
+   "text": "Vjíždět na dálnici a vyjíždět z dálnice smí řidič:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Potahového vozidla nebo nemotorového vozidla pouze u parkoviště.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Rychlostí vozidla nepřesahující 50 km.h-1.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Jen na místech k tomu určených.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Řidič smí na dálnici vjíždět a z dálnice vyjíždět jen na místech k tomu určených.",
+   "zdroj": "§ 35 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606114,
+   "text": "Mimo obec se na pozemní komunikaci o dvou nebo více jízdních pruzích vyznačených na vozovce v jednom směru jízdy jezdí:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "V pravém jízdním pruhu. V ostatních jízdních pruzích se smí jet, jestliže je to nutné k objíždění, předjíždění, otáčení nebo odbočování.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "V kterémkoliv jízdním pruhu bez ohledu na jízdní úkon.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Zpravidla v levém jízdním pruhu.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Mimo obec se na pozemní komunikaci o dvou nebo více jízdních pruzích vyznačených na vozovce v jednom směru jízdy jezdí v pravém jízdním pruhu. V ostatních jízdních pruzích se smí jet, jestliže je to nutné k objíždění, předjíždění, otáčení nebo odbočování.",
+   "zdroj": "§ 12 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606117,
+   "text": "Nastupovat do vozidla nebo vystupovat z něj se smí jen tehdy:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Zastaví-li vozidlo v obci na místě k tomu určeném, například na parkovišti.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Není-li tím ohrožena bezpečnost nastupujících nebo vystupujících osob bez ohledu na ostatní účastníky provozu na pozemních komunikacích.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Není-li tím ohrožena bezpečnost nastupujících nebo vystupujících osob ani jiných účastníků provozu na pozemních komunikacích.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Otevírat dveře nebo boční stěny vozidla, jakož i nastupovat do vozidla nebo vystupovat z něho se smí jen tehdy, není-li tím ohrožena bezpečnost nastupujících nebo vystupujících osob ani jiných účastníků provozu na pozemních komunikacích.",
+   "zdroj": "§ 26 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606137,
+   "text": "Před odbočováním vlevo se musí řidič zařadit:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Do levého jízdního pruhu ve vzdálenosti 500 m před místem, kde hodlá odbočovat.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Co nejdále vlevo v části vozovky určené pro jeho směr jízdy s ohledem na rozměry vozidla nebo nákladu a šířku vozovky.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Vždy do středu vozovky bez ohledu na protijedoucí vozidla.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Před odbočováním vlevo se musí zařadit co nejdále vlevo v části vozovky určené pro jeho směr jízdy s ohledem na rozměry vozidla nebo nákladu a šířku vozovky.",
+   "zdroj": "§ 21 odst. 3 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606152,
+   "text": "Při vlečení motorového vozidla se smí jet rychlostí:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Nejvýše 90 km/h.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Nejvýše 60 km/h.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Nejvýše 70 km/h.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Při vlečení motorového vozidla se smí jet rychlostí nejvýše 60 km.h⁻¹.",
+   "zdroj": "§ 34 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606154,
+   "text": "Při čerpání pohonných hmot mají přednost:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Řidiči vozidel s právem přednostní jízdy; přitom nepoužívají zvláštních výstražných znamení.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Řidiči vozidel s právem přednostní jízdy; k upozornění ostatních řidičů však musejí použít zvláštních výstražných znamení.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Řidiči vozidel hromadné dopravy osob, např. autobusů, a řidiči vozidel přepravujících zboží, které podléhá rychlé zkáze.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Řidiči vozidel s právem přednostní jízdy mají při čerpání pohonných hmot přednost. Přitom nepoužívají zvláštních výstražných znamení.",
+   "zdroj": "§ 44 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606155,
+   "text": "Při čerpání pohonných hmot mají přednost:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Řidiči vozidel s právem přednostní jízdy; přitom nepoužívají zvláštních výstražných znamení.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Řidiči vozidel přepravujících osobu těžce postiženou nebo těžce pohybově postiženou.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Řidiči autobusů a řidiči vozidel přepravujících zboží, které podléhá rychlé zkáze.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Řidiči vozidel s právem přednostní jízdy mají při čerpání pohonných hmot přednost. Přitom nepoužívají zvláštních výstražných znamení.",
+   "zdroj": "§ 44 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606169,
+   "text": "V provozu na pozemních komunikacích je zakázáno:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Troubit.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Neoprávněně užívat zvláštních výstražných světel a zvláštního zvukového výstražného znamení, které užívá vozidlo s právem přednostní jízdy.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Svítit za nesnížené viditelnosti.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "V provozu na pozemních komunikacích je zakázáno neoprávněně užívat zvláštních výstražných světel a zvláštního zvukového výstražného znamení, které užívá vozidlo s právem přednostní jízdy, nebo je napodobovat.",
+   "zdroj": "§ 41 odst. 10 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606184,
+   "text": "Při přepravě živých zvířat:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Nesmí být ohrožena bezpečnost řidiče, přepravovaných osob ani zvířat a ani bezpečnost provozu na pozemních komunikacích.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Musí být u vozidel i za nesnížené viditelnosti rozsvícena jen potkávací světla.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Musí být vozidlo vybaveno zvláštními výstražnými světly oranžové barvy.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Při přepravě živých zvířat nesmí být ohrožena bezpečnost řidiče, přepravovaných osob ani zvířat a ani bezpečnost provozu na pozemních komunikacích.",
+   "zdroj": "§ 52 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606189,
+   "text": "V obytné a pěší zóně je stání dovoleno:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Jen na místech označených jako parkoviště.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Kdekoliv, s výjimkou míst označených dopravní značkou \"Zákaz zastavení\" nebo \"Zákaz stání\".",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Jen na krajnici nebo na chodníku, i když tato místa nejsou označena jako parkoviště.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "V obytné zóně a pěší zóně smí řidič jet rychlostí nejvýše 20 km.h⁻¹. Přitom musí dbát zvýšené ohleduplnosti vůči chodcům, které nesmí ohrozit; v případě nutnosti musí zastavit vozidlo. Stání je dovoleno jen na místech označených jako parkoviště.",
+   "zdroj": "§ 39 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606191,
+   "text": "Vyžadují-li provozní nebo jiné závažné důvody, aby osoby při nastupování do autobusu, trolejbusu či tramvaje mimo zastávku vstoupily do vozovky:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Musí řidič na nezbytně nutnou dobu zastavit ostatní projíždějící vozidla.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Je dopravce oprávněn zastavovat ostatní vozidla.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Je každý z cestujících starší 18 let oprávněn zastavovat ostatní vozidla.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Vyžadují-li provozní nebo jiné závažné důvody, aby osoby při vystupování z vozidla hromadné dopravy osob mimo zastávku nebo nastupování do něj mimo zastávku vstoupily do vozovky, je dopravce oprávněn zastavovat ostatní vozidla.",
+   "zdroj": "§ 49 odst. 4 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606203,
+   "text": "Svislé stálé dopravní značky jsou nadřazeny:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Pokynům policisty.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Vodorovným dopravním značkám.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Světelným signálům.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Svislé stálé dopravní značky jsou nadřazeny vodorovným dopravním značkám.",
+   "zdroj": "§ 76 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606222,
+   "text": "Při zařazování z připojovacího pruhu do průběžného pruhu:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Řidič nesmí omezit řidiče vozidla jedoucího v průběžném pruhu.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Řidič nesmí ohrozit řidiče jedoucí v průběžném pruhu.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Musí řidič jedoucí v připojovacím pruhu dosáhnout stejné rychlosti jako ostatní řidiči.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Při zařazování z připojovacího pruhu do průběžného pruhu řidič nesmí ohrozit řidiče jedoucí v průběžném pruhu.",
+   "zdroj": "§ 12 odst. 7 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606228,
+   "text": "Řidič musí dát přednost v jízdě vozidlům jedoucím po pozemní komunikaci:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Pouze, když vjíždí z místa ležícího mimo silnici na silnici; při vjíždění z polní nebo lesní cesty, ze stezky pro cyklisty anebo z obytné nebo pěší zóny na jinou silnici platí ustanovení o jízdě křižovatkou.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Při vjíždění z místa ležícího mimo pozemní komunikaci na pozemní komunikaci a při vjíždění z účelové pozemní komunikace, ze stezky pro cyklisty anebo z obytné nebo pěší zóny na jinou pozemní komunikaci.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "Při vjíždění z polní nebo lesní cesty na pozemní komunikaci, jen když vozidla jedoucí po pozemní komunikaci přijíždějí zleva.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Při vjíždění z místa ležícího mimo pozemní komunikaci na pozemní komunikaci musí dát řidič přednost v jízdě vozidlům nebo jezdcům na zvířatech jedoucím po pozemní komunikaci nebo organizovanému útvaru chodců nebo průvodcům hnaných zvířat se zvířaty jdoucím po pozemní komunikaci. To platí i při vjíždění z účelové pozemní komunikace nebo ze stezky pro cyklisty nebo z obytné, pěší nebo cyklistické zóny na jinou pozemní komunikaci.",
+   "zdroj": "§ 23 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606229,
+   "text": "Na krajnici smí řidič motorového vozidla vjet:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Jen pro účely stání.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Kdykoliv to uzná za vhodné, s výjimkou míst označených výstražnou dopravní značkou \"Nebezpečná krajnice\".",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Jen při zastavení a stání nebo jestliže je to nutné při objíždění, vyhýbání, odbočování nebo otáčení, přitom musí dbát zvýšené opatrnosti.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Na krajnici smí řidič motorového vozidla vjet jen při zastavení a stání nebo, jestliže je to nutné, při objíždění, vyhýbání, odbočování nebo otáčení; přitom musí dbát zvýšené opatrnosti.",
+   "zdroj": "§ 11 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606230,
+   "text": "Přejíždět z jednoho jízdního pruhu do druhého smí řidič jen tehdy:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Má-li řádně očištěná zpětná zrcátka.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Když v jízdním pruhu, do kterého přejíždí, nejede žádné motorové vozidlo.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Neohrozí-li a neomezí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; přitom musí dávat znamení o změně směru jízdy.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Přejíždět z jednoho jízdního pruhu do druhého smí řidič jen tehdy, neohrozí-li a neomezí-li řidiče jedoucího v jízdním pruhu, do kterého přejíždí; přitom musí dávat znamení o změně směru jízdy.",
+   "zdroj": "§ 12 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606231,
+   "text": "Podél nástupního nebo ochranného ostrůvku se jezdí:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Vpravo; vlevo se smí jet tehdy, brání-li jízdě vpravo překážka nebo jestliže je to bezpečnější s ohledem na rozměry vozidla nebo nákladu.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Výlučně vpravo; vlevo za žádných okolností.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Zásadně vlevo.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Podél nástupního nebo ochranného ostrůvku se jezdí vpravo; vlevo se smí jet jen tehdy, brání-li jízdě vpravo překážka nebo jestliže je to bezpečnější s ohledem na rozměry vozidla nebo nákladu.",
+   "zdroj": "§ 13 odst. 1 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606232,
+   "text": "O odstranění vozidla, které neoprávněně stojí na vyhrazeném parkovišti:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Může rozhodnout jen policista.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Může rozhodnout jen strážník obecní policie.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Rozhodne policista nebo strážník obecní policie; vozidlo se odstraní na náklad jeho provozovatele.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "O odstranění vozidla, které neoprávněně stojí na vyhrazeném parkovišti, rozhodne policista nebo strážník obecní policie; vozidlo se odstraní na náklad jeho provozovatele.",
+   "zdroj": "§ 27 odst. 5 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 606291,
+   "text": "Je-li pro zařazování do průběžného jízdního pruhu zřízen připojovací jízdní pruh:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Je řidič povinen před zařazením do průběžného pruhu zastavit.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "Musí řidič jedoucí v průběžném pruhu snížit rychlost jízdy.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Je řidič povinen před zařazením do průběžného pruhu užít připojovacího pruhu.",
+     "spravna": true
+    }
+   ],
+   "oduvodneni": "Je-li pro zařazování do průběžného jízdního pruhu zřízen připojovací pruh, je řidič povinen před zařazením do průběžného pruhu užít připojovacího pruhu.",
+   "zdroj": "§ 12 odst. 7 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 1108018,
+   "text": "Řidič, který při předjíždění motorového vozidla vybočuje ze směru své jízdy,:",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "nemusí dávat znamení o změně směru jízdy, pokud při předjíždění neomezí ani neohrozí řidiče jedoucí za ním.",
+     "spravna": false
+    },
+    {
+     "id": 2,
+     "text": "musí dávat znamení o změně směru jízdy a nesmí ohrozit řidiče jedoucího za ním.",
+     "spravna": true
+    },
+    {
+     "id": 3,
+     "text": "dává znamení o změně směru jízdy jen tehdy, pokud řidiče předjížděného vozidla předem neupozornil jiným způsobem.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Řidič, který při předjíždění vybočuje ze směru své jízdy, musí dávat znamení o změně směru jízdy a nesmí ohrozit řidiče jedoucí za ním.",
+   "zdroj": "§ 17 odst. 2 zákona č. 361/2000 Sb."
+  },
+  {
+   "id": 2407023,
+   "text": "Smí chodec vstupovat na přechod pro chodce nebo na vozovku, přijíždí-li tramvaj ?",
+   "odpovedi": [
+    {
+     "id": 1,
+     "text": "Nesmí.",
+     "spravna": true
+    },
+    {
+     "id": 2,
+     "text": "Může. Řidič tramvaje mu musí umožnit bezpečné přejití vozovky.",
+     "spravna": false
+    },
+    {
+     "id": 3,
+     "text": "Může, pokud je tramvaj na tramvajovém pásu.",
+     "spravna": false
+    }
+   ],
+   "oduvodneni": "Chodec musí dát přednost tramvaji.",
+   "zdroj": "§ 54 odst. 3 zákona č. 361/2000 Sb."
+  }
+ ]
+}
