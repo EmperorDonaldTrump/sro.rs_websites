@@ -2,7 +2,26 @@
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
-      "headers": [{ "key": "Content-Type", "value": "application/json" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/zkousky-finance/s",
+      "destination": "/api/s?a=zkousky-finance"
+    },
+    {
+      "source": "/zkousky-autoskola/s",
+      "destination": "/api/s?a=zkousky-autoskola"
+    },
+    {
+      "source": "/skusky-financie/s",
+      "destination": "/api/s?a=skusky-financie"
     }
   ]
 }
