@@ -346,6 +346,7 @@ def page(path, active, title, desc, body_fn, og_image=None, ld_fn=None):
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
 {ld_html}
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 {header(active, other[len(SITE):])}
@@ -1207,6 +1208,7 @@ def write_zkousky_autoskola():
   <link rel="icon" href="{FAVICON}">
   <link rel="stylesheet" href="/assets/site.css">
 {ld}
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 {header("zkousky-autoskola", "/en/")}
@@ -1392,6 +1394,7 @@ def write_zkousky_finance():
   <link rel="icon" href="{FAVICON}">
   <link rel="stylesheet" href="/assets/site.css">
 {ld}
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 {header("zkousky-finance", "/en/")}
