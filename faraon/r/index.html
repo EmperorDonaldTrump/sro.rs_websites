@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Faraon — zahraj si stejný zápas</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SneG Games">
+<meta property="og:title" content="Kamarád tě zve na stejný zápas Faraona">
+<meta property="og:description" content="Stejné karty, stejné soupeřky. Vydržíš u stolu déle?">
+<meta property="og:image" content="https://www.sro.rs/faraon/r/nahled.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kamarád tě zve na stejný zápas Faraona">
+<meta name="twitter:description" content="Stejné karty, stejné soupeřky. Vydržíš u stolu déle?">
+<meta name="twitter:image" content="https://www.sro.rs/faraon/r/nahled.png">
+<style>
+  :root { color-scheme: light dark; --bg:#3b2a12; --karta:#fffdf7; --text:#1d1d1d; --akcent:#b8860b; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:16px; }
+  main { background:var(--karta); color:var(--text); border-radius:18px; padding:28px 24px; max-width:380px;
+         width:100%; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .karty { font-size:44px; letter-spacing:4px; margin-bottom:8px; }
+  h1 { font-size:22px; margin:0 0 8px; overflow-wrap:anywhere; }
+  p { margin:0 0 20px; line-height:1.45; color:#444; }
+  a.tlacitko { display:block; background:var(--akcent); color:#fff; text-decoration:none; font-weight:600;
+               padding:14px 16px; border-radius:12px; font-size:17px; }
+  small { display:block; margin-top:16px; color:#777; }
+</style>
+</head>
+<body>
+<main>
+  <div class="karty" aria-hidden="true">♥ ♠ ♦ ♣</div>
+  <h1 id="nadpis">Kamarád tě zve na stejný zápas Faraona</h1>
+  <p id="popis">Stejné karty, stejné soupeřky. Vydržíš u stolu déle? <span id="pozn">Hra je zdarma; po instalaci otevři odkaz znovu.</span></p>
+  <a class="tlacitko" id="obchod" href="https://play.google.com/store/apps/details?id=com.sneg.faraon&amp;referrer=utm_source%3Dpozvanka">Stáhnout z Google Play</a>
+  <small>RS s.r.o.</small>
+</main>
+<script>
+  // Android → Google Play (App Links open the game when it is installed); iPhone, iPad and computers → the game page.
+  (function () {
+    var T = {"cs": {"titulek": "Faraon — zahraj si stejný zápas", "nadpis": "Kamarád tě zve na stejný zápas Faraona", "popis": "Stejné karty, stejné soupeřky. Vydržíš u stolu déle?", "pozn_android": "Hra je zdarma; po instalaci otevři odkaz znovu.", "pozn_jinde": "Víc o hře najdeš na našem webu.", "play": "Stáhnout z Google Play", "jinde": "O hře Faraon"}, "sk": {"titulek": "Faraon — zahraj si rovnaký zápas", "nadpis": "Kamarát ťa pozýva na rovnaký zápas hry Faraon", "popis": "Rovnaké karty, rovnaké súperky. Vydržíš pri stole dlhšie?", "pozn_android": "Hra je zadarmo; po inštalácii otvor odkaz znova.", "pozn_jinde": "Viac o hre nájdeš na našom webe.", "play": "Stiahnuť z Google Play", "jinde": "O hre Faraon"}, "en": {"titulek": "Faraon — play the same match", "nadpis": "Your friend has invited you to play the same Faraon match", "popis": "Same cards, same opponents. Can you last longer?", "pozn_android": "The game is free; after installing it, open the link again.", "pozn_jinde": "Find out more about the game on our website.", "play": "Get it on Google Play", "jinde": "About Faraon"}};
+    var q = new URLSearchParams(location.search);
+    var j = (q.get('j') || navigator.language || '').toLowerCase().slice(0, 2);
+    var t = T[j] || (j === 'cs' ? T.cs : T.en);
+    var android = /Android/i.test(navigator.userAgent);
+    document.documentElement.lang = j in T ? j : 'en';
+    document.title = t.titulek;
+    document.getElementById('nadpis').textContent = t.nadpis;
+    document.getElementById('popis').firstChild.textContent = t.popis + ' ';
+    document.getElementById('pozn').textContent = android ? t.pozn_android : t.pozn_jinde;
+    var a = document.getElementById('obchod');
+    if (android) { a.textContent = t.play; }
+    else {
+      a.textContent = t.jinde;
+      a.href = 'https://www.sneg.cz/hry/faraon' + ('');
+    }
+  })();
+</script>
+</body>
+</html>
